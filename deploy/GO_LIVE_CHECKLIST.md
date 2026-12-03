@@ -55,3 +55,9 @@ git -C /var/www/ai-agentix reset --hard <previous-commit>   # only if the API ne
 pm2 reload <PM2_APP>
 ```
 If tracking misbehaves, restoring GTM-WD65DKC2 only needs the container ID back in `public/agx-tags.js` and the noscript tag in `index.html`.
+
+## Status: deployed 2026-12-03 (commit a31c5c6)
+- Live nginx site file = `deploy/nginx-vps-live.conf` (port 8090 behind the TLS proxy, API on 127.0.0.1:3001); install to `/etc/nginx/sites-available/ai-agentix`, headers snippet to `/etc/nginx/snippets/`.
+- Next deploys: `APP_DIR=/var/www/ai-agentix BRANCH=master PM2_APP=ai-agentix-backend API_PORT=3001 bash deploy/deploy.sh`
+- Lead mail: `server/.env` uses aiagentix2025@gmail.com (Gmail app password) for SMTP_USER, LEAD_FROM and LEAD_NOTIFY_TO. If email stops, run `cd server && npm run leads:test-email` and `npm run leads -- --pending`.
+- Backups from the deploy: `/root/backups/20261203-1220/` (env, old nginx file, old dist).
