@@ -10,7 +10,7 @@ import { reportAdsConversion } from '../lib/analytics'
 // Reached only after the server confirmed the booking (BookingCard navigates here with
 // replace, so Back/refresh never resubmits). The Google Ads conversion fires once per lead id.
 const NEXT = [
-  { icon: MessageCircle, t: 'Confirmation on WhatsApp', d: 'We confirm your slot by WhatsApp or call within 4 business hours.' },
+  { icon: MessageCircle, t: 'Confirmation on WhatsApp', d: 'We confirm your slot by WhatsApp or call during office hours (Mon–Sat, 10 AM–7 PM).' },
   { icon: ClipboardList, t: 'A few quick questions', d: 'So the call is about your business, not a generic pitch.' },
   { icon: PhoneCall, t: 'Your free 30-minute call', d: 'We show what to automate first and what it would save you.' },
 ]

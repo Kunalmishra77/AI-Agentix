@@ -12,7 +12,7 @@ export const hero = {
   body: "No pitch decks. No pressure. Just an honest conversation about what you're dealing with — and whether we can automate it.",
   trust: [
     { value: 'Free', label: 'AI Audit' },
-    { value: '4-hour', label: 'Response SLA' },
+    { value: 'Mon–Sat', label: '10 AM – 7 PM' },
     { value: '97%', label: 'Satisfaction' },
     { value: '200+', label: 'Clients' },
   ],
@@ -82,7 +82,7 @@ export const forms = {
 
 export const success = {
   heading: "We've Got It!",
-  body: 'Our team will reach out within 4 business hours. WhatsApp us for a faster response.',
+  body: 'Our team will contact you during office hours (Monday to Saturday, 10 AM to 7 PM). WhatsApp us for a faster response.',
 }
 
 export const details = {
@@ -95,7 +95,7 @@ export const details = {
 }
 
 export const nextSteps = [
-  'We review your message within 4 business hours',
+  'We review your message during office hours (Mon–Sat, 10 AM–7 PM)',
   'A senior consultant calls to understand your workflow',
   'You get a custom automation proposal in 48 hours',
   'Free — no commitment required',
@@ -106,7 +106,7 @@ export const faq = {
   items: [
     { q: 'How long does implementation take?', a: 'Your first automation is usually live in about 2 weeks, and a full rollout typically takes 4–10 weeks depending on how many systems are involved. We give you a precise timeline after the discovery audit — no surprises.' },
     { q: 'Do we need to change our existing tools?', a: 'No. We integrate with your existing stack. AGENTiX connects with 200+ tools including Zoho, HubSpot, Salesforce, Tally, Google Workspace, and WhatsApp Business. We work around your systems.' },
-    { q: 'What if the automation breaks or has errors?', a: 'Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds within 4 business hours. Most issues are caught proactively.' },
+    { q: 'What if the automation breaks or has errors?', a: 'Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds during office hours. Most issues are caught proactively.' },
     { q: 'Do we need technical staff to manage this?', a: 'No. Dashboards are built for business owners and managers, not developers. We train your team in 2 hours. Most clients manage their automations with no coding knowledge at all.' },
     { q: 'Is our data safe?', a: 'Yes. Your data is encrypted in transit and at rest, access is limited to the people working on your project, and it is used only for your project. We work in line with the DPDP Act, 2023, can host in India on request, and sign NDAs and data processing agreements.' },
     { q: 'Can we start with one automation and scale later?', a: 'Absolutely. We recommend starting with your highest-impact workflow — usually lead follow-up or appointment management. Once you see ROI, expanding is fast because the infrastructure is already in place.' },

@@ -1250,7 +1250,7 @@
     "route": "/contact",
     "title": "Questions We Get Every Day",
     "source": "contact.faq",
-    "text": "Questions We Get Every Day — How long does implementation take? — Your first automation is usually live in about 2 weeks, and a full rollout typically takes 4–10 weeks depending on how many systems are involved. We give you a precise timeline after the discovery audit — no surprises. — Do we need to change our existing tools? — No. We integrate with your existing stack. AGENTiX connects with 200+ tools including Zoho, HubSpot, Salesforce, Tally, Google Workspace, and WhatsApp Business. We work around your systems. — What if the automation breaks or has errors? — Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds within 4 business hours. Most issues are caught proactively. — Do we need technical staff to manage this? — No."
+    "text": "Questions We Get Every Day — How long does implementation take? — Your first automation is usually live in about 2 weeks, and a full rollout typically takes 4–10 weeks depending on how many systems are involved. We give you a precise timeline after the discovery audit — no surprises. — Do we need to change our existing tools? — No. We integrate with your existing stack. AGENTiX connects with 200+ tools including Zoho, HubSpot, Salesforce, Tally, Google Workspace, and WhatsApp Business. We work around your systems. — What if the automation breaks or has errors? — Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds during office hours. Most issues are caught proactively. — Do we need technical staff to manage this? — No."
   },
   {
     "id": "c179",
@@ -1313,14 +1313,14 @@
     "route": "/contact",
     "title": "Next Steps",
     "source": "contact.nextSteps",
-    "text": "We review your message within 4 business hours — A senior consultant calls to understand your workflow — You get a custom automation proposal in 48 hours — Free — no commitment required"
+    "text": "We review your message during office hours (Mon–Sat, 10 AM–7 PM) — A senior consultant calls to understand your workflow — You get a custom automation proposal in 48 hours — Free — no commitment required"
   },
   {
     "id": "c188",
     "route": "/contact",
     "title": "We've Got It!",
     "source": "contact.success",
-    "text": "We've Got It! — Our team will reach out within 4 business hours. WhatsApp us for a faster response."
+    "text": "We've Got It! — Our team will contact you during office hours (Monday to Saturday, 10 AM to 7 PM). WhatsApp us for a faster response."
   },
   {
     "id": "c189",

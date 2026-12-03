@@ -94,9 +94,9 @@ const INTENTS = [
     key: 'contact',
     test: /demo|book|audit|schedule|meeting|appointment|consult|contact|reach|talk to|speak|baat|sampark|milna|संपर्क|डेमो|बात/i,
     reply: {
-      en: 'You can book a free AI audit or a live demo on our Contact page — it takes a minute. Our team usually replies within 4 business hours. You can also ' + WA + '.',
-      hinglish: 'Contact page par aap free AI audit ya live demo book kar sakte hain — 1 minute lagta hai. Hamari team aam taur par 4 business hours me reply karti hai. Aap WhatsApp bhi kar sakte hain (neeche left me green button).',
-      hi: 'Contact page पर आप free AI audit या live demo book कर सकते हैं। हमारी team आमतौर पर 4 business hours में जवाब देती है। आप WhatsApp भी कर सकते हैं (नीचे बाईं ओर green button)।',
+      en: 'You can book a free AI audit or a live demo on our Contact page — it takes a minute. Our team replies during office hours (Mon–Sat, 10 AM–7 PM). You can also ' + WA + '.',
+      hinglish: 'Contact page par aap free AI audit ya live demo book kar sakte hain — 1 minute lagta hai. Hamari team office hours (Mon–Sat, 10 AM–7 PM) me reply karti hai. Aap WhatsApp bhi kar sakte hain (neeche left me green button).',
+      hi: 'Contact page पर आप free AI audit या live demo book कर सकते हैं। हमारी team ऑफिस समय (सोम–शनि, सुबह 10 से शाम 7) में जवाब देती है। आप WhatsApp भी कर सकते हैं (नीचे बाईं ओर green button)।',
     },
     action: { navigate: '/contact', anchor: null, highlight: false },
   },

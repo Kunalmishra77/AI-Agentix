@@ -3,8 +3,8 @@
 Do the steps in order. Details live in `DEPLOY_STEPS.md` and `NGINX_SECURITY_NOTES.md`.
 
 ## 0. Before you touch the server (marketing / owner)
-1. **GTM:** open container `GTM-WD65DKC2`, list every tag, trigger and variable, and copy what is still needed into `GTM-52VWQFQV`. The site now loads only `GTM-52VWQFQV`.
-2. In `GTM-52VWQFQV` check: Conversion Linker (All Pages); a Custom Event trigger `generate_lead` feeding GA4 and the Google Ads conversion (the only conversion); triggers `whatsapp_click`, `phone_click`, `agx_page_view`.
+1. **GTM (decided 2026-12-03):** the site loads **both** containers, as before. Inspecting them showed `GTM-WD65DKC2` holds the Google Ads conversion tags (account AW-18596728896, five conversion labels) and `GTM-52VWQFQV` holds GA4 (G-SV1FY45ZZ9). Do not remove WD65DKC2 until those Ads conversions are rebuilt inside 52VWQFQV; then drop it from `public/agx-tags.js` and `index.html`.
+2. In the containers check: Conversion Linker (All Pages); one conversion per event, fired from `generate_lead`, `whatsapp_click`, `phone_click` (never twice); `agx_page_view` for page views.
 3. The popup widget used to push `lead_form_submit`; it now pushes `generate_lead` (`form_type: popup`). Remove any trigger that still depends on the old name.
 4. Leave `analytics.googleAdsId` empty in `frontend/src/data/site.js` (otherwise the thank-you page double-counts the conversion).
 5. Confirm or remove the claims listed in the release notes (200+ businesses, 400+ automations, 97%, "4-hour SLA", "within 4 business hours", ROI/revenue figures).

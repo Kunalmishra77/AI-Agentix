@@ -11,7 +11,7 @@ window.LeadWidgetConfig = {
   zIndex: 60,
   eyebrow: 'Free consultation',
   title: 'Talk to an AI expert',
-  text: 'Share your details and our team will call or WhatsApp you within 4 business hours.',
+  text: 'Share your details and our team will call or WhatsApp you during office hours (Mon–Sat, 10 AM–7 PM).',
   submitText: 'Request a Call Back',
   iconLabel: 'Book a free consultation',
   namePlaceholder: 'Full Name',
