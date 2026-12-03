@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Linkedin, Instagram, Facebook, Twitter, MessageCircle, Mail, Phone, MapPin } from 'lucide-react'
+import { Linkedin, Instagram, Facebook, Twitter, MessageCircle, Mail, Phone, MapPin, Clock } from 'lucide-react'
 import {
   SiOpenai, SiAnthropic, SiClaude, SiGooglegemini, SiMeta, SiPerplexity, SiHuggingface,
   SiMistralai, SiNvidia, SiLangchain, SiN8N, SiZapier, SiMake, SiSlack, SiHubspot,
@@ -78,7 +78,7 @@ export default function SiteFooter() {
       </div>
 
       {/* main */}
-      <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.4fr]">
+      <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.3fr_repeat(5,1fr)_1.3fr]">
         {/* brand */}
         <div className="min-w-0">
           <Logo dark={false} />
@@ -150,16 +150,18 @@ export default function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-sm text-body">
             <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-accent" /><a href={`mailto:${footer.contact.email}`} className="hover:text-accent">{footer.contact.email}</a></li>
             <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-accent" /><a href={footer.contact.phoneHref} className="hover:text-accent">{footer.contact.phone}</a></li>
-            <li className="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><span>{footer.contact.address}</span></li>
+            <li className="flex items-center gap-2.5"><MessageCircle className="h-4 w-4 text-accent" aria-hidden /><a href={footer.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-accent">WhatsApp {footer.contact.whatsappDisplay}</a></li>
+            <li className="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><a href={footer.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent"><address className="not-italic">AGENTiX (Santure AI Private Limited), {footer.contact.address}</address></a></li>
+            <li className="flex items-start gap-2.5"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><span>{footer.contact.hours}</span></li>
           </ul>
         </div>
       </div>
 
       {/* bottom bar */}
       <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-4 pt-6 pb-24 text-xs md:pb-6 text-body-soft md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-4 pt-6 pb-40 text-xs md:pb-6 text-body-soft md:flex-row md:items-center md:justify-between">
           <div>
-            <p>© {new Date().getFullYear()} {footer.copyright}</p>
+            <p suppressHydrationWarning>© {new Date().getFullYear()} {footer.copyright}</p>
             <p className="mt-1 text-body-soft/70">{footer.entity}</p>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">

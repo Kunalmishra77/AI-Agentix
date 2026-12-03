@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ArrowRight, Play, Check } from 'lucide-react'
 
 export default function IndustryHero({ hero, image }) {

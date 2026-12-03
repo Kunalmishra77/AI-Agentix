@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m as motion, useInView } from 'framer-motion'
 
 const prefersReduced = () =>
   typeof window !== 'undefined' && window.matchMedia

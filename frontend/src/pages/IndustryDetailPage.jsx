@@ -46,7 +46,7 @@ export default function IndustryDetailPage() {
 
   return (
     <>
-      <Seo title={data.meta.title} description={data.meta.description} />
+      <Seo title={data.meta.title} description={data.meta.description} faqs={data.faq?.items} />
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />

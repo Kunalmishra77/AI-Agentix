@@ -10,7 +10,7 @@ export default function Logo({ dark = true, className = '', imgClassName = 'h-11
   const src = dark ? '/agentix-logo-white.png' : '/agentix-logo-dark.png'
   return (
     <Link to="/" aria-label="AGENTiX Home" className={cn('inline-flex items-center', className)}>
-      <img src={src} alt="AGENTiX" className={cn('w-auto', imgClassName)} />
+      <img src={src} alt="AGENTiX" width="300" height="125" decoding="async" className={cn('w-auto', imgClassName)} />
     </Link>
   )
 }

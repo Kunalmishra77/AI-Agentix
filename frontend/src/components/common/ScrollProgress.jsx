@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { m as motion, useScroll, useSpring } from 'framer-motion'
 
 /** Thin orange progress bar at the very top, tracking page scroll. */
 export default function ScrollProgress() {

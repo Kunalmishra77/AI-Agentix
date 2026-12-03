@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
@@ -41,6 +41,9 @@ export default function Industries() {
                     src={it.image}
                     alt={`AI for ${it.name}`}
                     loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="900"
                     className="h-full min-h-[240px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (

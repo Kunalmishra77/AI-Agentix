@@ -1,5 +1,5 @@
 import { useState, useMemo, forwardRef } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { ArrowRight, MapPin, Clock, ChevronDown, ChevronUp } from 'lucide-react'
 import Section from '../common/Section'
 import CaseStudyModal from './CaseStudyModal'

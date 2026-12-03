@@ -1,14 +1,19 @@
 // Global nav + footer content — verbatim from content-archive/global.md (SiteNav.jsx / SiteFooter.jsx).
 
-// Single source of truth for how visitors reach us. WhatsApp = the AI Agentix
+// Single source of truth for how visitors reach us. WhatsApp = the AGENTiX
 // WhatsApp bot line; phone = the calling number.
 export const contactInfo = {
-  phone: '+91 92170 64245',
-  phoneHref: 'tel:+919217064245',
-  email: 'myai@ai-agentix.com',
+  phone: '+91 91823 43956',
+  phoneHref: 'tel:+919182343956',
+  email: 'aiagentix2025@gmail.com',
   address: 'T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075',
   whatsappNumber: '919217167347',
   whatsappDisplay: '+91 92171 67347',
+  hours: 'Monday to Saturday, 10:00 AM to 7:00 PM',
+  landmark: 'Near Kendriya Vidyalaya, Sector 5, Dwarka',
+  geo: { lat: 28.5945938, lng: 77.0536346 },
+  mapUrl: 'https://www.google.com/maps/place/AGENTiX/@28.5945938,77.0536346,17z/data=!3m1!4b1!4m6!3m5!1s0x390d1bba6cc1b833:0x806aa5c891f7ca9d!8m2!3d28.5945938!4d77.0536346!16s%2Fg%2F11_0gms5_p',
+  mapEmbedUrl: 'https://www.google.com/maps?q=28.5945938,77.0536346&z=17&output=embed',
 }
 // Google Analytics 4 measurement ID (looks like 'G-XXXXXXXXXX'). Empty = no analytics and no
 // cookie banner. When set, GA loads only after the visitor accepts analytics cookies.
@@ -20,13 +25,12 @@ export const analytics = {
   // Empty = no Ads tag. Runs in Consent Mode: no ad cookies unless the visitor accepts.
   googleAdsId: '',
   googleAdsLeadLabel: '',
-  // Google Tag Manager containers are loaded from public/agx-tags.js (IDs live there).
-  // Set adCookies to true ONLY after the Privacy Policy cookie section is updated to say Google
-  // Ads measurement is used: until then accepting the banner grants analytics cookies only.
-  adCookies: false,
+  // Google Tag Manager container (GTM-52VWQFQV only) is loaded from public/agx-tags.js.
+  // Privacy Policy now documents Google Ads cookies, so the Advertising choice is offered.
+  adCookies: true,
 }
 
-export const whatsappLink = (text = 'Hi AI Agentix, I have a question about your services.') =>
+export const whatsappLink = (text = 'Hi AGENTiX, I have a question about your services.') =>
   `https://wa.me/${contactInfo.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 export const brand = {
@@ -37,19 +41,21 @@ export const brand = {
 export const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about', mega: 'about' },
+  { label: 'Software', to: '/software', mega: 'software' },
   { label: 'Solutions', to: '/solutions', mega: 'solutions' },
   { label: 'Industries', to: '/industries', mega: 'industries' },
   { label: 'Technology', to: '/technology', mega: 'technology' },
   { label: 'Case Studies', to: '/case-studies' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Contact', to: '/contact' },
 ]
 
 // desc fields are verbatim from content-archive (about.md, technology.md, case-studies.md).
 export const aboutMega = {
-  title: 'About AI Agentix',
+  title: 'About AGENTiX',
   tagline: 'We Exist to Make AI Work for Every Business',
   cta: { label: 'About Us', to: '/about' },
-  stat: { value: '96%', label: 'client satisfaction' },
+  stat: { value: '97%', label: 'client satisfaction' },
   items: [
     { label: 'Our Mission', to: '/about#mission', desc: 'Democratize AI for India’s 63 Million Businesses' },
     { label: 'Our Journey', to: '/about#journey', desc: 'Built Fast. Shipped Real. Year One.' },
@@ -77,11 +83,27 @@ export const technologyMega = {
   ],
 }
 
+export const softwareMega = {
+  title: 'Software',
+  tagline: 'AI agents, CRM and custom software, as a subscription or a one-time project',
+  cta: { label: 'All Software', to: '/software' },
+  stat: { value: '7', label: 'software pages to explore' },
+  items: [
+    { label: 'Custom Software', to: '/software/custom-software-development', desc: 'Software built around your workflow' },
+    { label: 'CRM', to: '/software/crm', desc: 'Leads and follow-ups in one place' },
+    { label: 'WhatsApp AI Agent', to: '/software/whatsapp-ai-agent', desc: 'AI replies to enquiries' },
+    { label: 'AI Voice Agent', to: '/software/ai-voice-agent', desc: 'AI calling for leads and incoming calls' },
+    { label: 'Hospital Management', to: '/software/hospital-management', desc: 'Hospital and clinic software' },
+    { label: 'Property Management', to: '/software/property-management', desc: 'Property and hotel software' },
+    { label: 'Gym Management', to: '/software/gym-management', desc: 'Memberships, renewals and leads' },
+  ],
+}
+
 export const solutionsMega = {
   title: 'AI Solutions',
   tagline: 'End-to-end automation for every business function',
   cta: { label: 'All Solutions', to: '/solutions' },
-  stat: { value: '200+', label: 'automations deployed' },
+  stat: { value: '400+', label: 'automations deployed' },
   items: [
     { label: 'Sales Automation', to: '/solutions/sales-automation', desc: 'AI-powered lead scoring, follow-ups & CRM sync' },
     { label: 'Marketing Automation', to: '/solutions/marketing-automation', desc: 'Multi-channel campaigns on autopilot' },
@@ -124,6 +146,17 @@ export const footer = {
     { label: 'WhatsApp', href: whatsappLink('') },
   ],
   cols: [
+    { title: 'Software', links: [
+      { label: 'Custom Software', to: '/software/custom-software-development' }, { label: 'CRM', to: '/software/crm' },
+      { label: 'WhatsApp AI Agent', to: '/software/whatsapp-ai-agent' }, { label: 'AI Voice Agent', to: '/software/ai-voice-agent' },
+      { label: 'Hospital Management', to: '/software/hospital-management' }, { label: 'Property Management', to: '/software/property-management' },
+      { label: 'Gym Management', to: '/software/gym-management' },
+    ]},
+    { title: 'Locations', links: [
+      { label: 'Dwarka', to: '/locations/dwarka' }, { label: 'West Delhi', to: '/locations/west-delhi' },
+      { label: 'Gurugram', to: '/locations/gurugram' }, { label: 'Noida', to: '/locations/noida' },
+      { label: 'Blog', to: '/blog' },
+    ]},
     // AGX-016: every item links to its own detail page
     { title: 'Solutions', links: [
       { label: 'Sales Automation', to: '/solutions/sales-automation' }, { label: 'Marketing Automation', to: '/solutions/marketing-automation' },
@@ -149,7 +182,11 @@ export const footer = {
     blurb: 'Occasional insights on AI automation for growing businesses.',
     placeholder: 'Your email', submit: 'Subscribe', submitting: 'Subscribing…',
   },
-  contact: { title: 'Contact', email: contactInfo.email, phone: contactInfo.phone, phoneHref: contactInfo.phoneHref, address: contactInfo.address },
+  contact: {
+    title: 'Contact', email: contactInfo.email, phone: contactInfo.phone, phoneHref: contactInfo.phoneHref, address: contactInfo.address,
+    whatsappDisplay: contactInfo.whatsappDisplay, whatsappHref: whatsappLink('Hi AGENTiX, I would like to know about your software services.'),
+    hours: contactInfo.hours, mapUrl: contactInfo.mapUrl,
+  },
   copyright: 'AGENTiX. All rights reserved. Powering India’s Automation Revolution.',
   entity: 'A product of SANTURE AI PRIVATE LIMITED',
   legal: [

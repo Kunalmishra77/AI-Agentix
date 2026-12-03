@@ -12,7 +12,7 @@ export const LP_PATH = '/book-a-demo'
 export const LP_THANKS = '/book-a-demo/thank-you'
 
 export const meta = {
-  title: 'Book a Free AI Automation Call — AI Agentix',
+  title: 'Book a Free AI Automation Call — AGENTiX',
   description:
     'AI agents that answer every enquiry on WhatsApp, call new leads in Hindi & English and automate follow-ups, invoices and reports. Book a free 30-minute call.',
 }
@@ -22,7 +22,7 @@ export const hero = {
   line1: 'Every enquiry,',
   rotating: ['answered.', 'called.', 'followed up.', 'booked.'],
   body:
-    'AI Agentix builds AI agents that reply on WhatsApp in seconds, call new leads in Hindi & English, and take over the follow-ups, invoices and reports your team still does by hand — custom-built around how your business works.',
+    'AGENTiX builds AI agents that reply on WhatsApp in seconds, call new leads in Hindi & English, and take over the follow-ups, invoices and reports your team still does by hand — custom-built around how your business works.',
   ticks: ['Free 30-minute call', 'A plan built for your business', 'No obligation'],
   stats: [
     { v: '200+', k: 'businesses automated' },

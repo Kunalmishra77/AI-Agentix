@@ -1,36 +1,37 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { CheckCircle2, MessageCircle, ArrowRight, Home, Clock, PhoneCall, FileText } from 'lucide-react'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import { details } from '../data/contact'
 
 // Copy per form. Visitors land here only after the server confirmed the lead was saved.
+// Branded default (content file C-9). Used for every lead form.
+const BRANDED = {
+  title: 'Thank you, we have received your request.',
+  body: 'Our team will contact you during office hours (Monday to Saturday, 10 AM to 7 PM). For a quicker reply, message us on WhatsApp.',
+}
 const COPY = {
-  audit: { title: 'Your AI audit request is in', body: 'Our team will review your details and reach out within 4 business hours to plan your free AI audit.' },
-  demo: { title: 'Your demo request is in', body: 'We will confirm your demo slot by phone or email within 4 business hours.' },
-  partner: { title: 'Thanks for applying to partner with us', body: 'Our partnerships team will review your application and get back to you within 2 business days.' },
-  popup: { title: 'Your consultation request is in', body: 'Our team will call or WhatsApp you within 4 business hours.' },
   newsletter: { title: "You're subscribed", body: 'You will receive occasional AI automation updates by email. You can unsubscribe at any time.' },
 }
 const STEPS = [
-  { icon: Clock, text: 'We review your request within 4 business hours' },
+  { icon: Clock, text: 'We review your request during office hours' },
   { icon: PhoneCall, text: 'A consultant contacts you to understand your workflow' },
   { icon: FileText, text: 'You get a clear automation plan — no commitment required' },
 ]
 
 export default function ThankYouPage() {
   const [params] = useSearchParams()
-  const type = COPY[params.get('type')] ? params.get('type') : 'audit'
-  const copy = COPY[type]
+  const type = params.get('type') === 'newsletter' ? 'newsletter' : 'lead'
+  const copy = type === 'newsletter' ? COPY.newsletter : BRANDED
   const rawName = (params.get('n') || '').slice(0, 30)
   const name = /^[\p{L}\p{M}.'-]+$/u.test(rawName) ? rawName : ''
 
   return (
     <>
       <Helmet>
-        <title>Thank You — AI Agentix</title>
+        <title>Thank You — AGENTiX</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <SiteNav />
@@ -47,7 +48,7 @@ export default function ThankYouPage() {
               <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{copy.body}</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a href={details.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <MessageCircle className="h-4 w-4" aria-hidden /> Need it faster? WhatsApp us
+                  <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
                 </a>
                 <Link to="/" className="btn border border-white/20 text-white hover:border-white/50">
                   <Home className="h-4 w-4" aria-hidden /> Back to home

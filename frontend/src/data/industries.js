@@ -1,8 +1,8 @@
 // Industries index page content.
 
 export const meta = {
-  title: 'AI by Industry — AI Agentix',
-  description: 'Purpose-built AI automation for healthcare, education, hospitality, real estate, retail, manufacturing, and logistics — tuned to each industry’s workflows.',
+  title: 'Software for Your Industry | AGENTiX',
+  description: 'AI and software solutions for healthcare, education, hospitality, real estate, retail, manufacturing and logistics.',
 }
 
 export const hero = {

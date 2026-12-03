@@ -1,12 +1,14 @@
-import { Phone, Mail, MapPin, Check, MessageCircle } from 'lucide-react'
+import { Phone, Mail, MapPin, Check, MessageCircle, Clock } from 'lucide-react'
 import { details, nextSteps } from '../../data/contact'
+import { contactInfo } from '../../data/site'
 
 export default function ContactAside() {
   const rows = [
     { icon: Phone, label: 'Call', value: details.phone, href: details.phoneHref },
     { icon: MessageCircle, label: 'WhatsApp', value: details.whatsappDisplay, href: details.whatsapp },
     { icon: Mail, label: 'Email', value: details.email, href: `mailto:${details.email}` },
-    { icon: MapPin, label: 'Office', value: details.office, href: null },
+    { icon: MapPin, label: 'Office', value: details.office, href: contactInfo.mapUrl },
+    { icon: Clock, label: 'Hours', value: contactInfo.hours, href: null },
   ]
   return (
     <div className="space-y-6">

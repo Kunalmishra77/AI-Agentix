@@ -45,7 +45,7 @@ export default function SolutionsDemo() {
             </span>
             <p className="mt-6 text-lg font-bold text-white md:text-xl">{demo.videoNote}</p>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-white/60">
-              A full walkthrough of AI Agentix automating a real business — end to end.
+              A full walkthrough of AGENTiX automating a real business — end to end.
             </p>
           </div>
 

@@ -6,7 +6,7 @@ export default {
   slug: 'hospital-management',
   heroImage: '/images/hero-hospital-management.webp',
   meta: {
-    title: 'Hospital Management System — AI Agentix',
+    title: 'Hospital Management System — AGENTiX',
     description: 'From patient booking to discharge — fully automated. Reduce admin overhead by 70%, eliminate billing errors, and give clinical staff more time for patient care.',
   },
   hero: {
@@ -83,9 +83,9 @@ export default {
     tools: ['Practo', 'eVital HMS', 'Marg ERP', 'Tally', 'WhatsApp', 'Razorpay', 'Zoho CRM', 'Gmail', 'ICICI Pay', 'Cashfree', 'IndiaMART', 'Twilio'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered HMS vs. Traditional System',
-    cols: ['Capability', 'AI Agentix HMS', 'Traditional HMS'],
+    cols: ['Capability', 'AGENTiX HMS', 'Traditional HMS'],
     rows: [
       { cap: 'Appointment Booking', ai: 'WhatsApp / Web / Phone 24/7', traditional: 'Manual phone calls only' },
       { cap: 'Billing Errors', ai: 'Near-zero with AI validation', traditional: '15–20% human error rate' },
@@ -97,7 +97,7 @@ export default {
   },
   results: {
     eyebrow: 'Real Results',
-    heading: 'Hospitals that transformed with AI Agentix',
+    heading: 'Hospitals that transformed with AGENTiX',
     items: [
       { tag: '80-bed Multi-Speciality, New Delhi', stat: '70% reduction in front-desk staff work', text: 'OPD queue, billing & lab reports fully automated. Staff redirected to patient care.', meta: 'Result in 6 weeks' },
       { tag: 'Diagnostic Centre Chain, Delhi', stat: '₹18L/year saved on billing errors', text: 'AI-validated claims cut rejection rate from 22% to under 2% across 4 branches.', meta: 'Result in 3 months' },

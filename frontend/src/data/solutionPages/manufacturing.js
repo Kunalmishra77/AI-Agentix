@@ -6,7 +6,7 @@ export default {
   slug: 'manufacturing',
   heroImage: '/images/hero-manufacturing-solution.webp',
   meta: {
-    title: 'Manufacturing AI Automation — AI Agentix',
+    title: 'Manufacturing AI Automation — AGENTiX',
     description: 'AI-powered production planning, predictive maintenance, quality control, and OEE optimization. Transform your factory floor with intelligent automation.',
   },
   hero: {
@@ -83,9 +83,9 @@ export default {
     tools: ['SAP S/4HANA', 'SAP Business One', 'Oracle', 'Microsoft Dynamics', 'MES', 'MQTT', 'OPC-UA', 'Siemens', 'Rockwell', 'Power BI', 'Tally', 'REST API'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered Factory vs. Traditional',
-    cols: ['Capability', 'AI Agentix', 'Traditional Plant'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Plant'],
     rows: [
       { cap: 'Unplanned Downtime', ai: '35% lower', traditional: 'Reactive breakdowns' },
       { cap: 'Defect Detection', ai: '60% faster, AI vision', traditional: 'Manual, sampling' },

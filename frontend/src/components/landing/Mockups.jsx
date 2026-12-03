@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { Phone, CheckCheck, Zap, FileText, IndianRupee, TrendingUp, Bell, UserRound } from 'lucide-react'
 import { SiWhatsapp } from 'react-icons/si'
 import { cn } from '../../lib/cn'

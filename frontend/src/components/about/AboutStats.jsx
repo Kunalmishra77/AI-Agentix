@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { stats } from '../../data/about'
 
 export default function AboutStats() {

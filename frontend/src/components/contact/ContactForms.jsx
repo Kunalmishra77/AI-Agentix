@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ClipboardCheck, MonitorPlay, Handshake, Check, Loader2, ArrowRight, AlertCircle, MessageCircle, Mail, RotateCcw } from 'lucide-react'
 import { types, forms, details } from '../../data/contact'
 import { consent as consentText } from '../../data/consent'

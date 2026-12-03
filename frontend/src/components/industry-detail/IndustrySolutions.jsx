@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
@@ -29,7 +29,7 @@ export default function IndustrySolutions({ solutions, tone = 'white' }) {
               >
                 <div className="relative aspect-[16/11]">
                   {s.image ? (
-                    <img src={s.image} alt={s.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img src={s.image} alt={s.name} loading="lazy" decoding="async" width="960" height="720" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   ) : (
                     <Placeholder label={`industry-solution-visual: ${s.name}`} dark className="h-full w-full" />
                   )}

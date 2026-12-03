@@ -1,5 +1,5 @@
 /*
- * Google Tag Manager for ai-agentix.com: two containers, both shared by the marketing team.
+ * Google Tag Manager for ai-agentix.com: single container GTM-52VWQFQV (GTM-WD65DKC2 was removed; its tags must be migrated in GTM first).
  * Loaded synchronously as the FIRST script in <head> on every page (index.html and every
  * prerendered route copy it). It lives in its own file, not inline, so the
  * Content-Security-Policy can keep forbidding inline scripts.
@@ -8,17 +8,18 @@
  *   1. consent defaults: everything denied, unless this visitor has already accepted
  *      cookies (choice saved by the cookie banner in localStorage 'agx_consent')
  *   2. one 'gtm.js' start event (one only, so the "All Pages" trigger fires once per container)
- *   3. both containers, sharing the same dataLayer
+ *   3. the container
  * Google tags inside GTM follow these consent signals by themselves. Any non-Google tag added
  * in GTM (Meta pixel, LinkedIn, Hotjar, ...) must be given a consent check in GTM before publishing.
  *
  * Events the site pushes for GTM triggers:
- *   generate_lead {form_type}      a site form was accepted by the server (contact, audit, demo, lp, newsletter)
- *   lead_form_submit {form_name}   the floating "Book an appointment" widget was submitted
+ *   generate_lead {form_type}      THE conversion event: a form was accepted by the server (contact, audit, demo, lp,
+ *                                  newsletter, popup). Count conversions from this only, not the thank-you page view.
+ *   whatsapp_click / phone_click / email_click   clicks on wa.me / tel: / mailto: links
  *   agx_page_view {page_path, page_title}   in-app navigation (the site is a single-page app)
  */
 (function (w, d) {
-  var CONTAINERS = ['GTM-WD65DKC2', 'GTM-52VWQFQV'];
+  var CONTAINERS = ['GTM-52VWQFQV'];
   w.agxTags = { gtm: CONTAINERS };
   w.dataLayer = w.dataLayer || [];
   if (typeof w.gtag !== 'function') w.gtag = function () { w.dataLayer.push(arguments); };
@@ -26,12 +27,12 @@
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('agx_consent') || 'null'); } catch (e) { /* private mode */ }
   var analytics = !!(saved && saved.analytics);
-  var ads = !!(saved && saved.analytics && saved.ads);
+  var ads = !!(saved && saved.ads); // own flag; ad_personalization follows it
   w.gtag('consent', 'default', {
     analytics_storage: analytics ? 'granted' : 'denied',
     ad_storage: ads ? 'granted' : 'denied',
     ad_user_data: ads ? 'granted' : 'denied',
-    ad_personalization: 'denied',
+    ad_personalization: ads ? 'granted' : 'denied',
     functionality_storage: 'granted',
     security_storage: 'granted',
   });

@@ -26,7 +26,7 @@ export default function AgentDetailPage() {
 
   return (
     <>
-      <Seo title={agent.meta.title} description={agent.meta.description} />
+      <Seo title={agent.meta.title} description={agent.meta.description} faqs={agent.faq} />
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />

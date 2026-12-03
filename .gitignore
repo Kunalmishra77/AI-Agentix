@@ -62,3 +62,6 @@ Agentix Images.zip
 .newassets/
 
 .vercel
+
+# SEO build cache (local lastmod overlay, see frontend/scripts/prerender-meta.mjs)
+frontend/.seo-cache/

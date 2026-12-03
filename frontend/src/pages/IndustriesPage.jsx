@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/common/Seo'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ArrowUpRight, Stethoscope, GraduationCap, Hotel, Building2, ShoppingBag, Factory, Truck } from 'lucide-react'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'

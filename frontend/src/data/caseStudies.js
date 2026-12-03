@@ -2,8 +2,8 @@
 // Results-first design: NO photos ("just documented results"), so cards are data-driven.
 
 export const meta = {
-  title: 'Case Studies — AI Agentix',
-  description: 'Real results from real businesses. See how AI Agentix automated operations across healthcare, education, real estate, e-commerce, logistics, hospitality, and manufacturing.',
+  title: 'Case Studies — AGENTiX',
+  description: 'Real results from real businesses. See how AGENTiX automated operations across healthcare, education, real estate, e-commerce, logistics, hospitality, and manufacturing.',
 }
 
 export const hero = {
@@ -18,7 +18,7 @@ export const aggregate = {
   eyebrow: 'Across All Deployments',
   heading: 'The Numbers Add Up',
   stats: [
-    { value: '200+', label: 'Automations Deployed', sub: 'Across 7+ industries' },
+    { value: '400+', label: 'Automations Deployed', sub: 'Across 7+ industries' },
     { value: '₹50Cr+', label: 'Revenue Generated', sub: 'For our clients combined' },
     { value: '8x', label: 'Average ROI', sub: 'Measured at 6 months' },
     { value: '97%', label: 'Client Satisfaction', sub: 'Post-deployment score' },
@@ -243,7 +243,7 @@ export const items = [
     timeline: [P('01', 'Ticket Analysis', 'Week 1', 'Categorized 30 days of tickets — 82% fell into 6 query types.'), P('02', 'AI Training', 'Week 1–2', 'Trained AI on catalog, policies, Shopify order data, and escalation rules.'), P('03', 'WhatsApp Deploy', 'Week 2–3', 'Deployed on WhatsApp Business + website chat with live agent handoff.'), P('04', 'Abandoned Cart', 'Week 3–4', 'Launched 3-step abandoned cart recovery sequence with product previews.')],
     stats: [S('82%', 'Tickets auto-resolved', 'Without human intervention'), S('4 min', 'Avg. resolution time', 'Down from 6 hours'), S('₹8L', 'Support cost saved/month', 'While handling 2x volume'), S('+18%', 'Customer satisfaction', 'CSAT score improvement')],
     deploy: '4 weeks',
-    quote: { text: "Abandoned cart recovery alone recovered ₹12L in the first month. That's our entire AI Agentix investment for a year.", name: 'Pooja Malhotra', role: 'Founder, StyleCraft' },
+    quote: { text: "Abandoned cart recovery alone recovered ₹12L in the first month. That's our entire AGENTiX investment for a year.", name: 'Pooja Malhotra', role: 'Founder, StyleCraft' },
     tags: ['Customer Support AI', 'Shopify Automation', 'Abandoned Cart', 'WhatsApp Commerce'],
   },
   {

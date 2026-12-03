@@ -19,7 +19,7 @@ test('common questions get the right answer and page', () => {
   assert.equal(route('tell me about GST invoice reconciliation'), '/solutions/finance-accounts')
   assert.equal(route('क्या आप WhatsApp bot बनाते हैं?'), '/solutions/ai-voice-chat')
   assert.equal(route('who is the CEO'), '/about')
-  assert.match(reply('what is your phone number'), /myai@ai-agentix\.com/)
+  assert.match(reply('what is your phone number'), /aiagentix2025@gmail.com/)
   assert.equal(route('What services do you offer?'), '/solutions')
 })
 

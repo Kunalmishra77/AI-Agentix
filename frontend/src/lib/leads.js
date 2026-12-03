@@ -46,6 +46,8 @@ export async function submitLead(type, fields, { consent, marketing = false, sta
         consent: consent === true,
         marketingConsent: marketing === true,
         hp,
+        website: hp, // honeypot under the name the widget/server also use
+        form_started_at: new Date(startedAt).toISOString(),
         elapsed: Math.round((Date.now() - startedAt) / 1000),
         pageUrl: window.location.href,
         utm: readUtm(),
@@ -74,7 +76,7 @@ export async function submitLead(type, fields, { consent, marketing = false, sta
 // Analytics hook: fires only after the server confirmed the lead. No personal data.
 export function trackLead(formType) {
   try {
-    if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_type: formType })
+    // dataLayer only: GTM fires GA4 + Google Ads from this one event (no gtag('event') twin, no double count)
     window.dataLayer = window.dataLayer || []
     window.dataLayer.push({ event: 'generate_lead', form_type: formType })
   } catch { /* analytics must never break the form */ }

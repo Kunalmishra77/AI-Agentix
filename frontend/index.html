@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Google Tag Manager (GTM-WD65DKC2 + GTM-52VWQFQV): consent defaults first, then both containers. See public/agx-tags.js -->
-    <script src="/agx-tags.js?v=1"></script>
+    <!-- Google Tag Manager (GTM-52VWQFQV only): consent defaults first, then the container. See public/agx-tags.js -->
+    <script src="/agx-tags.js?v=2"></script>
     <!-- End Google Tag Manager -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -17,12 +17,16 @@
       HTML at build time (scripts/prerender-meta.mjs) and kept in sync by react-helmet-async
       at runtime. data-rh lets Helmet replace these instead of duplicating them.
     -->
-    <title>AI Agentix — AI Automation Experts for Indian Businesses</title>
-    <meta data-rh="true" name="description" content="AI Agentix builds AI agents and end-to-end automation for sales, marketing, HR, operations, finance and customer support — for growing businesses in India and worldwide." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Brand fonts: Poppins (display + body) | JetBrains Mono (technical labels) -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>AGENTiX — AI Automation Experts for Indian Businesses</title>
+    <meta data-rh="true" name="description" content="AGENTiX builds AI agents and end-to-end automation for sales, marketing, HR, operations, finance and customer support — for growing businesses in India and worldwide." />
+    <!-- Brand fonts, self-hosted (latin subset, woff2): Poppins 400 + 600 (display + body), JetBrains Mono 400 (technical labels, loaded only where used). font-display: swap. -->
+    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/poppins-400.woff2') format('woff2'); }
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/poppins-600.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/fonts/jetbrains-mono-400.woff2') format('woff2'); }
+    </style>
 
     <!-- Preloader: shown only while the app bundle downloads; removed on first render (AGX-026). -->
     <style>
@@ -39,17 +43,15 @@
     </style>
 
     <!-- Floating lead form (lead-widget skill kit) — bottom-right; posts to our own /api/leads -->
-    <link rel="stylesheet" href="/lead-widget/lead-widget.css?v=2" />
-    <script src="/lead-widget/config.js?v=2" defer></script>
-    <script src="/lead-widget/lead-widget.js?v=2" defer></script>
+    <!-- Loaded after the page itself is interactive (window load + idle) so it never competes with LCP. -->
+    <script src="/lead-widget/loader.js?v=2" defer></script>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WD65DKC2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-52VWQFQV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <a class="skip-link" href="#main">Skip to content</a>
-    <div id="agx-preloader" role="status" aria-label="Loading AI Agentix">
+    <div id="agx-preloader" role="status" aria-label="Loading AGENTiX">
       <img class="agx-logo" src="/agentix-logo-dark.png" alt="AGENTiX" width="139" height="58" />
       <div class="agx-tag">Intelligent Automation</div>
     </div>

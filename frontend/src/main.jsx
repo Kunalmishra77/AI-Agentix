@@ -11,7 +11,9 @@ import './index.css'
 captureUtm()
 initAnalytics()
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root')
+
+const tree = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
@@ -24,8 +26,17 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>
 )
 
-// The preloader only covers the time the bundle takes to download; remove it as
-// soon as the app has painted — no artificial minimum, no waiting on fonts (AGX-026).
+// Build-time prerendered pages (scripts/prerender.mjs) already contain the real HTML:
+// hydrate it. The dev server, dist/404.html and any non-prerendered route have an empty
+// #root, so they render client-side as before.
+if (container.hasChildNodes() && container.dataset.ssr === '1') {
+  ReactDOM.hydrateRoot(container, tree)
+} else {
+  ReactDOM.createRoot(container).render(tree)
+}
+
+// The preloader only covers the time the bundle takes to download (client-rendered pages);
+// prerendered pages have it stripped from the HTML. Remove it as soon as the app has painted (AGX-026).
 requestAnimationFrame(() => {
   const el = document.getElementById('agx-preloader')
   if (!el) return

@@ -5,7 +5,7 @@ export default {
   slug: 'retail-ecommerce',
   heroImage: '/images/hero-ind-retail.webp',
   meta: {
-    title: 'AI for Retail & E-commerce — AI Agentix',
+    title: 'AI for Retail & E-commerce — AGENTiX',
     description: 'AI-powered shopping assistants, recovery campaigns, and inventory intelligence that drive revenue while you sleep.',
   },
   hero: {
@@ -51,7 +51,7 @@ export default {
   integrations: {
     eyebrow: 'Sell Everywhere',
     heading: 'Sell everywhere, manage from one place',
-    body: 'AI Agentix unifies your customer experience across every channel and platform your store sells on.',
+    body: 'AGENTiX unifies your customer experience across every channel and platform your store sells on.',
     tools: ['Shopify', 'WooCommerce', 'Amazon', 'Flipkart', 'WhatsApp Business', 'Instagram Shop', 'Google Shopping', 'Magento', 'BigCommerce', 'Mobile App', 'Website', 'Physical Store'],
   },
   proof: {
@@ -75,7 +75,7 @@ export default {
   },
   cta: {
     heading: 'Ready to Grow Your Retail Revenue?',
-    body: 'Join 1,000+ retail and e-commerce brands using AI Agentix to automate growth.',
+    body: 'Join 1,000+ retail and e-commerce brands using AGENTiX to automate growth.',
     ctas: [
       { label: 'Start Free Trial', to: '/contact', primary: true },
       { label: 'Talk to Sales', to: '/contact', primary: false },

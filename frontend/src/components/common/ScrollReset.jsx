@@ -1,4 +1,7 @@
 import { useLayoutEffect, useEffect, useRef } from 'react'
+
+// useLayoutEffect warns during server prerender (SSR-safe alias)
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 import { useLocation, useNavigationType } from 'react-router-dom'
 
 // New navigation (link click) → jump to the top. Back/forward → restore where the
@@ -37,7 +40,7 @@ export default function ScrollReset() {
     return () => { clearTimeout(t); window.removeEventListener('scroll', save) }
   }, [id])
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
     const isFirst = firstRender.current
     firstRender.current = false

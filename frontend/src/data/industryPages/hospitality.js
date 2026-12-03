@@ -5,7 +5,7 @@ export default {
   slug: 'hospitality',
   heroImage: '/images/hero-ind-hospitality.webp',
   meta: {
-    title: 'AI for Hospitality — AI Agentix',
+    title: 'AI for Hospitality — AGENTiX',
     description: 'Automate reservations, personalize guest experiences, and optimize revenue — so your team can focus on delivering exceptional service.',
   },
   hero: {
@@ -73,7 +73,7 @@ export default {
   },
   proof: {
     eyebrow: 'Hotel Success Stories',
-    heading: 'Hotels that transformed with AI Agentix',
+    heading: 'Hotels that transformed with AGENTiX',
     items: [
       { tag: 'Grand Palace Resort', stat: '32% RevPAR increase', text: 'Dynamic pricing AI optimized 640 room rates in real-time, capturing peak demand events automatically.', meta: '+32% RevPAR' },
       { tag: 'Coastline Boutique Hotel', stat: '96% guest satisfaction', text: 'AI concierge resolved 89% of guest requests without human intervention while maintaining personal touch.', meta: '96% satisfaction' },
@@ -92,7 +92,7 @@ export default {
   },
   cta: {
     heading: 'Elevate Your Guest Experience',
-    body: 'Join 300+ hotels and resorts already using AI Agentix to deliver exceptional hospitality at scale.',
+    body: 'Join 300+ hotels and resorts already using AGENTiX to deliver exceptional hospitality at scale.',
     ctas: [
       { label: 'Start Free Trial', to: '/contact', primary: true },
       { label: 'Talk to Sales', to: '/contact', primary: false },

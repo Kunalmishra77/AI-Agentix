@@ -1,0 +1,28 @@
+# AGENTiX
+
+> AGENTiX (Santure AI Private Limited) is a software company in Dwarka, New Delhi, India. It builds AI agents, CRM, business automation and custom software for businesses across India.
+
+- Address: T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075
+- Phone: +91 91823 43956
+- WhatsApp: +91 92171 67347
+- Email: aiagentix2025@gmail.com
+- Hours: Monday to Saturday, 10:00 to 19:00 IST
+
+## Software
+- [Custom software development](https://ai-agentix.com/software/custom-software-development): Software built around your workflow
+- [CRM](https://ai-agentix.com/software/crm): Leads and follow-ups in one place
+- [WhatsApp AI agent](https://ai-agentix.com/software/whatsapp-ai-agent): AI replies to enquiries
+- [AI voice agent](https://ai-agentix.com/software/ai-voice-agent): AI calling
+- [Hospital management](https://ai-agentix.com/software/hospital-management): Hospital and clinic software
+- [Property management](https://ai-agentix.com/software/property-management): Property and hotel software
+- [Gym management](https://ai-agentix.com/software/gym-management): Gym software
+
+## Company
+- [About](https://ai-agentix.com/about)
+- [Industries](https://ai-agentix.com/industries)
+- [Contact](https://ai-agentix.com/contact)
+- [Full details](https://ai-agentix.com/llms-full.txt)
+
+## Optional
+- [Portfolio](https://agentix-portfolio.vercel.app/)
+- [Privacy policy](https://ai-agentix.com/privacy)

@@ -8,7 +8,6 @@ import AIStudioHero from '../components/ai-studio/AIStudioHero'
 import AIStudioStats from '../components/ai-studio/AIStudioStats'
 import AIStudioCreate from '../components/ai-studio/AIStudioCreate'
 import AIStudioChannels from '../components/ai-studio/AIStudioChannels'
-import AIStudioPricing from '../components/ai-studio/AIStudioPricing'
 import AIStudioCta from '../components/ai-studio/AIStudioCta'
 
 export default function AIStudioPage() {
@@ -23,7 +22,6 @@ export default function AIStudioPage() {
         <AIStudioStats />
         <AIStudioCreate />
         <AIStudioChannels />
-        <AIStudioPricing />
         <AIStudioCta />
       </main>
       <SiteFooter />

@@ -6,7 +6,7 @@ export default {
   slug: 'finance-accounts',
   heroImage: '/images/hero-finance-accounts.webp',
   meta: {
-    title: 'Finance & Accounts Automation — AI Agentix',
+    title: 'Finance & Accounts Automation — AGENTiX',
     description: 'Automate invoicing, expense management, GST compliance, and financial reporting. Eliminate 85% of manual finance work while staying audit-ready.',
   },
   hero: {
@@ -72,9 +72,9 @@ export default {
     tools: ['Tally', 'QuickBooks', 'Zoho Books', 'SAP', 'Oracle', 'GSTN', 'ClearTax', 'RazorpayX', 'HDFC Bank', 'ICICI Bank', 'Excel', 'Power BI'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered Finance vs. Manual',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Invoice Processing', ai: '99% accurate, seconds', traditional: 'Manual entry, errors' },
       { cap: 'Month-End Close', ai: '2–3 days', traditional: '7+ days' },

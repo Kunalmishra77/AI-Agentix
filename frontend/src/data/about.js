@@ -1,19 +1,19 @@
 // About page content — verbatim from content-archive/pages/about.md.
 
 export const meta = {
-  title: "About AI Agentix — India's AI Automation Experts",
+  title: 'About AGENTiX | Software Company in Dwarka',
   description:
-    "Meet the team behind AI Agentix — India's fastest-growing AI automation agency. 25+ businesses automated, 96% client satisfaction.",
+    'Meet the team behind AGENTiX, a software and AI company in Dwarka, New Delhi, serving businesses across India.',
 }
 
 export const hero = {
   eyebrow: 'Our Story',
   heading: 'We Exist to Make AI Work for Every Business',
   body:
-    "AI Agentix was built on one belief: automation shouldn't be reserved for enterprises with million-dollar budgets. Every business in India — from a 5-person startup to a 500-person company — deserves AI that works for them.",
+    "AGENTiX was built on one belief: automation shouldn't be reserved for enterprises with million-dollar budgets. Every business in India — from a 5-person startup to a 500-person company — deserves AI that works for them.",
   nodes: [
     { value: '25+', label: 'Clients' },
-    { value: '96%', label: 'Satisfaction' },
+    { value: '97%', label: 'Satisfaction' },
     { value: '₹1Cr+', label: 'Generated' },
     { value: '1 Year', label: 'Experience' },
   ],
@@ -25,7 +25,7 @@ export const hero = {
 
 export const stats = [
   { value: '25+', label: 'Businesses Automated' },
-  { value: '96%', label: 'Client Satisfaction' },
+  { value: '97%', label: 'Client Satisfaction' },
   { value: '₹1Cr+', label: 'Revenue Generated for Clients' },
   { value: '1 Year', label: 'Of Building & Shipping' },
 ]
@@ -48,7 +48,7 @@ export const mission = {
     items: [
       { value: '100+', label: 'Businesses automated across India by end of 2026' },
       { value: '₹10Cr', label: 'Revenue generated for clients in 2026' },
-      { value: '5', label: 'Cities with an active AI Agentix presence' },
+      { value: '5', label: 'Cities with an active AGENTiX presence' },
       { value: 'Top 3', label: 'AI automation agencies in India (target)' },
     ],
   },
@@ -61,7 +61,7 @@ export const journey = {
     { date: 'Jan 2025', title: 'Founded in New Delhi', text: 'Started with a small founding team obsessed with one idea: make AI automation practical and affordable for Indian businesses of every size.' },
     { date: 'Feb 2025', title: 'First Clients Live', text: 'Deployed our first AI voice agent for a Delhi-based real estate firm, automating lead follow-up over WhatsApp. Reduced manual calling by 80%.' },
     { date: 'Apr 2025', title: 'Healthcare & Education Wins', text: 'Expanded into healthcare — built an appointment booking agent for a clinic chain that cut no-shows by 60%. Onboarded our first ed-tech client.' },
-    { date: 'Jun 2025', title: 'Platform Launch', text: 'Released the AI Agentix client dashboard — a unified hub for tracking live automations, ROI metrics, and agent performance in real time.' },
+    { date: 'Jun 2025', title: 'Platform Launch', text: 'Released the AGENTiX client dashboard — a unified hub for tracking live automations, ROI metrics, and agent performance in real time.' },
     { date: 'Sep 2025', title: 'Team & Stack Growing', text: 'Grew to a 10-person team. Added multilingual AI (Hindi, Marathi, Tamil) and native integrations for Tally, Razorpay, and WhatsApp Business API.' },
     { date: 'Now', title: '25+ Businesses Automated', text: 'Active deployments across real estate, healthcare, education, hospitality, and retail. Building toward 100 clients and a Pan-India presence by end of 2026.' },
   ],
@@ -94,18 +94,17 @@ export const different = {
 
 export const compare = {
   eyebrow: 'Why Choose Us',
-  heading: 'AI Agentix vs The Alternatives',
+  heading: 'AGENTiX vs The Alternatives',
   sub: "Side by side — so you can see exactly what you're choosing.",
-  cols: ['Typical Agencies', 'AI Agentix'],
+  cols: ['Typical Agencies', 'AGENTiX'],
   rows: [
     { label: 'Expertise', bad: 'Freelancers or generalist agencies', good: '15+ ML engineers + India domain consultants' },
     { label: 'Focus', bad: 'Western tools retrofitted for India', good: 'India-first: WhatsApp, GST, multilingual AI' },
     { label: 'Approach', bad: 'Off-the-shelf templates, minimal customisation', good: 'Custom-built automation for your exact workflow' },
     { label: 'Support', bad: 'Ticket queue, no dedicated contact', good: 'Dedicated account manager + 4hr response SLA' },
-    { label: 'Pricing', bad: 'Hidden fees, per-seat charges, annual lock-in', good: 'Transparent, milestone-based, results-tied' },
   ],
   bottom: 'Free strategy call · No pitch decks · Just honest advice',
-  cta: { label: 'Work With AI Agentix', to: '/contact' },
+  cta: { label: 'Work With AGENTiX', to: '/contact' },
 }
 
 // Leadership team — names, titles and qualifications as confirmed by the company.
@@ -115,16 +114,16 @@ export const compare = {
 // bio: opens the "View profile" modal; '' means no modal. Do NOT invent bios.
 export const leadership = {
   eyebrow: 'Leadership',
-  heading: 'The Team Building AI Agentix',
+  heading: 'The Team Building AGENTiX',
   sub: 'The people behind every automation we ship — driving strategy, engineering, and delivery.',
   members: [
     // Details and photos from the company deck "AGENTIX-AI-HIMS" (Sept 2026).
     { name: 'Anant Sanadhya', role: 'CEO & Founder', qualification: 'B.Pharma · MBA, IIM Calcutta', image: '/images/team/anant-sanadhya.webp', pending: false,
-      bio: 'Anant Sanadhya founded AI Agentix. A Bachelor of Pharmacy gives first-hand understanding of clinical workflows, drug management and pharmacy operations, and an MBA from IIM Calcutta, one of India’s top-ranked business schools, brings rigorous strategic, financial and operational thinking to how every solution is priced, positioned and rolled out. Anant leads the company’s direction, partnerships and healthcare vertical, translating real-world workflows into AI systems that businesses actually adopt.' },
+      bio: 'Anant Sanadhya founded AGENTiX. A Bachelor of Pharmacy gives first-hand understanding of clinical workflows, drug management and pharmacy operations, and an MBA from IIM Calcutta, one of India’s top-ranked business schools, brings rigorous strategic, financial and operational thinking to how every solution is priced, positioned and rolled out. Anant leads the company’s direction, partnerships and healthcare vertical, translating real-world workflows into AI systems that businesses actually adopt.' },
     { name: 'Vimlendra Tiwari', role: 'Co-Founder & CTO', qualification: 'B.Tech & M.Tech, IIT Kharagpur', image: '/images/team/vimlendra-tiwari.webp', pending: false,
-      bio: 'A B.Tech and M.Tech from IIT Kharagpur, one of India’s premier technology institutes, anchors deep engineering rigour in everything AI Agentix builds. Vimlendra Tiwari leads the technical build: the AI and voice models, the real-time integration layer, and the systems that connect every department without manual handoffs. Vimlendra also owns scalability, data architecture and interoperability standards, the engineering backbone that large deployments require.' },
+      bio: 'A B.Tech and M.Tech from IIT Kharagpur, one of India’s premier technology institutes, anchors deep engineering rigour in everything AGENTiX builds. Vimlendra Tiwari leads the technical build: the AI and voice models, the real-time integration layer, and the systems that connect every department without manual handoffs. Vimlendra also owns scalability, data architecture and interoperability standards, the engineering backbone that large deployments require.' },
     { name: 'Vitalsai Gorella', role: 'Co-Founder & CMO', qualification: 'B.Tech', image: '/images/team/vitalsai-gorella.webp', pending: false,
-      bio: 'Vitalsai Gorella is Co-Founder and Chief Marketing Officer of AI Agentix. A B.Tech foundation supports hands-on ownership of product execution and technical delivery across client engagements. Vitalsai drives go-to-market, organisational scale and cross-functional execution, bridging the founding vision and on-ground implementation so that every rollout goes live on schedule, with the right people and processes in place.' },
+      bio: 'Vitalsai Gorella is Co-Founder and Chief Marketing Officer of AGENTiX. A B.Tech foundation supports hands-on ownership of product execution and technical delivery across client engagements. Vitalsai drives go-to-market, organisational scale and cross-functional execution, bridging the founding vision and on-ground implementation so that every rollout goes live on schedule, with the right people and processes in place.' },
   ],
 }
 

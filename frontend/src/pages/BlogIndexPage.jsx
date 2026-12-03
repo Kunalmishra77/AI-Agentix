@@ -1,0 +1,22 @@
+import Seo from '../components/common/Seo'
+import SiteNav from '../components/layout/SiteNav'
+import SiteFooter from '../components/layout/SiteFooter'
+import { PageHero, LinkCards, softwareItems } from '../components/seo-pages/PageParts'
+import { blogIndex, BLOG_LIST } from '../data/blog'
+import { SOFTWARE_LIST } from '../data/softwarePages'
+
+export default function BlogIndexPage() {
+  const posts = BLOG_LIST.map((p) => ({ label: p.h1, to: p.path, desc: p.meta.description }))
+  return (
+    <>
+      <Seo title={blogIndex.meta.title} description={blogIndex.meta.description} />
+      <SiteNav />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <PageHero breadcrumb={blogIndex.breadcrumb} h1={blogIndex.h1} intro={blogIndex.intro} />
+        <LinkCards tone="white" heading="Latest articles" items={posts} />
+        <LinkCards tone="alt" heading="Our software" items={softwareItems(SOFTWARE_LIST.map((p) => p.slug))} />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

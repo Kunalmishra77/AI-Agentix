@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { SiWhatsapp } from 'react-icons/si'
 import { X, Send, ArrowRight, Mic, Volume2, VolumeX, Sparkles, Bot } from 'lucide-react'
 import { whatsappLink } from '../../data/site'
@@ -161,7 +161,7 @@ export default function AssistantWidget() {
       {/* sits above the floating lead-form button (bottom-right) */}
       <div
         className="agx-float fixed right-4 z-[61] flex flex-col items-end sm:right-5"
-        style={{ bottom: 'calc(5.5rem + env(safe-area-inset-bottom))' }}
+        style={{ bottom: 'calc(5.5rem + var(--agx-sticky-h, 0px) + env(safe-area-inset-bottom))' }}
         onMouseEnter={() => window.innerWidth >= 640 && !open && setPreview(true)}
         onMouseLeave={() => setPreview(false)}
       >
@@ -187,7 +187,7 @@ export default function AssistantWidget() {
               </div>
               <div className="px-4 py-3">
                 <p className="rounded-xl rounded-tl-sm bg-surface-alt px-3 py-2 text-xs leading-relaxed text-body">
-                  Hi 👋 Ask me anything about AI Agentix — I'll answer and take you there.
+                  Hi 👋 Ask me anything about AGENTiX — I'll answer and take you there.
                 </p>
                 <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-accent-strong">
                   Start chatting <ArrowRight className="h-3.5 w-3.5" />

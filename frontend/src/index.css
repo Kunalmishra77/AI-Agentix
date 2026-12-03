@@ -97,3 +97,9 @@ body.agx-drawer-open .lw-widget { display: none !important; }
 }
 /* the ads landing page has its own CTAs and mobile action bar: hide the site-wide floats */
 body.agx-lp .lw-widget { display: none !important; }
+
+/* Mobile sticky action bar (StickyActionBar) publishes --agx-sticky-h; floats sit above it. */
+:root { --agx-sticky-h: 0px; }
+@media (max-width: 767px) {
+  .lw-widget { bottom: calc(var(--lw-bottom, 25px) + var(--agx-sticky-h, 0px) + env(safe-area-inset-bottom)) !important; }
+}
