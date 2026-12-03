@@ -184,6 +184,8 @@ export function validateLead(type, raw = {}) {
 const DATA_DIR = path.resolve(process.env.LEADS_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data'))
 const LEADS_FILE = path.join(DATA_DIR, 'leads.jsonl')
 const NOTIFY_FILE = path.join(DATA_DIR, 'notifications.jsonl')
+// Submissions the bot checks rejected are kept here (never emailed) so a real person caught by mistake can be recovered.
+const SPAM_FILE = path.join(DATA_DIR, 'spam.jsonl')
 
 function ensureDir() {
   fs.mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 })
@@ -397,7 +399,7 @@ const leadLimiter = makeLimiter([
 ])
 // Minimum seconds between opening a form and submitting it (humans need more than a couple of seconds).
 const MIN_FILL_SECONDS = Number.isFinite(Number(process.env.LEAD_MIN_FILL_SECONDS)) && process.env.LEAD_MIN_FILL_SECONDS !== undefined && process.env.LEAD_MIN_FILL_SECONDS !== ''
-  ? Number(process.env.LEAD_MIN_FILL_SECONDS) : 2
+  ? Number(process.env.LEAD_MIN_FILL_SECONDS) : 1
 
 // ---------------------------------------------------------------- request handler
 
@@ -415,8 +417,8 @@ function normaliseBody(body = {}) {
       fields: { name, phone, email, message, service: body.service },
       consent: body.consent === 'yes' || body.consent === 'on' || body.consent === 'true',
       marketing: body.marketing_consent === 'yes' || body.marketing_consent === 'on',
-      hp: body.website || '',
-      elapsed: Number(body.form_elapsed),
+      hp: body.agx_hp_x7 || body.website || '',
+      elapsed: body.form_elapsed == null || body.form_elapsed === '' ? NaN : Number(body.form_elapsed),
       pageUrl: body.page_url,
       utm: {},
     }
@@ -426,8 +428,8 @@ function normaliseBody(body = {}) {
     fields: body.fields && typeof body.fields === 'object' ? body.fields : {},
     consent: body.consent === true,
     marketing: body.marketingConsent === true || body.type === 'newsletter',
-    hp: body.hp || '',
-    elapsed: Number(body.elapsed),
+    hp: body.hp || body.agx_hp_x7 || '',
+    elapsed: body.elapsed == null || body.elapsed === '' ? NaN : Number(body.elapsed),
     pageUrl: body.pageUrl,
     utm: body.utm,
   }
@@ -459,7 +461,13 @@ export function leadHandler({ origins }) {
 
     // Bots: honeypot filled, time-to-submit missing/too short. Answer OK (same shape as
     // success) so they don't learn the rule or retry, but record and email nothing.
-    if (b.hp || !Number.isFinite(b.elapsed) || b.elapsed < MIN_FILL_SECONDS) {
+    // A missing elapsed value is accepted (old cached pages do not send it); only a filled honeypot
+    // or an impossibly fast submit is treated as a bot. Rejected payloads are kept in spam.jsonl.
+    const tooFast = Number.isFinite(b.elapsed) && b.elapsed < MIN_FILL_SECONDS
+    if (b.hp || tooFast) {
+      const reason = b.hp ? 'honeypot' : 'too-fast'
+      console.warn(`[leads] flagged as spam (${reason}) type=${b.type} page=${b.pageUrl || ''}`)
+      appendLine(SPAM_FILE, { receivedAt: new Date().toISOString(), reason, type: b.type, fields: b.fields, pageUrl: b.pageUrl, elapsed: b.elapsed }).catch(() => {})
       return res.json({ ok: true, id: 'ok' })
     }
 

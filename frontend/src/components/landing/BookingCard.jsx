@@ -250,7 +250,7 @@ export default function BookingCard({ id = 'book', compact = false }) {
               {/* bots fill hidden fields; people never see this */}
               <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
                 <label htmlFor={`${id}-site`}>Leave this empty</label>
-                <input id={`${id}-site`} ref={hp} name="company_site" tabIndex={-1} autoComplete="off" />
+                <input id={`${id}-site`} ref={hp} name="agx_hp_x7" tabIndex={-1} autoComplete="off" />
               </div>
 
               <div className="mt-4">

@@ -257,7 +257,7 @@ export default function ContactForms() {
           {/* honeypot — hidden from people, bots fill it */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label htmlFor="f-hp-company-site">Leave this empty</label>
-            <input ref={hpRef} id="f-hp-company-site" name="company_site" type="text" tabIndex={-1} autoComplete="off" />
+            <input ref={hpRef} id="f-hp-company-site" name="agx_hp_x7" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
           <div className="mt-6 space-y-3 rounded-xl border border-line bg-surface-alt/60 p-4">

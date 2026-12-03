@@ -4,7 +4,7 @@
   function load() {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/lead-widget/lead-widget.css?v=2'; document.head.appendChild(l);
     var c = document.createElement('script'); c.src = '/lead-widget/config.js?v=3';
-    c.onload = function () { var w = document.createElement('script'); w.src = '/lead-widget/lead-widget.js?v=3'; document.body.appendChild(w); };
+    c.onload = function () { var w = document.createElement('script'); w.src = '/lead-widget/lead-widget.js?v=4'; document.body.appendChild(w); };
     document.body.appendChild(c);
   }
   function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(load, { timeout: 4000 }); }

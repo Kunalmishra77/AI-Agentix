@@ -46,7 +46,6 @@ export async function submitLead(type, fields, { consent, marketing = false, sta
         consent: consent === true,
         marketingConsent: marketing === true,
         hp,
-        website: hp, // honeypot under the name the widget/server also use
         form_started_at: new Date(startedAt).toISOString(),
         elapsed: Math.round((Date.now() - startedAt) / 1000),
         pageUrl: window.location.href,

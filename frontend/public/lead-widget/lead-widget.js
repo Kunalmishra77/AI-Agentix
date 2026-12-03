@@ -98,7 +98,7 @@
     var phoneRe = new RegExp(cfg.phonePattern);
     function f(name) { return form.elements[name]; }
 
-    if (!f('website')) form.insertAdjacentHTML('beforeend', '<input type="text" name="website" class="lw-hp" tabindex="-1" autocomplete="off" aria-hidden="true">');
+    if (!f('agx_hp_x7')) form.insertAdjacentHTML('beforeend', '<input type="text" name="agx_hp_x7" class="lw-hp" tabindex="-1" autocomplete="off" aria-hidden="true">');
 
     function showError(msg) { errorBox.textContent = msg; errorBox.hidden = false; }
     function clearError() { errorBox.textContent = ''; if (opts.hideErrorBox) errorBox.hidden = true; }

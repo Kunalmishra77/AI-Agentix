@@ -76,16 +76,18 @@ test('honeypot: fake ok, nothing stored or emailed', async () => {
   assert.equal(sent.length, mails)
 })
 
-test('time check: too fast or missing elapsed is silently dropped; slow enough is stored', async () => {
+test('time check: impossibly fast is dropped (kept in spam.jsonl); missing elapsed and normal speed are stored', async () => {
   const leads = readLeads().length
-  for (const extra of [{ elapsed: 1 }, { elapsed: 2 }, { elapsed: undefined }, { elapsed: null }]) {
+  for (const extra of [{ elapsed: 0 }, { elapsed: 2 }]) {
     const r = await post(popup(extra))
     assert.equal(r.status, 200)
     assert.equal((await r.json()).ok, true)
   }
   assert.equal(readLeads().length, leads)
   assert.equal((await post(popup({ elapsed: 3 }))).status, 200)
-  assert.equal(readLeads().length, leads + 1)
+  assert.equal((await post(popup({ elapsed: undefined }))).status, 200)
+  assert.equal((await post(popup({ elapsed: null }))).status, 200)
+  assert.equal(readLeads().length, leads + 3)
 })
 
 test('rate limit: configurable per-IP limit returns 429 and stores nothing extra', async () => {
@@ -96,4 +98,13 @@ test('rate limit: configurable per-IP limit returns 429 and stores nothing extra
   assert.equal(r.status, 429)
   assert.equal(readLeads().length, leads)
   assert.equal((await post(popup(), '10.77.0.2')).status, 200, 'other IPs unaffected')
+})
+
+test('honeypot under either field name is dropped and recorded in spam.jsonl', async () => {
+  const leads = readLeads().length
+  assert.equal((await post(popup({ hp: 'http://spam.example' }))).status, 200)
+  assert.equal((await post({ ...popup(), hp: '', agx_hp_x7: 'x' })).status, 200)
+  assert.equal(readLeads().length, leads)
+  const spam = fs.readFileSync(path.join(DIR, 'spam.jsonl'), 'utf8').trim().split('\n')
+  assert.ok(spam.length >= 2)
 })
