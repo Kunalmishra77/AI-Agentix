@@ -6,7 +6,7 @@ export default {
   slug: 'ai-voice-chat',
   heroImage: '/images/voice-chat.webp',
   meta: {
-    title: 'AI Voice & Chat Agents — AI Agentix',
+    title: 'AI Voice & Chat Agents — AGENTiX',
     description: 'Human-like voice and chat agents that qualify leads, resolve support queries, and book meetings 24/7 — across WhatsApp, phone, website, and social channels.',
   },
   hero: {
@@ -71,9 +71,9 @@ export default {
     tools: ['WhatsApp', 'Voice / Phone', 'Website Chat', 'Instagram', 'SMS', 'Email', 'Messenger', 'Telegram', 'HubSpot', 'Salesforce', 'Zoho CRM', 'Slack'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI Agents vs. Human-Only Teams',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Availability', ai: '24/7/365', traditional: 'Business hours only' },
       { cap: 'Response Time', ai: 'Instant, every time', traditional: 'Minutes to hours' },

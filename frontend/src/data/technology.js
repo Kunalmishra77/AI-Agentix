@@ -3,8 +3,8 @@
 //  no mock/telemetry data. The 8 agents are shown as an honest fleet roster.)
 
 export const meta = {
-  title: 'Technology — AI Agentix',
-  description: 'The AI stack behind AI Agentix — agentic AI, RAG pipelines, voice agents, and 200+ integrations, with India hosting available.',
+  title: 'Technology — AGENTiX',
+  description: 'The AI stack behind AGENTiX — agentic AI, RAG pipelines, voice agents, and 200+ integrations, with India hosting available.',
 }
 
 export const hero = {
@@ -91,7 +91,7 @@ export const integrations = {
 export const security = {
   eyebrow: 'Security & Compliance',
   heading: 'Enterprise Security by Default',
-  body: 'Security is designed into every AI Agentix deployment. Your data is never used to train shared models.',
+  body: 'Security is designed into every AGENTiX deployment. Your data is never used to train shared models.',
   items: [
     { icon: 'lock', title: 'End-to-End Encryption', desc: 'Data is encrypted in transit and at rest, with encryption keys held in a managed key service and access limited to authorised systems.' },
     { icon: 'shield', title: 'Built for the DPDP Act, 2023', desc: "Designed around India's Digital Personal Data Protection Act, 2023 — consent capture, data minimisation, retention limits and breach response." },

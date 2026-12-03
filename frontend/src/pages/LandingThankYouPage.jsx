@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { CalendarCheck, MessageCircle, PhoneCall, ClipboardList, Sparkles } from 'lucide-react'
 import { SiWhatsapp } from 'react-icons/si'
 import Seo from '../components/common/Seo'
@@ -10,7 +10,7 @@ import { reportAdsConversion } from '../lib/analytics'
 // Reached only after the server confirmed the booking (BookingCard navigates here with
 // replace, so Back/refresh never resubmits). The Google Ads conversion fires once per lead id.
 const NEXT = [
-  { icon: MessageCircle, t: 'Confirmation on WhatsApp', d: 'We confirm your slot by WhatsApp or call within 4 business hours.' },
+  { icon: MessageCircle, t: 'Confirmation on WhatsApp', d: 'We confirm your slot by WhatsApp or call during office hours (Mon–Sat, 10 AM–7 PM).' },
   { icon: ClipboardList, t: 'A few quick questions', d: 'So the call is about your business, not a generic pitch.' },
   { icon: PhoneCall, t: 'Your free 30-minute call', d: 'We show what to automate first and what it would save you.' },
 ]
@@ -30,14 +30,14 @@ export default function LandingThankYouPage() {
     return () => document.body.classList.remove('agx-lp')
   }, [booked])
 
-  const waText = `Hi AI Agentix, I just booked a free AI call${day && slot ? ` for ${day}, ${slot}` : ''}.`
+  const waText = `Hi AGENTiX, I just booked a free AI call${day && slot ? ` for ${day}, ${slot}` : ''}.`
 
   return (
     <>
-      <Seo title="Your call is booked — AI Agentix" description="Thank you for booking a free AI automation call." noindex />
+      <Seo title="Your call is booked — AGENTiX" description="Thank you for booking a free AI automation call." noindex />
       <header className="border-b border-line bg-white">
         <div className="container-x flex h-[68px] items-center">
-          <Link to="/" aria-label="AI Agentix home"><img src="/agentix-logo-dark.png" alt="AGENTiX" className="h-10 w-auto md:h-11" /></Link>
+          <Link to="/" aria-label="AGENTiX home"><img src="/agentix-logo-dark.png" alt="AGENTiX" width="300" height="125" className="h-10 w-auto md:h-11" /></Link>
         </div>
       </header>
       <main id="main" tabIndex={-1} className="outline-none">
@@ -82,7 +82,7 @@ export default function LandingThankYouPage() {
             </ol>
 
             <p className="mt-12 text-center text-sm text-body">
-              While you wait, see <Link to="/case-studies" className="font-semibold text-accent-strong underline underline-offset-2">how other businesses use AI Agentix</Link>.
+              While you wait, see <Link to="/case-studies" className="font-semibold text-accent-strong underline underline-offset-2">how other businesses use AGENTiX</Link>.
             </p>
           </div>
         </section>

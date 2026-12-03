@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { hero } from '../../data/caseStudies'
 
 export default function CaseStudiesHero() {

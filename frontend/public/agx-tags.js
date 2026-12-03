@@ -1,5 +1,7 @@
 /*
- * Google Tag Manager for ai-agentix.com: two containers, both shared by the marketing team.
+ * Google Tag Manager for ai-agentix.com: two containers, both kept on purpose.
+ * GTM-WD65DKC2 holds the Google Ads conversion tags (AW-18596728896) and GTM-52VWQFQV holds GA4.
+ * Do NOT remove WD65DKC2 until its Ads conversions are rebuilt inside GTM-52VWQFQV (checked 2026-12-03).
  * Loaded synchronously as the FIRST script in <head> on every page (index.html and every
  * prerendered route copy it). It lives in its own file, not inline, so the
  * Content-Security-Policy can keep forbidding inline scripts.
@@ -13,8 +15,9 @@
  * in GTM (Meta pixel, LinkedIn, Hotjar, ...) must be given a consent check in GTM before publishing.
  *
  * Events the site pushes for GTM triggers:
- *   generate_lead {form_type}      a site form was accepted by the server (contact, audit, demo, lp, newsletter)
- *   lead_form_submit {form_name}   the floating "Book an appointment" widget was submitted
+ *   generate_lead {form_type}      THE conversion event: a form was accepted by the server (contact, audit, demo, lp,
+ *                                  newsletter, popup). Count conversions from this only, not the thank-you page view.
+ *   whatsapp_click / phone_click / email_click   clicks on wa.me / tel: / mailto: links
  *   agx_page_view {page_path, page_title}   in-app navigation (the site is a single-page app)
  */
 (function (w, d) {
@@ -26,12 +29,12 @@
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('agx_consent') || 'null'); } catch (e) { /* private mode */ }
   var analytics = !!(saved && saved.analytics);
-  var ads = !!(saved && saved.analytics && saved.ads);
+  var ads = !!(saved && saved.ads); // own flag; ad_personalization follows it
   w.gtag('consent', 'default', {
     analytics_storage: analytics ? 'granted' : 'denied',
     ad_storage: ads ? 'granted' : 'denied',
     ad_user_data: ads ? 'granted' : 'denied',
-    ad_personalization: 'denied',
+    ad_personalization: ads ? 'granted' : 'denied',
     functionality_storage: 'granted',
     security_storage: 'granted',
   });

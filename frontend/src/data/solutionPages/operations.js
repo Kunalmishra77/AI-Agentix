@@ -5,7 +5,7 @@ export default {
   slug: 'operations',
   heroImage: '/images/hero-operations.webp',
   meta: {
-    title: 'Operations Automation — AI Agentix',
+    title: 'Operations Automation — AGENTiX',
     description: 'Workflow automation, document processing, approvals, and real-time ops visibility — all connected. Eliminate 70% of manual operations work with AI.',
   },
   hero: {
@@ -83,9 +83,9 @@ export default {
     tools: ['SAP', 'Oracle', 'Zoho', 'Tally', 'Salesforce', 'Slack', 'Microsoft Teams', 'Google Workspace', 'QuickBooks', 'DocuSign', 'Zapier', 'Power BI'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered Ops vs. Manual',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Manual Task Volume', ai: '70% eliminated', traditional: '100% manual' },
       { cap: 'Document Processing', ai: 'Seconds, auto-extracted', traditional: 'Minutes–hours, manual entry' },

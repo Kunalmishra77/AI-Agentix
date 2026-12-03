@@ -84,9 +84,9 @@ const INTENTS = [
     key: 'about',
     test: /\b(ceo|founder|co-?founder|owner|team|leadership|who are you|about (you|the company|ai agentix)|company)\b|kaun ho|कौन/i,
     reply: {
-      en: 'AI Agentix is a product of Santure AI Private Limited, based in New Delhi. You can read about our mission, journey and leadership team on the About page — taking you there.',
-      hinglish: 'AI Agentix, Santure AI Private Limited (New Delhi) ka product hai. Hamari mission, journey aur leadership team ke baare me About page par padh sakte hain — main aapko wahan le ja raha hoon.',
-      hi: 'AI Agentix, Santure AI Private Limited (New Delhi) का product है। हमारी mission, journey और leadership team के बारे में About page पर पढ़ें — मैं आपको वहाँ ले जा रहा हूँ।',
+      en: 'AGENTiX is a product of Santure AI Private Limited, based in New Delhi. You can read about our mission, journey and leadership team on the About page — taking you there.',
+      hinglish: 'AGENTiX, Santure AI Private Limited (New Delhi) ka product hai. Hamari mission, journey aur leadership team ke baare me About page par padh sakte hain — main aapko wahan le ja raha hoon.',
+      hi: 'AGENTiX, Santure AI Private Limited (New Delhi) का product है। हमारी mission, journey और leadership team के बारे में About page पर पढ़ें — मैं आपको वहाँ ले जा रहा हूँ।',
     },
     action: { navigate: '/about', anchor: null, highlight: false },
   },
@@ -94,9 +94,9 @@ const INTENTS = [
     key: 'contact',
     test: /demo|book|audit|schedule|meeting|appointment|consult|contact|reach|talk to|speak|baat|sampark|milna|संपर्क|डेमो|बात/i,
     reply: {
-      en: 'You can book a free AI audit or a live demo on our Contact page — it takes a minute. Our team usually replies within 4 business hours. You can also ' + WA + '.',
-      hinglish: 'Contact page par aap free AI audit ya live demo book kar sakte hain — 1 minute lagta hai. Hamari team aam taur par 4 business hours me reply karti hai. Aap WhatsApp bhi kar sakte hain (neeche left me green button).',
-      hi: 'Contact page पर आप free AI audit या live demo book कर सकते हैं। हमारी team आमतौर पर 4 business hours में जवाब देती है। आप WhatsApp भी कर सकते हैं (नीचे बाईं ओर green button)।',
+      en: 'You can book a free AI audit or a live demo on our Contact page — it takes a minute. Our team replies during office hours (Mon–Sat, 10 AM–7 PM). You can also ' + WA + '.',
+      hinglish: 'Contact page par aap free AI audit ya live demo book kar sakte hain — 1 minute lagta hai. Hamari team office hours (Mon–Sat, 10 AM–7 PM) me reply karti hai. Aap WhatsApp bhi kar sakte hain (neeche left me green button).',
+      hi: 'Contact page पर आप free AI audit या live demo book कर सकते हैं। हमारी team ऑफिस समय (सोम–शनि, सुबह 10 से शाम 7) में जवाब देती है। आप WhatsApp भी कर सकते हैं (नीचे बाईं ओर green button)।',
     },
     action: { navigate: '/contact', anchor: null, highlight: false },
   },
@@ -104,9 +104,9 @@ const INTENTS = [
     key: 'phone',
     test: /\b(your|aapka|apka|contact|whatsapp) (number|no\.?)|\bnumber (kya|do|bhejo|please)|phone|mobile|e-?mail|address|office|location|नंबर|ईमेल|फ़ोन|पता/i,
     reply: {
-      en: 'Phone: +91 92170 64245 · WhatsApp: +91 92171 67347 · Email: myai@ai-agentix.com · Office: T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075.',
-      hinglish: 'Phone: +91 92170 64245 · WhatsApp: +91 92171 67347 · Email: myai@ai-agentix.com · Office: New Delhi. Sabse jaldi reply ke liye WhatsApp karein (neeche left me green button).',
-      hi: 'Phone: +91 92170 64245 · WhatsApp: +91 92171 67347 · Email: myai@ai-agentix.com · Office: New Delhi। सबसे जल्दी जवाब के लिए WhatsApp करें (नीचे बाईं ओर green button)।',
+      en: 'Phone: +91 91823 43956 · WhatsApp: +91 92171 67347 · Email: aiagentix2025@gmail.com · Office: T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075 · Hours: Mon–Sat, 10 AM–7 PM IST.',
+      hinglish: 'Phone: +91 91823 43956 · WhatsApp: +91 92171 67347 · Email: aiagentix2025@gmail.com · Office: Dwarka, New Delhi · Timing: Mon–Sat, 10 AM–7 PM. Sabse jaldi reply ke liye WhatsApp karein (neeche left me green button).',
+      hi: 'Phone: +91 91823 43956 · WhatsApp: +91 92171 67347 · Email: aiagentix2025@gmail.com · Office: Dwarka, New Delhi · समय: सोम–शनि, सुबह 10 से शाम 7 बजे। सबसे जल्दी जवाब के लिए WhatsApp करें (नीचे बाईं ओर green button)।',
     },
   },
   {

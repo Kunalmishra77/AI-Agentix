@@ -5,7 +5,7 @@ export default {
   slug: 'sales-automation',
   heroImage: '/images/hero-sales-automation.webp',
   meta: {
-    title: 'Sales Automation — AI Agentix',
+    title: 'Sales Automation — AGENTiX',
     description: 'Qualify every lead in 90 seconds, automate multi-channel outreach, and close 3x more deals with AI-powered sales automation.',
   },
   hero: {
@@ -95,9 +95,9 @@ export default {
     tools: ['Salesforce', 'HubSpot', 'Zoho CRM', 'Pipedrive', 'Gmail', 'Outlook', 'LinkedIn', 'WhatsApp', 'Slack', 'Zapier', 'Calendly', 'Zoom'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered Sales vs. Traditional',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Lead Response Time', ai: '< 90 seconds', traditional: '2–4 hours' },
       { cap: 'Lead Scoring', ai: 'AI-powered, real-time', traditional: 'Manual, subjective' },
@@ -128,7 +128,7 @@ export default {
   },
   cta: {
     heading: 'Ready to 3x Your Sales Pipeline?',
-    body: 'Join 200+ companies using AI Agentix to automate their sales process. Start with a free AI audit.',
+    body: 'Join 200+ businesses using AGENTiX to automate their sales process. Start with a free AI audit.',
     ctas: [
       { label: 'Get Free Sales Audit', to: '/contact', primary: true },
       { label: 'See Case Studies', to: '/case-studies', primary: false },

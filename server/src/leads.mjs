@@ -21,7 +21,10 @@ const SMTP = {
   pass: process.env.SMTP_PASS || '',
 }
 const FROM = process.env.LEAD_FROM || SMTP.user
-const NOTIFY_TO = (process.env.LEAD_NOTIFY_TO || '').split(',').map((s) => s.trim()).filter(Boolean)
+// Every form (contact, audit, demo, partner, landing page, newsletter, floating widget) goes through
+// this one handler, so every lead is emailed to LEAD_NOTIFY_TO (default: the company inbox).
+export const DEFAULT_NOTIFY_TO = 'aiagentix2025@gmail.com'
+const NOTIFY_TO = (process.env.LEAD_NOTIFY_TO || DEFAULT_NOTIFY_TO).split(',').map((s) => s.trim()).filter(Boolean)
 
 // ---------------------------------------------------------------- field rules
 
@@ -59,6 +62,7 @@ const SCHEMAS = {
     industry: { kind: 'select' },
     teamSize: { kind: 'select' },
     automate: { kind: 'multi' },
+    service: { kind: 'text', max: 200 },
   },
   demo: {
     name: { kind: 'text', required: true, max: 100 },
@@ -84,6 +88,7 @@ const SCHEMAS = {
     name: { kind: 'text', required: true, max: 100 },
     phone: { kind: 'phone', required: true },
     email: { kind: 'email' },
+    service: { kind: 'text', max: 200 },
     message: { kind: 'text', max: 1000 },
   },
   newsletter: {
@@ -97,6 +102,7 @@ const SCHEMAS = {
     need: { kind: 'multi' },
     date: { kind: 'date', required: true },
     callSlot: { kind: 'select', required: true },
+    service: { kind: 'text', max: 200 },
   },
 }
 
@@ -104,7 +110,7 @@ const LABELS = {
   name: 'Name', phone: 'Phone', email: 'Email', company: 'Company', industry: 'Industry', teamSize: 'Team size',
   automate: 'Wants to automate', date: 'Preferred date', timeSlot: 'Time slot', focus: 'Demo focus', attendees: 'Attendees',
   agency: 'Company / agency', website: 'Website', partnershipType: 'Partnership type', clientBase: 'Client base',
-  lookingFor: 'Looking for', message: 'Message', need: 'Wants help with', callSlot: 'Preferred call time (IST)',
+  lookingFor: 'Looking for', service: 'Service requirement', message: 'Message', need: 'Wants help with', callSlot: 'Preferred call time (IST)',
 }
 
 export const isEmail = (v) => /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(v) && v.length <= 254
@@ -208,6 +214,9 @@ export const readLeads = () => readLines(LEADS_FILE)
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 
 let transporter = null
+// Tests inject a mock transport ({ sendMail }) so no real email is ever sent.
+export function setMailTransport(t) { transporter = t }
+export const notifyRecipients = () => [...NOTIFY_TO]
 export const emailConfigured = () => !!(SMTP.host && SMTP.user && SMTP.pass && NOTIFY_TO.length)
 function getTransport() {
   if (!transporter) {
@@ -239,10 +248,22 @@ function buildEmail(lead) {
   return { subject, text, html }
 }
 
+// Owner-run check after deploy: verifies SMTP login and sends one clearly-marked test email.
+export async function sendTestEmail() {
+  if (!emailConfigured()) throw new Error('SMTP_HOST / SMTP_USER / SMTP_PASS (and LEAD_NOTIFY_TO) are not set in server/.env')
+  await getTransport().verify()
+  await getTransport().sendMail({
+    from: { name: 'AGENTiX Website', address: FROM }, to: NOTIFY_TO,
+    subject: 'TEST: AGENTiX website lead notification',
+    text: 'If you can read this in your Inbox (not Spam), website lead emails are working.',
+  })
+  return NOTIFY_TO
+}
+
 async function sendEmail(lead) {
   const { subject, text, html } = buildEmail(lead)
   await getTransport().sendMail({
-    from: { name: 'AI Agentix Website', address: FROM },
+    from: { name: 'AGENTiX Website', address: FROM },
     to: NOTIFY_TO,
     replyTo: lead.fields.email || undefined,
     subject, text, html,
@@ -368,7 +389,15 @@ function makeLimiter(limits) {
     return true
   }
 }
-const leadLimiter = makeLimiter([{ window: 60_000, max: 5 }, { window: 24 * 3600_000, max: 30 }])
+// Per-IP limits, configurable from env (in-memory; resets on restart, which is fine for spam control).
+const posInt = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.floor(Number(v)) : d)
+const leadLimiter = makeLimiter([
+  { window: 60_000, max: posInt(process.env.LEAD_RATE_PER_MIN, 5) },
+  { window: 24 * 3600_000, max: posInt(process.env.LEAD_RATE_PER_DAY, 30) },
+])
+// Minimum seconds between opening a form and submitting it (humans need more than a couple of seconds).
+const MIN_FILL_SECONDS = Number.isFinite(Number(process.env.LEAD_MIN_FILL_SECONDS)) && process.env.LEAD_MIN_FILL_SECONDS !== undefined && process.env.LEAD_MIN_FILL_SECONDS !== ''
+  ? Number(process.env.LEAD_MIN_FILL_SECONDS) : 2
 
 // ---------------------------------------------------------------- request handler
 
@@ -383,7 +412,7 @@ function normaliseBody(body = {}) {
     const { name, phone, email, message } = body
     return {
       type: body.form_source === 'popup' ? 'popup' : String(body.form_source || ''),
-      fields: { name, phone, email, message },
+      fields: { name, phone, email, message, service: body.service },
       consent: body.consent === 'yes' || body.consent === 'on' || body.consent === 'true',
       marketing: body.marketing_consent === 'yes' || body.marketing_consent === 'on',
       hp: body.website || '',
@@ -428,9 +457,9 @@ export function leadHandler({ origins }) {
 
     const b = normaliseBody(req.body)
 
-    // Bots: honeypot filled or submitted faster than a human can type. Answer OK so
-    // they don't retry, but record nothing.
-    if (b.hp || (Number.isFinite(b.elapsed) && b.elapsed < 2)) {
+    // Bots: honeypot filled, time-to-submit missing/too short. Answer OK (same shape as
+    // success) so they don't learn the rule or retry, but record and email nothing.
+    if (b.hp || !Number.isFinite(b.elapsed) || b.elapsed < MIN_FILL_SECONDS) {
       return res.json({ ok: true, id: 'ok' })
     }
 

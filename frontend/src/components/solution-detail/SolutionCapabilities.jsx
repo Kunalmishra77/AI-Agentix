@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { Check } from 'lucide-react'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
@@ -73,7 +73,7 @@ export default function SolutionCapabilities({ capabilities }) {
           >
             {c.image ? (
               <div className="relative aspect-[4/3]">
-                <img src={c.image} alt={c.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <img src={c.image} alt={c.name} loading="lazy" decoding="async" width="960" height="720" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
                 <span className="absolute bottom-5 left-5 rounded-pill bg-white/95 px-3.5 py-1.5 text-xs font-bold text-heading shadow">
                   {c.name}

@@ -11,7 +11,7 @@
  *
  * Set window.LeadWidgetConfig before this script loads (see README.md). Every key is optional.
  *
- * AI Agentix changes to the skill's kit: an unticked consent checkbox (DPDP Act 2023)
+ * AGENTiX changes to the skill's kit: an unticked consent checkbox (DPDP Act 2023)
  * that must be ticked before submit (consentHtml / consentError). Everything else
  * is unchanged.
  */
@@ -55,8 +55,7 @@
     consentHtml: '',                         // when set, an unticked checkbox with this label is required before submit
     consentError: 'Please tick the consent box to continue.',
 
-    gtagEvent: 'generate_lead',              // sent with gtag() if present
-    dataLayerEvent: 'lead_form_submit'       // pushed to dataLayer for Google Tag Manager
+    dataLayerEvent: 'generate_lead'       // pushed to dataLayer for Google Tag Manager
   };
 
   var cfg = {};
@@ -147,8 +146,7 @@
           if (!(json && json.ok)) throw new Error((json && json.message) || 'Something went wrong. Please try again.');
 
           var source = data.get('form_source');
-          if (typeof window.gtag === 'function' && cfg.gtagEvent) window.gtag('event', cfg.gtagEvent, { form_name: source });
-          if (cfg.dataLayerEvent) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: cfg.dataLayerEvent, form_name: source }); }
+          if (cfg.dataLayerEvent) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: cfg.dataLayerEvent, form_type: 'popup', form_name: source }); }
 
           var first = f('name') ? f('name').value.trim().split(/\s+/)[0] : '';
           var url = cfg.thankYouUrl + (cfg.thankYouUrl.indexOf('?') === -1 ? '?' : '&') + 'n=' + encodeURIComponent(first);
@@ -221,6 +219,8 @@
     function autoShow(showAfterMs, stayOpenMs) {
       setTimeout(function () {
         if (w.classList.contains('is-open')) return;
+        // never auto-open on phones: it covers the page, the cookie banner and the sticky action bar
+        if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) return;
         open();
         autoTimer = setTimeout(function () { if (!engaged) minimise(); }, stayOpenMs);
       }, showAfterMs);

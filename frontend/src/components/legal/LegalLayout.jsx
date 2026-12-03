@@ -1,5 +1,5 @@
 import Seo from '../common/Seo'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ShieldCheck, CalendarDays, Building2, Mail, ArrowUpRight } from 'lucide-react'
 import SiteNav from '../layout/SiteNav'
 import SiteFooter from '../layout/SiteFooter'

@@ -6,7 +6,7 @@ export default {
   slug: 'manufacturing',
   heroImage: '/images/hero-ind-manufacturing.webp',
   meta: {
-    title: 'AI for Manufacturing — AI Agentix',
+    title: 'AI for Manufacturing — AGENTiX',
     description: 'Predictive maintenance, quality vision systems, and production AI that reduce downtime, improve quality, and cut operational costs across your factory floor.',
   },
   hero: {
@@ -87,16 +87,16 @@ export default {
   faq: {
     heading: 'Manufacturing AI — Questions Answered',
     items: [
-      { q: 'Does this require replacing our existing equipment?', a: 'No. AI Agentix connects to your existing PLCs, SCADA systems, and ERP via IoT gateways and APIs. Most manufacturers go live without any capital equipment replacement.' },
+      { q: 'Does this require replacing our existing equipment?', a: 'No. AGENTiX connects to your existing PLCs, SCADA systems, and ERP via IoT gateways and APIs. Most manufacturers go live without any capital equipment replacement.' },
       { q: 'How quickly can we see ROI from predictive maintenance?', a: 'Most manufacturers see positive ROI within 3-4 months. The first prevented breakdown event often pays for an entire year of the platform.' },
       { q: 'What ERPs and manufacturing systems do you support?', a: 'We integrate with SAP, Oracle Manufacturing, Microsoft Dynamics, Epicor, Infor, and all major ERP platforms via standard APIs and custom connectors.' },
       { q: 'Is the AI reliable enough for safety-critical applications?', a: 'Yes. Our safety monitoring AI has 99.2% detection accuracy and operates in real-time with under 200ms latency. All safety alerts are logged, audited, and never suppressed.' },
-      { q: 'Can this work in multi-plant or multi-country environments?', a: 'Absolutely. AI Agentix supports multi-plant deployments with centralized dashboards, plant-specific configurations, and aggregated reporting across locations.' },
+      { q: 'Can this work in multi-plant or multi-country environments?', a: 'Absolutely. AGENTiX supports multi-plant deployments with centralized dashboards, plant-specific configurations, and aggregated reporting across locations.' },
     ],
   },
   cta: {
     heading: 'Modernize Your Factory Floor',
-    body: 'Join 150+ manufacturers using AI Agentix to reduce downtime, improve quality, and cut costs.',
+    body: 'Join 150+ manufacturers using AGENTiX to reduce downtime, improve quality, and cut costs.',
     ctas: [
       { label: 'Schedule Assessment', to: '/contact', primary: true },
       { label: 'View All Features', to: '/solutions/manufacturing', primary: false },

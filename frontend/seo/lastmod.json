@@ -1,0 +1,198 @@
+{
+  "/": {
+    "hash": "21f0f8a0e641effb",
+    "lastmod": "2026-12-03"
+  },
+  "/about": {
+    "hash": "d1bbdd8b871b90ba",
+    "lastmod": "2026-12-03"
+  },
+  "/ai-studio": {
+    "hash": "d4dfa2cb25588afc",
+    "lastmod": "2026-12-03"
+  },
+  "/blog": {
+    "hash": "72d5044bce4d5909",
+    "lastmod": "2026-12-03"
+  },
+  "/blog/stop-losing-leads-crm-ai-software": {
+    "hash": "bd5cc1a45e926e02",
+    "lastmod": "2026-12-03"
+  },
+  "/case-studies": {
+    "hash": "9aa6707aa3c5c4b7",
+    "lastmod": "2026-12-03"
+  },
+  "/contact": {
+    "hash": "6d3a19f033ebe030",
+    "lastmod": "2026-12-03"
+  },
+  "/industries": {
+    "hash": "5661f4dff3ec792f",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/education": {
+    "hash": "ce34e82e1beefa8a",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/healthcare": {
+    "hash": "cfdef777a8b620ef",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/hospitality": {
+    "hash": "0708a009bbf6196c",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/logistics": {
+    "hash": "436f1a0d6d9c58d0",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/manufacturing": {
+    "hash": "a2e55d4d6a8a8a36",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/real-estate": {
+    "hash": "b717f234c76a5f43",
+    "lastmod": "2026-12-03"
+  },
+  "/industries/retail-ecommerce": {
+    "hash": "f5140e193cac5f0b",
+    "lastmod": "2026-12-03"
+  },
+  "/locations/dwarka": {
+    "hash": "752be6a9a93313b1",
+    "lastmod": "2026-12-03"
+  },
+  "/locations/gurugram": {
+    "hash": "c290c8d181d8ffe0",
+    "lastmod": "2026-12-03"
+  },
+  "/locations/noida": {
+    "hash": "e63b68a3f934bd74",
+    "lastmod": "2026-12-03"
+  },
+  "/locations/west-delhi": {
+    "hash": "7a7eb816659d18b4",
+    "lastmod": "2026-12-03"
+  },
+  "/privacy": {
+    "hash": "bf59353cbdf71adb",
+    "lastmod": "2026-12-03"
+  },
+  "/refund": {
+    "hash": "da109c62090c856e",
+    "lastmod": "2026-12-03"
+  },
+  "/software": {
+    "hash": "1b43183c5aaf346d",
+    "lastmod": "2026-12-03"
+  },
+  "/software/ai-voice-agent": {
+    "hash": "61869c9016c2e583",
+    "lastmod": "2026-12-03"
+  },
+  "/software/crm": {
+    "hash": "80c547089cc5202e",
+    "lastmod": "2026-12-03"
+  },
+  "/software/custom-software-development": {
+    "hash": "4f237be67585287b",
+    "lastmod": "2026-12-03"
+  },
+  "/software/gym-management": {
+    "hash": "c60382c8a63f7a0c",
+    "lastmod": "2026-12-03"
+  },
+  "/software/hospital-management": {
+    "hash": "28705bfaf3e4ff4d",
+    "lastmod": "2026-12-03"
+  },
+  "/software/property-management": {
+    "hash": "465fda60222b04c8",
+    "lastmod": "2026-12-03"
+  },
+  "/software/whatsapp-ai-agent": {
+    "hash": "3bd89c071f79f843",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions": {
+    "hash": "b0e0e429bda2f634",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/ai-voice-chat": {
+    "hash": "45d8d82aae286389",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/finance-accounts": {
+    "hash": "6c8980b8d02a264e",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/hospital-management": {
+    "hash": "f0fb7a4a3fe977bb",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/hrms-hiring": {
+    "hash": "2eb9416641882316",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/manufacturing": {
+    "hash": "415f085531990cf9",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/marketing-automation": {
+    "hash": "61b9de78e5711d0d",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/operations": {
+    "hash": "4121b03482dff197",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/sales-automation": {
+    "hash": "36d87eaf8c726f58",
+    "lastmod": "2026-12-03"
+  },
+  "/solutions/supply-chain": {
+    "hash": "713dd74a6812bfa1",
+    "lastmod": "2026-12-03"
+  },
+  "/technology": {
+    "hash": "8a7c9ceb5ada977d",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/analytics-agent": {
+    "hash": "665e6d6a8b22957c",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/content-agent": {
+    "hash": "c7ec9893547eda0e",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/document-agent": {
+    "hash": "9ecf0385d41dadab",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/finance-agent": {
+    "hash": "ab2d00e34b2f584a",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/hr-agent": {
+    "hash": "0eff8a46ff681c01",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/sales-agent": {
+    "hash": "6a79aab0daecd6b3",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/support-agent": {
+    "hash": "7a9d1e2491019a8d",
+    "lastmod": "2026-12-03"
+  },
+  "/technology/voice-agent": {
+    "hash": "3367fce61f0fc7c1",
+    "lastmod": "2026-12-03"
+  },
+  "/terms": {
+    "hash": "280f0528392f2362",
+    "lastmod": "2026-12-03"
+  }
+}

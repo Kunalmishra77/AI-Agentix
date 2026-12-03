@@ -1,5 +1,5 @@
 import Seo from '../components/common/Seo'
-import { meta } from '../data/home'
+import { meta, faqs as homeFaqs } from '../data/home'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import ScrollProgress from '../components/common/ScrollProgress'
@@ -16,16 +16,18 @@ import WhyUs from '../components/home/WhyUs'
 import Testimonials from '../components/home/Testimonials'
 import RoiCase from '../components/home/RoiCase'
 import FinalCta from '../components/home/FinalCta'
+import { OurSoftware, OfficeAndFaqs } from '../components/home/HomeSeoSections'
 
 export default function HomePage() {
   return (
     <>
-      <Seo title={meta.title} description={meta.description} org />
+      <Seo title={meta.title} description={meta.description} org faqs={homeFaqs} />
       <ScrollProgress />
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <PlatformMarquee />
+        <OurSoftware />
         <ProblemSection />
         <Capabilities />
         <TrackRecord />
@@ -36,6 +38,7 @@ export default function HomePage() {
         <WhyUs />
         <Testimonials />
         <RoiCase />
+        <OfficeAndFaqs />
         <FinalCta />
       </main>
       <SiteFooter />

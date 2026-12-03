@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { Check, ArrowRight } from 'lucide-react'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
@@ -82,6 +82,9 @@ export default function Solutions() {
                       src={s.image}
                       alt={`${s.name} — ${s.tagline}`}
                       loading="lazy"
+                      decoding="async"
+                      width="960"
+                      height="720"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover/img:scale-105"
                     />
                   </div>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ArrowRight, Check } from 'lucide-react'
 import { hero, agents } from '../../data/technology'
 import { TECH_ICONS } from './icons'

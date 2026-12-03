@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react'
-import { navLinks, solutionsMega, industriesMega, aboutMega, technologyMega, brand } from '../../data/site'
+import { navLinks, softwareMega, solutionsMega, industriesMega, aboutMega, technologyMega, brand } from '../../data/site'
 import useFocusTrap from '../../lib/useFocusTrap'
 import { cn } from '../../lib/cn'
 import Logo from './Logo'
 
 const MEGAS = {
   about: { data: aboutMega, image: '/images/hero-about.webp' },
+  software: { data: softwareMega, image: '/images/hero-solutions.webp' },
   solutions: { data: solutionsMega, image: '/images/hero-solutions.webp' },
   industries: { data: industriesMega, image: '/images/hero-industries.webp' },
   technology: { data: technologyMega, image: '/images/hero-technology.webp' },
@@ -162,6 +163,10 @@ function MegaPanel({ data, image, onClose }) {
               src={image}
               alt=""
               aria-hidden
+              loading="lazy"
+              decoding="async"
+              width="1600"
+              height="900"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (

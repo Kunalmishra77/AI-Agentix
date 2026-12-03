@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { Activity, AlertTriangle, Wrench } from 'lucide-react'
 import SectionHeading from '../common/SectionHeading'
 import { cn } from '../../lib/cn'

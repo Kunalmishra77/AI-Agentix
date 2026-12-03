@@ -5,7 +5,7 @@ export default {
   slug: 'marketing-automation',
   heroImage: '/images/hero-marketing-automation.webp',
   meta: {
-    title: 'Marketing Automation — AI Agentix',
+    title: 'Marketing Automation — AGENTiX',
     description: 'Content, campaigns, lead nurturing, and analytics — all running on autopilot. 6x your marketing output with AI-powered automation.',
   },
   hero: {
@@ -85,9 +85,9 @@ export default {
     tools: ['WordPress', 'Webflow', 'Shopify', 'HubSpot', 'Mailchimp', 'Google Ads', 'Meta Ads', 'LinkedIn', 'Instagram', 'Google Analytics', 'Semrush', 'Zapier'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered Marketing vs. Traditional',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Content Output', ai: '6x, brand-checked', traditional: '2–3 pieces/week' },
       { cap: 'Campaign Launch', ai: 'Hours, automated', traditional: '1–2 weeks, manual' },

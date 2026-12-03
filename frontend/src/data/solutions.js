@@ -1,8 +1,8 @@
 // Solutions page content — verbatim from content-archive/pages/solutions.md.
 
 export const meta = {
-  title: 'AI Solutions — AI Agentix',
-  description: 'AI agents and automation for sales, support, marketing, HR, and operations. Built for Indian businesses.',
+  title: 'Business Automation Solutions | AGENTiX',
+  description: 'Sales, marketing, HR, operations, supply chain and finance automation solutions for growing businesses.',
 }
 
 export const hero = {
@@ -78,7 +78,7 @@ export const process = {
 // no layout change. `flows` document the customer journeys the demo will show.
 export const demo = {
   eyebrow: 'See It In Action',
-  heading: 'See AI Agentix Run a Real Business',
+  heading: 'See AGENTiX Run a Real Business',
   body: 'A complete customer journey — from first touch to closed deal — automated end to end across every channel and synced into one CRM.',
   // Set to the video path (e.g. '/home/demo.mp4') when the walkthrough is ready; the
   // video block stays hidden until then (AGX-016).
@@ -107,7 +107,7 @@ export const demo = {
 export const compare = {
   eyebrow: 'The Difference',
   heading: 'Manual vs Automated Business',
-  cols: ['Metric', 'Manual Operations', 'With AI Agentix'],
+  cols: ['Metric', 'Manual Operations', 'With AGENTiX'],
   rows: [
     { metric: 'Lead Response Time', manual: '4–8 hours average', ai: '< 90 seconds' },
     { metric: 'Support Resolution', manual: '24–48 hours', ai: '< 4 minutes (80% auto)' },

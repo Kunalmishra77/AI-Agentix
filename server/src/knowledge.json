@@ -86,9 +86,9 @@
   {
     "id": "c12",
     "route": "/",
-    "title": "AI Agentix — AI Automation Experts for Indian Businesses",
+    "title": "AGENTiX — AI Automation Experts for Indian Businesses",
     "source": "home.meta",
-    "text": "AI Agentix — AI Automation Experts for Indian Businesses — Deploy agentic AI and automation that cuts costs, generates leads, and scales operations. Trusted by 200+ businesses across India."
+    "text": "AGENTiX — AI Automation Experts for Indian Businesses — Deploy agentic AI and automation that cuts costs, generates leads, and scales operations. Trusted by 200+ businesses across India."
   },
   {
     "id": "c13",
@@ -128,9 +128,9 @@
   {
     "id": "c18",
     "route": "/",
-    "title": "The Business Case for AI Agentix",
+    "title": "The Business Case for AGENTiX",
     "source": "home.roi",
-    "text": "The ROI Case — The Business Case for AI Agentix — What changes once the work runs itself — Faster Operations — Task completion speed — 60% — Cost Reduction — On automated workflows — < 90s — Lead Response — Instead of hours — 24/7 — Always On — Agents never clock out — ~2 wks — To First Automation — Full rollout 4–10 weeks"
+    "text": "The ROI Case — The Business Case for AGENTiX — What changes once the work runs itself — Faster Operations — Task completion speed — 60% — Cost Reduction — On automated workflows — < 90s — Lead Response — Instead of hours — 24/7 — Always On — Agents never clock out — ~2 wks — To First Automation — Full rollout 4–10 weeks"
   },
   {
     "id": "c19",
@@ -200,14 +200,14 @@
     "route": "/",
     "title": "Old Way vs. The AI Way",
     "source": "home.whyUs",
-    "text": "Why AI Agentix — Old Way vs. The AI Way — Every manual process is a liability. See exactly what changes when you automate with us. — WITHOUT AUTOMATION — WITH AI AGENTIX — Response Time — Hours or days delay — 4+ hrs avg. — Responds in seconds, always — < 90 sec — 160x faster — Scalability — Hire more staff to grow — +₹5L per hire — AI scales with zero extra cost — 10x capacity — Zero extra cost — Accuracy — Human errors every day — 23% error rate — Consistent, auditable output — < 0.1% errors — 99.9% accuracy — Data Visibility — Monthly spreadsheet reports — 30-day lag — Live dashboards, instant alerts — < 5 sec data — Real-time — Operating Cost — Manual overhead + errors — ₹8L+/mo waste — Automated, lean operations — 60% cut — Save ₹8L/mo — Free strategy call · No commitment · Milestones tied to your KPIs — See AI Agentix in Action"
+    "text": "Why AGENTiX — Old Way vs. The AI Way — Every manual process is a liability. See exactly what changes when you automate with us. — WITHOUT AUTOMATION — WITH AGENTiX — Response Time — Hours or days delay — 4+ hrs avg. — Responds in seconds, always — < 90 sec — 160x faster — Scalability — Hire more staff to grow — +₹5L per hire — AI scales with zero extra cost — 10x capacity — Zero extra cost — Accuracy — Human errors every day — 23% error rate — Consistent, auditable output — < 0.1% errors — 99.9% accuracy — Data Visibility — Monthly spreadsheet reports — 30-day lag — Live dashboards, instant alerts — < 5 sec data — Real-time — Operating Cost — Manual overhead + errors — ₹8L+/mo waste — Automated, lean operations — 60% cut — Save ₹8L/mo — Free strategy call · No commitment · Milestones tied to your KPIs — See AGENTiX in Action"
   },
   {
     "id": "c29",
     "route": "/about",
-    "title": "AI Agentix vs The Alternatives",
+    "title": "AGENTiX vs The Alternatives",
     "source": "about.compare",
-    "text": "Why Choose Us — AI Agentix vs The Alternatives — Side by side — so you can see exactly what you're choosing. — Typical Agencies — AI Agentix — Expertise — Freelancers or generalist agencies — 15+ ML engineers + India domain consultants — Focus — Western tools retrofitted for India — India-first: WhatsApp, GST, multilingual AI — Approach — Off-the-shelf templates, minimal customisation — Custom-built automation for your exact workflow — Support — Ticket queue, no dedicated contact — Dedicated account manager + 4hr response SLA — Pricing — Hidden fees, per-seat charges, annual lock-in — Transparent, milestone-based, results-tied — Free strategy call · No pitch decks · Just honest advice — Work With AI Agentix"
+    "text": "Why Choose Us — AGENTiX vs The Alternatives — Side by side — so you can see exactly what you're choosing. — Typical Agencies — AGENTiX — Expertise — Freelancers or generalist agencies — 15+ ML engineers + India domain consultants — Focus — Western tools retrofitted for India — India-first: WhatsApp, GST, multilingual AI — Approach — Off-the-shelf templates, minimal customisation — Custom-built automation for your exact workflow — Support — Ticket queue, no dedicated contact — Dedicated account manager + 4hr response SLA — Pricing — Hidden fees, per-seat charges, annual lock-in — Transparent, milestone-based, results-tied — Free strategy call · No pitch decks · Just honest advice — Work With AGENTiX"
   },
   {
     "id": "c30",
@@ -235,14 +235,14 @@
     "route": "/about",
     "title": "We Exist to Make AI Work for Every Business",
     "source": "about.hero",
-    "text": "Our Story — We Exist to Make AI Work for Every Business — AI Agentix was built on one belief: automation shouldn't be reserved for enterprises with million-dollar budgets. Every business in India — from a 5-person startup to a 500-person company — deserves AI that works for them. — 25+ — Clients — 96% — Satisfaction — ₹1Cr+ — Generated — 1 Year — Experience — Work With Us — Our Work"
+    "text": "Our Story — We Exist to Make AI Work for Every Business — AGENTiX was built on one belief: automation shouldn't be reserved for enterprises with million-dollar budgets. Every business in India — from a 5-person startup to a 500-person company — deserves AI that works for them. — 25+ — Clients — 96% — Satisfaction — ₹1Cr+ — Generated — 1 Year — Experience — Work With Us — Our Work"
   },
   {
     "id": "c34",
     "route": "/about",
     "title": "Built Fast. Shipped Real. Year One.",
     "source": "about.journey",
-    "text": "Our Journey — Built Fast. Shipped Real. Year One. — Jan 2025 — Founded in New Delhi — Started with a small founding team obsessed with one idea: make AI automation practical and affordable for Indian businesses of every size. — Feb 2025 — First Clients Live — Deployed our first AI voice agent for a Delhi-based real estate firm, automating lead follow-up over WhatsApp. Reduced manual calling by 80%. — Apr 2025 — Healthcare & Education Wins — Expanded into healthcare — built an appointment booking agent for a clinic chain that cut no-shows by 60%. Onboarded our first ed-tech client. — Jun 2025 — Platform Launch — Released the AI Agentix client dashboard — a unified hub for tracking live automations, ROI metrics, and agent performance in real time. — Sep 2025 — Team & Stack Growing — Grew to a 10-person team."
+    "text": "Our Journey — Built Fast. Shipped Real. Year One. — Jan 2025 — Founded in New Delhi — Started with a small founding team obsessed with one idea: make AI automation practical and affordable for Indian businesses of every size. — Feb 2025 — First Clients Live — Deployed our first AI voice agent for a Delhi-based real estate firm, automating lead follow-up over WhatsApp. Reduced manual calling by 80%. — Apr 2025 — Healthcare & Education Wins — Expanded into healthcare — built an appointment booking agent for a clinic chain that cut no-shows by 60%. Onboarded our first ed-tech client. — Jun 2025 — Platform Launch — Released the AGENTiX client dashboard — a unified hub for tracking live automations, ROI metrics, and agent performance in real time. — Sep 2025 — Team & Stack Growing — Grew to a 10-person team."
   },
   {
     "id": "c35",
@@ -254,37 +254,37 @@
   {
     "id": "c36",
     "route": "/about",
-    "title": "The Team Building AI Agentix",
+    "title": "The Team Building AGENTiX",
     "source": "about.leadership",
-    "text": "Leadership — The Team Building AI Agentix — The people behind every automation we ship — driving strategy, engineering, and delivery. — Anant Sanadhya — CEO & Founder — B.Pharma · MBA, IIM Calcutta — Anant Sanadhya founded AI Agentix. A Bachelor of Pharmacy gives first-hand understanding of clinical workflows, drug management and pharmacy operations, and an MBA from IIM Calcutta, one of India’s top-ranked business schools, brings rigorous strategic, financial and operational thinking to how every solution is priced, positioned and rolled out. Anant leads the company’s direction, partnerships and healthcare vertical, translating real-world workflows into AI systems that businesses actually adopt."
+    "text": "Leadership — The Team Building AGENTiX — The people behind every automation we ship — driving strategy, engineering, and delivery. — Anant Sanadhya — CEO & Founder — B.Pharma · MBA, IIM Calcutta — Anant Sanadhya founded AGENTiX. A Bachelor of Pharmacy gives first-hand understanding of clinical workflows, drug management and pharmacy operations, and an MBA from IIM Calcutta, one of India’s top-ranked business schools, brings rigorous strategic, financial and operational thinking to how every solution is priced, positioned and rolled out. Anant leads the company’s direction, partnerships and healthcare vertical, translating real-world workflows into AI systems that businesses actually adopt."
   },
   {
     "id": "c37",
     "route": "/about",
-    "title": "The Team Building AI Agentix",
+    "title": "The Team Building AGENTiX",
     "source": "about.leadership",
-    "text": "— Vimlendra Tiwari — Co-Founder & CTO — B.Tech & M.Tech, IIT Kharagpur — A B.Tech and M.Tech from IIT Kharagpur, one of India’s premier technology institutes, anchors deep engineering rigour in everything AI Agentix builds. Vimlendra Tiwari leads the technical build: the AI and voice models, the real-time integration layer, and the systems that connect every department without manual handoffs. Vimlendra also owns scalability, data architecture and interoperability standards, the engineering backbone that large deployments require. — Vitalsai Gorella — Co-Founder & CMO — B.Tech — Vitalsai Gorella is Co-Founder and Chief Marketing Officer of AI Agentix. A B.Tech foundation supports hands-on ownership of product execution and technical delivery across client engagements."
+    "text": "— Vimlendra Tiwari — Co-Founder & CTO — B.Tech & M.Tech, IIT Kharagpur — A B.Tech and M.Tech from IIT Kharagpur, one of India’s premier technology institutes, anchors deep engineering rigour in everything AGENTiX builds. Vimlendra Tiwari leads the technical build: the AI and voice models, the real-time integration layer, and the systems that connect every department without manual handoffs. Vimlendra also owns scalability, data architecture and interoperability standards, the engineering backbone that large deployments require. — Vitalsai Gorella — Co-Founder & CMO — B.Tech — Vitalsai Gorella is Co-Founder and Chief Marketing Officer of AGENTiX. A B.Tech foundation supports hands-on ownership of product execution and technical delivery across client engagements."
   },
   {
     "id": "c38",
     "route": "/about",
-    "title": "The Team Building AI Agentix",
+    "title": "The Team Building AGENTiX",
     "source": "about.leadership",
     "text": "Vitalsai drives go-to-market, organisational scale and cross-functional execution, bridging the founding vision and on-ground implementation so that every rollout goes live on schedule, with the right people and processes in place."
   },
   {
     "id": "c39",
     "route": "/about",
-    "title": "About AI Agentix — India's AI Automation Experts",
+    "title": "About AGENTiX — India's AI Automation Experts",
     "source": "about.meta",
-    "text": "About AI Agentix — India's AI Automation Experts — Meet the team behind AI Agentix — India's fastest-growing AI automation agency. 25+ businesses automated, 96% client satisfaction."
+    "text": "About AGENTiX — India's AI Automation Experts — Meet the team behind AGENTiX — India's fastest-growing AI automation agency. 25+ businesses automated, 96% client satisfaction."
   },
   {
     "id": "c40",
     "route": "/about",
     "title": "Democratize AI for India's 63 Million Businesses",
     "source": "about.mission",
-    "text": "Our Mission — Democratize AI for India's 63 Million Businesses — India has 63 million MSMEs. Less than 2% have adopted any form of AI automation. We're here to change that — building systems that are affordable, practical, and built for how Indian businesses actually operate. — Not Silicon Valley templates. Not English-only chatbots. AI that speaks Hindi, handles WhatsApp, integrates with Tally, and understands GST workflows. — WhatsApp-first approach — Hindi & regional language AI — Tally, Razorpay, Zoho integrations — India-specific compliance (GST, PDPA) — Where We're Headed — 2026 Targets — 100+ — Businesses automated across India by end of 2026 — ₹10Cr — Revenue generated for clients in 2026 — Cities with an active AI Agentix presence — Top 3 — AI automation agencies in India (target)"
+    "text": "Our Mission — Democratize AI for India's 63 Million Businesses — India has 63 million MSMEs. Less than 2% have adopted any form of AI automation. We're here to change that — building systems that are affordable, practical, and built for how Indian businesses actually operate. — Not Silicon Valley templates. Not English-only chatbots. AI that speaks Hindi, handles WhatsApp, integrates with Tally, and understands GST workflows. — WhatsApp-first approach — Hindi & regional language AI — Tally, Razorpay, Zoho integrations — India-specific compliance (GST, PDPA) — Where We're Headed — 2026 Targets — 100+ — Businesses automated across India by end of 2026 — ₹10Cr — Revenue generated for clients in 2026 — Cities with an active AGENTiX presence — Top 3 — AI automation agencies in India (target)"
   },
   {
     "id": "c41",
@@ -326,19 +326,19 @@
     "route": "/solutions",
     "title": "Manual vs Automated Business",
     "source": "solutions.compare",
-    "text": "The Difference — Manual vs Automated Business — Metric — Manual Operations — With AI Agentix — Lead Response Time — 4–8 hours average — < 90 seconds — Support Resolution — 24–48 hours — < 4 minutes (80% auto) — Report Generation — Weekly, manual — Real-time, automated — Content Output — 4 posts/month per person — 40+ pieces/month, same team — Error Rate — 3–8% in data entry — Near zero with validation — Operating Cost — Grows linearly with volume — Fixed cost, unlimited scale"
+    "text": "The Difference — Manual vs Automated Business — Metric — Manual Operations — With AGENTiX — Lead Response Time — 4–8 hours average — < 90 seconds — Support Resolution — 24–48 hours — < 4 minutes (80% auto) — Report Generation — Weekly, manual — Real-time, automated — Content Output — 4 posts/month per person — 40+ pieces/month, same team — Error Rate — 3–8% in data entry — Near zero with validation — Operating Cost — Grows linearly with volume — Fixed cost, unlimited scale"
   },
   {
     "id": "c47",
     "route": "/solutions",
-    "title": "See AI Agentix Run a Real Business",
+    "title": "See AGENTiX Run a Real Business",
     "source": "solutions.demo",
-    "text": "See It In Action — See AI Agentix Run a Real Business — A complete customer journey — from first touch to closed deal — automated end to end across every channel and synced into one CRM. — Product Demo — Full walkthrough video coming soon — WhatsApp Automation — Bulk campaigns that reply, qualify, and route on their own. — Bulk WhatsApp campaign starts — Messages delivered automatically — Customers reply — AI responds instantly — Qualified leads identified — Conversations sync into the CRM — Leads assigned automatically — Sales pipeline updates in real time — AI Voice Agent — Inbound and outbound calls handled with natural conversation."
+    "text": "See It In Action — See AGENTiX Run a Real Business — A complete customer journey — from first touch to closed deal — automated end to end across every channel and synced into one CRM. — Product Demo — Full walkthrough video coming soon — WhatsApp Automation — Bulk campaigns that reply, qualify, and route on their own. — Bulk WhatsApp campaign starts — Messages delivered automatically — Customers reply — AI responds instantly — Qualified leads identified — Conversations sync into the CRM — Leads assigned automatically — Sales pipeline updates in real time — AI Voice Agent — Inbound and outbound calls handled with natural conversation."
   },
   {
     "id": "c48",
     "route": "/solutions",
-    "title": "See AI Agentix Run a Real Business",
+    "title": "See AGENTiX Run a Real Business",
     "source": "solutions.demo",
     "text": "— Incoming & outgoing calls — AI answers automatically — Natural conversation — Lead qualification — Appointment booking — CRM synchronization — Ticket creation (if applicable) — Call summaries & analytics — CRM Flow — Every lead tracked from creation to close, automatically. — New lead creation — Lead assignment — Status updates — Follow-ups — Sales stages — Activity timeline — Notifications — Dashboard updates — Multi-Channel Automation — Six channels, one centralized CRM dashboard. — WhatsApp — Voice Calls — Email — Website Chat — Instagram — Facebook Messenger — All flowing into one CRM dashboard — Analytics — Live results — campaigns, conversion, ROI, and productivity. — Live dashboards — Campaign performance — Lead conversion — AI insights — Team productivity — ROI improvements"
   },
@@ -401,9 +401,9 @@
   {
     "id": "c57",
     "route": "/solutions",
-    "title": "AI Solutions — AI Agentix",
+    "title": "AI Solutions — AGENTiX",
     "source": "solutions.meta",
-    "text": "AI Solutions — AI Agentix — AI agents and automation for sales, support, marketing, HR, and operations. Built for Indian businesses."
+    "text": "AI Solutions — AGENTiX — AI agents and automation for sales, support, marketing, HR, and operations. Built for Indian businesses."
   },
   {
     "id": "c58",
@@ -436,9 +436,9 @@
   {
     "id": "c62",
     "route": "/industries",
-    "title": "AI by Industry — AI Agentix",
+    "title": "AI by Industry — AGENTiX",
     "source": "industries.meta",
-    "text": "AI by Industry — AI Agentix — Purpose-built AI automation for healthcare, education, hospitality, real estate, retail, manufacturing, and logistics — tuned to each industry’s workflows."
+    "text": "AI by Industry — AGENTiX — Purpose-built AI automation for healthcare, education, hospitality, real estate, retail, manufacturing, and logistics — tuned to each industry’s workflows."
   },
   {
     "id": "c63",
@@ -520,16 +520,16 @@
   {
     "id": "c74",
     "route": "/technology",
-    "title": "Technology — AI Agentix",
+    "title": "Technology — AGENTiX",
     "source": "technology.meta",
-    "text": "Technology — AI Agentix — The AI stack behind AI Agentix — agentic AI, RAG pipelines, voice agents, and 200+ integrations, with India hosting available."
+    "text": "Technology — AGENTiX — The AI stack behind AGENTiX — agentic AI, RAG pipelines, voice agents, and 200+ integrations, with India hosting available."
   },
   {
     "id": "c75",
     "route": "/technology",
     "title": "Enterprise Security by Default",
     "source": "technology.security",
-    "text": "Security & Compliance — Enterprise Security by Default — Security is designed into every AI Agentix deployment. Your data is never used to train shared models. — End-to-End Encryption — Data is encrypted in transit and at rest, with encryption keys held in a managed key service and access limited to authorised systems. — Built for the DPDP Act, 2023 — Designed around India's Digital Personal Data Protection Act, 2023 — consent capture, data minimisation, retention limits and breach response. — Indian Data Residency — Client systems can be hosted in India (AWS Mumbai, ap-south-1). We tell you where each system runs and agree any cross-border transfer with you in writing. — Zero Data Sharing — Your data is never used to train models for other clients. Each client gets isolated fine-tuning environments — fully air-gapped from other deployments."
+    "text": "Security & Compliance — Enterprise Security by Default — Security is designed into every AGENTiX deployment. Your data is never used to train shared models. — End-to-End Encryption — Data is encrypted in transit and at rest, with encryption keys held in a managed key service and access limited to authorised systems. — Built for the DPDP Act, 2023 — Designed around India's Digital Personal Data Protection Act, 2023 — consent capture, data minimisation, retention limits and breach response. — Indian Data Residency — Client systems can be hosted in India (AWS Mumbai, ap-south-1). We tell you where each system runs and agree any cross-border transfer with you in writing. — Zero Data Sharing — Your data is never used to train models for other clients. Each client gets isolated fine-tuning environments — fully air-gapped from other deployments."
   },
   {
     "id": "c76",
@@ -585,14 +585,14 @@
     "route": "/ai-studio",
     "title": "Your Brand. On Every Platform. Every Day.",
     "source": "aiStudio.hero",
-    "text": "AI Content Studio — Your Brand. On Every Platform. Every Day. — AI Agentix runs an AI-powered content studio. We create, publish, and optimize your brand's entire digital presence — delivering the output of a 10-person marketing team at a fraction of the cost. — Content output — 60% — Lower cost vs agency — More leads — Start AI Studio — View Packages — One AI brain. Every channel."
+    "text": "AI Content Studio — Your Brand. On Every Platform. Every Day. — AGENTiX runs an AI-powered content studio. We create, publish, and optimize your brand's entire digital presence — delivering the output of a 10-person marketing team at a fraction of the cost. — Content output — 60% — Lower cost vs agency — More leads — Start AI Studio — View Packages — One AI brain. Every channel."
   },
   {
     "id": "c84",
     "route": "/ai-studio",
-    "title": "AI Content Studio — AI Agentix",
+    "title": "AI Content Studio — AGENTiX",
     "source": "aiStudio.meta",
-    "text": "AI Content Studio — AI Agentix — India's AI-powered content and marketing studio. Videos, social posts, email campaigns, and ads — all automated."
+    "text": "AI Content Studio — AGENTiX — India's AI-powered content and marketing studio. Videos, social posts, email campaigns, and ads — all automated."
   },
   {
     "id": "c85",
@@ -900,7 +900,7 @@
     "route": "/case-studies",
     "title": "Items",
     "source": "caseStudies.items",
-    "text": "— 82% — Tickets auto-resolved — Without human intervention — 4 min — Avg. resolution time — Down from 6 hours — Support cost saved/month — While handling 2x volume — +18% — Customer satisfaction — CSAT score improvement — 4 weeks — Abandoned cart recovery alone recovered ₹12L in the first month. That's our entire AI Agentix investment for a year. — Pooja Malhotra — Founder, StyleCraft — Customer Support AI — Shopify Automation — B2B Wholesale Marketplace — Surat, Gujarat — Reorder Rate Doubled — Sales Team Reduced by 40% — A B2B marketplace with 800+ retailer buyers. Reorders entirely dependent on sales reps calling. AI automated the entire reorder cycle without losing the personal touch. — The marketplace connected textile manufacturers with pan-India retailers."
+    "text": "— 82% — Tickets auto-resolved — Without human intervention — 4 min — Avg. resolution time — Down from 6 hours — Support cost saved/month — While handling 2x volume — +18% — Customer satisfaction — CSAT score improvement — 4 weeks — Abandoned cart recovery alone recovered ₹12L in the first month. That's our entire AGENTiX investment for a year. — Pooja Malhotra — Founder, StyleCraft — Customer Support AI — Shopify Automation — B2B Wholesale Marketplace — Surat, Gujarat — Reorder Rate Doubled — Sales Team Reduced by 40% — A B2B marketplace with 800+ retailer buyers. Reorders entirely dependent on sales reps calling. AI automated the entire reorder cycle without losing the personal touch. — The marketplace connected textile manufacturers with pan-India retailers."
   },
   {
     "id": "c129",
@@ -1234,23 +1234,23 @@
   {
     "id": "c176",
     "route": "/case-studies",
-    "title": "Case Studies — AI Agentix",
+    "title": "Case Studies — AGENTiX",
     "source": "caseStudies.meta",
-    "text": "Case Studies — AI Agentix — Real results from real businesses. See how AI Agentix automated operations across healthcare, education, real estate, e-commerce, logistics, hospitality, and manufacturing."
+    "text": "Case Studies — AGENTiX — Real results from real businesses. See how AGENTiX automated operations across healthcare, education, real estate, e-commerce, logistics, hospitality, and manufacturing."
   },
   {
     "id": "c177",
     "route": "/contact",
     "title": "Details",
     "source": "contact.details",
-    "text": "+91 92170 64245 — tel:+919217064245 — myai@ai-agentix.com — T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075 — +91 92171 67347"
+    "text": "+91 91823 43956 — tel:+919182343956 — aiagentix2025@gmail.com — T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075 — +91 92171 67347"
   },
   {
     "id": "c178",
     "route": "/contact",
     "title": "Questions We Get Every Day",
     "source": "contact.faq",
-    "text": "Questions We Get Every Day — How long does implementation take? — Your first automation is usually live in about 2 weeks, and a full rollout typically takes 4–10 weeks depending on how many systems are involved. We give you a precise timeline after the discovery audit — no surprises. — Do we need to change our existing tools? — No. We integrate with your existing stack. AI Agentix connects with 200+ tools including Zoho, HubSpot, Salesforce, Tally, Google Workspace, and WhatsApp Business. We work around your systems. — What if the automation breaks or has errors? — Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds within 4 business hours. Most issues are caught proactively. — Do we need technical staff to manage this? — No."
+    "text": "Questions We Get Every Day — How long does implementation take? — Your first automation is usually live in about 2 weeks, and a full rollout typically takes 4–10 weeks depending on how many systems are involved. We give you a precise timeline after the discovery audit — no surprises. — Do we need to change our existing tools? — No. We integrate with your existing stack. AGENTiX connects with 200+ tools including Zoho, HubSpot, Salesforce, Tally, Google Workspace, and WhatsApp Business. We work around your systems. — What if the automation breaks or has errors? — Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds during office hours. Most issues are caught proactively. — Do we need technical staff to manage this? — No."
   },
   {
     "id": "c179",
@@ -1304,23 +1304,23 @@
   {
     "id": "c186",
     "route": "/contact",
-    "title": "Contact — AI Agentix",
+    "title": "Contact — AGENTiX",
     "source": "contact.meta",
-    "text": "Contact — AI Agentix — Book a free AI audit, demo, or strategy call. Talk to our team about automating your business."
+    "text": "Contact — AGENTiX — Book a free AI audit, demo, or strategy call. Talk to our team about automating your business."
   },
   {
     "id": "c187",
     "route": "/contact",
     "title": "Next Steps",
     "source": "contact.nextSteps",
-    "text": "We review your message within 4 business hours — A senior consultant calls to understand your workflow — You get a custom automation proposal in 48 hours — Free — no commitment required"
+    "text": "We review your message during office hours (Mon–Sat, 10 AM–7 PM) — A senior consultant calls to understand your workflow — You get a custom automation proposal in 48 hours — Free — no commitment required"
   },
   {
     "id": "c188",
     "route": "/contact",
     "title": "We've Got It!",
     "source": "contact.success",
-    "text": "We've Got It! — Our team will reach out within 4 business hours. WhatsApp us for a faster response."
+    "text": "We've Got It! — Our team will contact you during office hours (Monday to Saturday, 10 AM to 7 PM). WhatsApp us for a faster response."
   },
   {
     "id": "c189",
@@ -1334,7 +1334,7 @@
     "route": "/contact",
     "title": "Company · About Mega",
     "source": "site.aboutMega",
-    "text": "About AI Agentix — We Exist to Make AI Work for Every Business — About Us — 96% — client satisfaction — Our Mission — Democratize AI for India’s 63 Million Businesses — Our Journey — Built Fast. Shipped Real. Year One. — Our Values — Principles We Never Compromise On — Why We’re Different — What Sets Our Work Apart — Case Studies — Real Results. Real Businesses. — AI Studio — AI content, videos, social & email on autopilot"
+    "text": "About AGENTiX — We Exist to Make AI Work for Every Business — About Us — 96% — client satisfaction — Our Mission — Democratize AI for India’s 63 Million Businesses — Our Journey — Built Fast. Shipped Real. Year One. — Our Values — Principles We Never Compromise On — Why We’re Different — What Sets Our Work Apart — Case Studies — Real Results. Real Businesses. — AI Studio — AI content, videos, social & email on autopilot"
   },
   {
     "id": "c191",
@@ -1348,14 +1348,14 @@
     "route": "/contact",
     "title": "Company · Contact Info",
     "source": "site.contactInfo",
-    "text": "+91 92170 64245 — tel:+919217064245 — myai@ai-agentix.com — T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075 — +91 92171 67347"
+    "text": "+91 91823 43956 — tel:+919182343956 — aiagentix2025@gmail.com — T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075 — +91 92171 67347"
   },
   {
     "id": "c193",
     "route": "/contact",
     "title": "Company · Footer",
     "source": "site.footer",
-    "text": "Powered by the world’s most powerful AI platforms — OpenAI — Google Cloud — AWS — Meta AI — Twilio — Razorpay — Make — Anthropic — WhatsApp — HubSpot — LangChain — End-to-end AI automation partner for growing businesses — AI agents for sales, marketing, HR, operations, finance and support. — LinkedIn — Instagram — Facebook — Twitter — Solutions — Sales Automation — Marketing Automation — HRMS & Hiring — Operations — Supply Chain — Finance & Accounts — Voice & Chat Agents — Manufacturing — Industries — Healthcare — Education — Hospitality — Real Estate — Retail & E-commerce — Logistics — Company — About Us — Technology — AI Studio — Case Studies — Contact — Partner With Us — Stay Updated — Occasional insights on AI automation for growing businesses. — Your email — Subscribe — Subscribing… — myai@ai-agentix.com — +91 92170 64245 — tel:+919217064245 — T-1, Pankaj Arcade, Plot No."
+    "text": "Powered by the world’s most powerful AI platforms — OpenAI — Google Cloud — AWS — Meta AI — Twilio — Razorpay — Make — Anthropic — WhatsApp — HubSpot — LangChain — End-to-end AI automation partner for growing businesses — AI agents for sales, marketing, HR, operations, finance and support. — LinkedIn — Instagram — Facebook — Twitter — Solutions — Sales Automation — Marketing Automation — HRMS & Hiring — Operations — Supply Chain — Finance & Accounts — Voice & Chat Agents — Manufacturing — Industries — Healthcare — Education — Hospitality — Real Estate — Retail & E-commerce — Logistics — Company — About Us — Technology — AI Studio — Case Studies — Contact — Partner With Us — Stay Updated — Occasional insights on AI automation for growing businesses. — Your email — Subscribe — Subscribing… — aiagentix2025@gmail.com — +91 91823 43956 — tel:+919182343956 — T-1, Pankaj Arcade, Plot No."
   },
   {
     "id": "c194",
@@ -1397,7 +1397,7 @@
     "route": "/privacy",
     "title": "Privacy Policy",
     "source": "legal.privacy",
-    "text": "Privacy Policy — AI Agentix — How AI Agentix (Santure AI Private Limited) collects, uses, shares and protects personal data under India’s Digital Personal Data Protection Act, 2023, and how to exercise your rights. — DPDP Act, 2023 · DPDP Rules, 2025 — Privacy Policy — What personal data we collect through this website, why, who we share it with, how long we keep it, and how you can control it — in plain language. — 27 October 2026 — AI Agentix (Santure AI Private Limited) — Who we are — This website (ai-agentix.com) is operated by Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075, India (\"AI Agentix\", \"we\", \"us\"). For personal data you share with us through this website, we are the Data Fiduciary under the Digital Personal Data Protection Act, 2023 (DPDP Act) and the Digital Personal Data Protection Rules, 2025."
+    "text": "Privacy Policy — AGENTiX — How AGENTiX (Santure AI Private Limited) collects, uses, shares and protects personal data under India’s Digital Personal Data Protection Act, 2023, and how to exercise your rights. — DPDP Act, 2023 · DPDP Rules, 2025 — Privacy Policy — What personal data we collect through this website, why, who we share it with, how long we keep it, and how you can control it — in plain language. — 27 October 2026 — AGENTiX (Santure AI Private Limited) — Who we are — This website (ai-agentix.com) is operated by Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075, India (\"AGENTiX\", \"we\", \"us\"). For personal data you share with us through this website, we are the Data Fiduciary under the Digital Personal Data Protection Act, 2023 (DPDP Act) and the Digital Personal Data Protection Rules, 2025."
   },
   {
     "id": "c200",
@@ -1432,7 +1432,7 @@
     "route": "/privacy",
     "title": "Privacy Policy",
     "source": "legal.privacy",
-    "text": "— You can ask us to stop at any time — reply STOP on WhatsApp, tell us on the call, or email myai@ai-agentix.com. — Who we share it with — We share personal data only with service providers that help us run this website and respond to you, under instructions to use it only for that purpose (Data Processors): — • Our website hosting provider — stores enquiries on our server. — • Google (Gmail / Google Workspace and Google Sheets) — delivers each enquiry to our team’s inbox and our enquiry tracking sheet; and Google Analytics, only if you accept analytics cookies. — • OpenAI — only if the AI assistant is running in AI mode: the text of your question and relevant website content are sent to generate an answer. OpenAI states that API data is not used to train its models and may be retained for up to 30 days for abuse monitoring."
+    "text": "— You can ask us to stop at any time — reply STOP on WhatsApp, tell us on the call, or email aiagentix2025@gmail.com. — Who we share it with — We share personal data only with service providers that help us run this website and respond to you, under instructions to use it only for that purpose (Data Processors): — • Our website hosting provider — stores enquiries on our server. — • Google (Gmail / Google Workspace and Google Sheets) — delivers each enquiry to our team’s inbox and our enquiry tracking sheet; and Google Analytics, only if you accept analytics cookies. — • OpenAI — only if the AI assistant is running in AI mode: the text of your question and relevant website content are sent to generate an answer. OpenAI states that API data is not used to train its models and may be retained for up to 30 days for abuse monitoring."
   },
   {
     "id": "c205",
@@ -1453,63 +1453,63 @@
     "route": "/privacy",
     "title": "Privacy Policy",
     "source": "legal.privacy",
-    "text": "— Your rights — Under the DPDP Act you have the right to: (a) get a summary of the personal data we hold about you and how we use it, and the identities of those we have shared it with; (b) have it corrected, completed, updated or erased; (c) withdraw your consent at any time — as easily as you gave it; (d) have your grievances addressed; and (e) nominate another person to exercise your rights if you die or become incapable. — Withdrawing consent stops further use for that purpose but does not affect what we lawfully did before you withdrew it. If you withdraw consent to be contacted about an enquiry, we will stop contacting you about it. — How to make a request: email myai@ai-agentix.com with the subject “Data request” from the email address, or mentioning the phone number, you used with us — we use it to identify you. We may ask for reasonable verification before acting."
+    "text": "— Your rights — Under the DPDP Act you have the right to: (a) get a summary of the personal data we hold about you and how we use it, and the identities of those we have shared it with; (b) have it corrected, completed, updated or erased; (c) withdraw your consent at any time — as easily as you gave it; (d) have your grievances addressed; and (e) nominate another person to exercise your rights if you die or become incapable. — Withdrawing consent stops further use for that purpose but does not affect what we lawfully did before you withdrew it. If you withdraw consent to be contacted about an enquiry, we will stop contacting you about it. — How to make a request: email aiagentix2025@gmail.com with the subject “Data request” from the email address, or mentioning the phone number, you used with us — we use it to identify you. We may ask for reasonable verification before acting."
   },
   {
     "id": "c208",
     "route": "/privacy",
     "title": "Privacy Policy",
     "source": "legal.privacy",
-    "text": "— We aim to respond within 30 days, and in any case within the 90 days allowed by the DPDP Rules. — Grievances and complaints — Grievance Officer: Vital Sai (CMO), Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. Email: myai@ai-agentix.com (subject “Grievance”). We acknowledge grievances promptly and resolve them within 30 days, and in any case within the 90 days allowed by the DPDP Rules. — If you are not satisfied with our response, you may file a complaint with the Data Protection Board of India after using our grievance process, as provided under the DPDP Act. — Children — This website is meant for businesses and adults. We do not knowingly collect personal data from anyone under 18. If you believe a child has shared personal data with us, contact us and we will delete it."
+    "text": "— We aim to respond within 30 days, and in any case within the 90 days allowed by the DPDP Rules. — Grievances and complaints — Grievance Officer: Vital Sai (CMO), Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. Email: aiagentix2025@gmail.com (subject “Grievance”). We acknowledge grievances promptly and resolve them within 30 days, and in any case within the 90 days allowed by the DPDP Rules. — If you are not satisfied with our response, you may file a complaint with the Data Protection Board of India after using our grievance process, as provided under the DPDP Act. — Children — This website is meant for businesses and adults. We do not knowingly collect personal data from anyone under 18. If you believe a child has shared personal data with us, contact us and we will delete it."
   },
   {
     "id": "c209",
     "route": "/privacy",
     "title": "Privacy Policy",
     "source": "legal.privacy",
-    "text": "— Language and changes to this policy — You can ask for this notice in Hindi or another language listed in the Eighth Schedule to the Constitution by emailing myai@ai-agentix.com. — This policy was last updated on 27 October 2026. When we make material changes we will update this page and the date above, and where the law requires, ask for your consent again. — Questions about your data? — Email our Grievance Officer, Vital Sai (CMO) — we respond within 30 days. — myai@ai-agentix.com"
+    "text": "— Language and changes to this policy — You can ask for this notice in Hindi or another language listed in the Eighth Schedule to the Constitution by emailing aiagentix2025@gmail.com. — This policy was last updated on 27 October 2026. When we make material changes we will update this page and the date above, and where the law requires, ask for your consent again. — Questions about your data? — Email our Grievance Officer, Vital Sai (CMO) — we respond within 30 days. — aiagentix2025@gmail.com"
   },
   {
     "id": "c210",
     "route": "/refund",
     "title": "Refund Policy",
     "source": "legal.refund",
-    "text": "Refund Policy — AI Agentix — AI Agentix refund policy. Understand when refunds apply, the process to request one, and how we resolve disputes fairly. — Fair & Transparent — Refund Policy — We stand behind our work. Here's exactly when refunds apply, how to request one, and what to expect from the process. — 1 January 2025 — AI Agentix (Santure AI Private Limited) — Our Commitment — At AI Agentix, we are committed to delivering measurable value. If we fail to deliver the agreed-upon scope of work, we will work to resolve it — including partial refunds where warranted. — Every project begins with a clearly defined scope document. Our refund policy is applied against the deliverables and milestones outlined in that agreement."
+    "text": "Refund Policy — AGENTiX — AGENTiX refund policy. Understand when refunds apply, the process to request one, and how we resolve disputes fairly. — Fair & Transparent — Refund Policy — We stand behind our work. Here's exactly when refunds apply, how to request one, and what to expect from the process. — 1 January 2025 — AGENTiX (Santure AI Private Limited) — Our Commitment — At AGENTiX, we are committed to delivering measurable value. If we fail to deliver the agreed-upon scope of work, we will work to resolve it — including partial refunds where warranted. — Every project begins with a clearly defined scope document. Our refund policy is applied against the deliverables and milestones outlined in that agreement."
   },
   {
     "id": "c211",
     "route": "/refund",
     "title": "Refund Policy",
     "source": "legal.refund",
-    "text": "— Eligible Refunds — A full refund of the advance/upfront payment is applicable if: (a) AI Agentix fails to initiate work within 14 business days of payment without communication, or (b) both parties mutually agree to cancel the project before any work commences. — A partial refund (proportional to undelivered milestones) is applicable if: (a) AI Agentix is unable to deliver a specific milestone as defined in the scope document, or (b) a project is terminated by AI Agentix without cause. — Refunds for subscription/retainer services: if you cancel a monthly retainer within the first 7 days of a billing cycle and no significant work has been initiated for that cycle, a prorated refund for unused days will be issued."
+    "text": "— Eligible Refunds — A full refund of the advance/upfront payment is applicable if: (a) AGENTiX fails to initiate work within 14 business days of payment without communication, or (b) both parties mutually agree to cancel the project before any work commences. — A partial refund (proportional to undelivered milestones) is applicable if: (a) AGENTiX is unable to deliver a specific milestone as defined in the scope document, or (b) a project is terminated by AGENTiX without cause. — Refunds for subscription/retainer services: if you cancel a monthly retainer within the first 7 days of a billing cycle and no significant work has been initiated for that cycle, a prorated refund for unused days will be issued."
   },
   {
     "id": "c212",
     "route": "/refund",
     "title": "Refund Policy",
     "source": "legal.refund",
-    "text": "— Non-Refundable Situations — Refunds will NOT be issued in the following circumstances: (a) work has been completed and delivered as per the agreed scope, (b) the client changes requirements or project direction after work has begun, (c) delays are caused by the client's failure to provide timely approvals, content, access, or feedback. — Payments for completed milestones are non-refundable even if subsequent milestones are cancelled. Any third-party costs incurred on your behalf (API credits, tool licenses, server costs) are non-refundable. — Change-of-mind cancellations after project kickoff are not eligible for refunds on work already in progress. — Refund Process & Timeline — To request a refund, email myai@ai-agentix.com with your project details, invoice number, and the reason for your request. Please include any supporting documentation."
+    "text": "— Non-Refundable Situations — Refunds will NOT be issued in the following circumstances: (a) work has been completed and delivered as per the agreed scope, (b) the client changes requirements or project direction after work has begun, (c) delays are caused by the client's failure to provide timely approvals, content, access, or feedback. — Payments for completed milestones are non-refundable even if subsequent milestones are cancelled. Any third-party costs incurred on your behalf (API credits, tool licenses, server costs) are non-refundable. — Change-of-mind cancellations after project kickoff are not eligible for refunds on work already in progress. — Refund Process & Timeline — To request a refund, email aiagentix2025@gmail.com with your project details, invoice number, and the reason for your request. Please include any supporting documentation."
   },
   {
     "id": "c213",
     "route": "/refund",
     "title": "Refund Policy",
     "source": "legal.refund",
-    "text": "— We will acknowledge your request within 2 business days and complete our review within 10 business days. If your refund is approved, the amount will be credited to your original payment method within 7–10 business days after approval. — Refunds are processed via the same payment method used for the original transaction (Razorpay/bank transfer). Processing times may vary depending on your bank or payment provider. — Disputes — If you are not satisfied with our refund decision, you may escalate by writing to myai@ai-agentix.com. We will appoint a senior team member to review your case independently. — We strongly encourage resolving disputes amicably. If a resolution cannot be reached, disputes shall be subject to the jurisdiction of New Delhi, India as specified in our Terms of Service. — Contact for Refund Requests — This Refund Policy was last updated on 1 January 2025."
+    "text": "— We will acknowledge your request within 2 business days and complete our review within 10 business days. If your refund is approved, the amount will be credited to your original payment method within 7–10 business days after approval. — Refunds are processed via the same payment method used for the original transaction (Razorpay/bank transfer). Processing times may vary depending on your bank or payment provider. — Disputes — If you are not satisfied with our refund decision, you may escalate by writing to aiagentix2025@gmail.com. We will appoint a senior team member to review your case independently. — We strongly encourage resolving disputes amicably. If a resolution cannot be reached, disputes shall be subject to the jurisdiction of New Delhi, India as specified in our Terms of Service. — Contact for Refund Requests — This Refund Policy was last updated on 1 January 2025."
   },
   {
     "id": "c214",
     "route": "/refund",
     "title": "Refund Policy",
     "source": "legal.refund",
-    "text": "We may revise it from time to time — updates will be published on this page. — To initiate a refund request or ask questions about this policy, contact us at: myai@ai-agentix.com or write to Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. — Need to raise a refund request? — Email our billing team directly with your invoice number and details. — myai@ai-agentix.com"
+    "text": "We may revise it from time to time — updates will be published on this page. — To initiate a refund request or ask questions about this policy, contact us at: aiagentix2025@gmail.com or write to Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. — Need to raise a refund request? — Email our billing team directly with your invoice number and details. — aiagentix2025@gmail.com"
   },
   {
     "id": "c215",
     "route": "/terms",
     "title": "Terms of Service",
     "source": "legal.terms",
-    "text": "Terms of Service — AI Agentix — Terms of Service for the AI Agentix website and services by Santure AI Private Limited: website use, enquiries and communications, the AI assistant, and commercial terms. — Legal Agreement — Terms of Service — Please read these terms carefully before using the AI Agentix website or services. They govern our relationship with every client and visitor. — 27 October 2026 — AI Agentix (Santure AI Private Limited) — Acceptance of Terms — By accessing or using AI Agentix services — including our website, AI voice agents, automation workflows, dashboards, or any related product — you agree to be bound by these Terms of Service. — These terms apply to all visitors, clients, partners, and any other party who engages with Santure AI Private Limited (\"AI Agentix,\" \"we,\" \"us,\" or \"our\")."
+    "text": "Terms of Service — AGENTiX — Terms of Service for the AGENTiX website and services by Santure AI Private Limited: website use, enquiries and communications, the AI assistant, and commercial terms. — Legal Agreement — Terms of Service — Please read these terms carefully before using the AGENTiX website or services. They govern our relationship with every client and visitor. — 27 October 2026 — AGENTiX (Santure AI Private Limited) — Acceptance of Terms — By accessing or using AGENTiX services — including our website, AI voice agents, automation workflows, dashboards, or any related product — you agree to be bound by these Terms of Service. — These terms apply to all visitors, clients, partners, and any other party who engages with Santure AI Private Limited (\"AGENTiX,\" \"we,\" \"us,\" or \"our\")."
   },
   {
     "id": "c216",
@@ -1530,7 +1530,7 @@
     "route": "/terms",
     "title": "Terms of Service",
     "source": "legal.terms",
-    "text": "— Do not enter sensitive personal information in the assistant. We may limit or suspend the assistant to prevent misuse. — Services Description — AI Agentix provides AI-powered automation services including but not limited to: voice agents, WhatsApp chatbots, lead automation, document processing, and custom AI workflow development. — All services are delivered as described in individual project scope documents, service agreements, or proposals agreed upon between AI Agentix and the client. Specific deliverables, timelines, and pricing are governed by those agreements. — We reserve the right to modify, suspend, or discontinue any service with reasonable notice. For ongoing engagements, we will provide at least 30 days notice before any significant service changes."
+    "text": "— Do not enter sensitive personal information in the assistant. We may limit or suspend the assistant to prevent misuse. — Services Description — AGENTiX provides AI-powered automation services including but not limited to: voice agents, WhatsApp chatbots, lead automation, document processing, and custom AI workflow development. — All services are delivered as described in individual project scope documents, service agreements, or proposals agreed upon between AGENTiX and the client. Specific deliverables, timelines, and pricing are governed by those agreements. — We reserve the right to modify, suspend, or discontinue any service with reasonable notice. For ongoing engagements, we will provide at least 30 days notice before any significant service changes."
   },
   {
     "id": "c219",
@@ -1544,35 +1544,35 @@
     "route": "/terms",
     "title": "Terms of Service",
     "source": "legal.terms",
-    "text": "Disputes regarding invoices must be raised in writing within 7 days of the invoice date. — Intellectual Property — Upon full payment, clients receive ownership of all custom-developed code, workflows, and AI configurations built specifically for their project. AI Agentix retains ownership of its proprietary frameworks, reusable components, and underlying platform technology. — All content on this website — including text, graphics, logos, and design — is the property of Santure AI Private Limited and may not be reproduced without prior written consent. — You may not reverse-engineer, disassemble, or create derivative works from our proprietary systems. Any third-party tools used in your project are subject to their respective licenses."
+    "text": "Disputes regarding invoices must be raised in writing within 7 days of the invoice date. — Intellectual Property — Upon full payment, clients receive ownership of all custom-developed code, workflows, and AI configurations built specifically for their project. AGENTiX retains ownership of its proprietary frameworks, reusable components, and underlying platform technology. — All content on this website — including text, graphics, logos, and design — is the property of Santure AI Private Limited and may not be reproduced without prior written consent. — You may not reverse-engineer, disassemble, or create derivative works from our proprietary systems. Any third-party tools used in your project are subject to their respective licenses."
   },
   {
     "id": "c221",
     "route": "/terms",
     "title": "Terms of Service",
     "source": "legal.terms",
-    "text": "— Limitation of Liability — AI Agentix services are provided \"as is.\" While we strive for reliability and accuracy, AI-generated outputs may occasionally contain errors. Human review is recommended for any business-critical decisions based on AI outputs. — To the maximum extent permitted by law, Santure AI Private Limited shall not be liable for any indirect, incidental, or consequential damages arising from the use of our services, including but not limited to loss of revenue, data, or business opportunity. — Our total liability for any claim shall not exceed the amount paid by you for the specific service giving rise to the claim in the three months preceding the incident. — Termination & Governing Law — Either party may terminate a service agreement with 30 days written notice, subject to the termination clauses in the individual service agreement."
+    "text": "— Limitation of Liability — AGENTiX services are provided \"as is.\" While we strive for reliability and accuracy, AI-generated outputs may occasionally contain errors. Human review is recommended for any business-critical decisions based on AI outputs. — To the maximum extent permitted by law, Santure AI Private Limited shall not be liable for any indirect, incidental, or consequential damages arising from the use of our services, including but not limited to loss of revenue, data, or business opportunity. — Our total liability for any claim shall not exceed the amount paid by you for the specific service giving rise to the claim in the three months preceding the incident. — Termination & Governing Law — Either party may terminate a service agreement with 30 days written notice, subject to the termination clauses in the individual service agreement."
   },
   {
     "id": "c222",
     "route": "/terms",
     "title": "Terms of Service",
     "source": "legal.terms",
-    "text": "Work completed up to termination date shall be invoiced and paid. — These terms are governed by the laws of India, and the courts of New Delhi shall have exclusive jurisdiction over any disputes arising from or related to these terms. — If any provision of these terms is found to be unenforceable, the remaining provisions shall continue in full force and effect. — Contact & Updates — These Terms of Service were last updated on 27 October 2026. We may update them periodically — significant changes will be communicated via email or a prominent notice on our website at least 14 days in advance. — For any questions regarding these terms, please contact us at: myai@ai-agentix.com or write to Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. — Questions about our terms? — Our team is happy to walk you through anything that needs clarification."
+    "text": "Work completed up to termination date shall be invoiced and paid. — These terms are governed by the laws of India, and the courts of New Delhi shall have exclusive jurisdiction over any disputes arising from or related to these terms. — If any provision of these terms is found to be unenforceable, the remaining provisions shall continue in full force and effect. — Contact & Updates — These Terms of Service were last updated on 27 October 2026. We may update them periodically — significant changes will be communicated via email or a prominent notice on our website at least 14 days in advance. — For any questions regarding these terms, please contact us at: aiagentix2025@gmail.com or write to Santure AI Private Limited, T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. — Questions about our terms? — Our team is happy to walk you through anything that needs clarification."
   },
   {
     "id": "c223",
     "route": "/terms",
     "title": "Terms of Service",
     "source": "legal.terms",
-    "text": "— myai@ai-agentix.com"
+    "text": "— aiagentix2025@gmail.com"
   },
   {
     "id": "c224",
     "route": "/technology/sales-agent",
     "title": "Sales Agent (Agent)",
     "source": "agent.sales-agent",
-    "text": "Sales Agent — Lead Qualification & Follow-Up — Ingests leads from every source, scores by intent, routes to the right rep, and executes multi-step follow-up sequences — all without human intervention. — Lead captured from portal / form / WhatsApp — NLP intent classification model runs — Scored & enriched with company data — Routed to rep or automated sequence — CRM updated in real-time — GPT-4 fine-tuned on sales data — Proprietary intent scoring model — WhatsApp Business API + webhook — HubSpot / Zoho / Salesforce sync — Sales Agent: Lead Qualification & Follow-Up — AI Agentix — Sales Agent: Ingests leads from every source, scores by intent, routes to the right rep, and executes multi-step follow-up sequences — all without human intervention. — The tireless SDR that never lets a lead go cold."
+    "text": "Sales Agent — Lead Qualification & Follow-Up — Ingests leads from every source, scores by intent, routes to the right rep, and executes multi-step follow-up sequences — all without human intervention. — Lead captured from portal / form / WhatsApp — NLP intent classification model runs — Scored & enriched with company data — Routed to rep or automated sequence — CRM updated in real-time — GPT-4 fine-tuned on sales data — Proprietary intent scoring model — WhatsApp Business API + webhook — HubSpot / Zoho / Salesforce sync — Sales Agent: Lead Qualification & Follow-Up — AGENTiX — Sales Agent: Ingests leads from every source, scores by intent, routes to the right rep, and executes multi-step follow-up sequences — all without human intervention. — The tireless SDR that never lets a lead go cold."
   },
   {
     "id": "c225",
@@ -1593,7 +1593,7 @@
     "route": "/technology/support-agent",
     "title": "Support Agent (Agent)",
     "source": "agent.support-agent",
-    "text": "Support Agent — Ticket Resolution & Escalation — Reads every support ticket, classifies by category and urgency, resolves common issues automatically, and escalates complex cases with full context to your human team. — Ticket ingested from any channel — Classification & urgency scoring — Knowledge base retrieval (RAG) — Auto-resolution or escalation — Learning loop from agent feedback — RAG pipeline with vector search — Multi-turn conversation memory — Freshdesk / Zendesk API integration — Sentiment analysis for escalation — Support Agent: Ticket Resolution & Escalation — AI Agentix — Support Agent: Reads every support ticket, classifies by category and urgency, resolves common issues automatically, and escalates complex cases with full context to your human team. — Resolves the routine, escalates the rest — with full context."
+    "text": "Support Agent — Ticket Resolution & Escalation — Reads every support ticket, classifies by category and urgency, resolves common issues automatically, and escalates complex cases with full context to your human team. — Ticket ingested from any channel — Classification & urgency scoring — Knowledge base retrieval (RAG) — Auto-resolution or escalation — Learning loop from agent feedback — RAG pipeline with vector search — Multi-turn conversation memory — Freshdesk / Zendesk API integration — Sentiment analysis for escalation — Support Agent: Ticket Resolution & Escalation — AGENTiX — Support Agent: Reads every support ticket, classifies by category and urgency, resolves common issues automatically, and escalates complex cases with full context to your human team. — Resolves the routine, escalates the rest — with full context."
   },
   {
     "id": "c228",
@@ -1614,7 +1614,7 @@
     "route": "/technology/analytics-agent",
     "title": "Analytics Agent (Agent)",
     "source": "agent.analytics-agent",
-    "text": "Analytics Agent — Anomaly Detection & Forecasting — Continuously monitors business KPIs across all data sources, surfaces anomalies within minutes, forecasts trends, and delivers insights via WhatsApp or email. — Data pulled from all connected tools — Baseline models trained on your data — Anomaly detection runs every 15 min — Insight narratives auto-generated — WhatsApp / email alert delivered — Time-series anomaly models — LLM-powered insight narrative — Google Analytics / GA4 + Sheets sync — Custom KPI definition engine — Analytics Agent: Anomaly Detection & Forecasting — AI Agentix — Analytics Agent: Continuously monitors business KPIs across all data sources, surfaces anomalies within minutes, forecasts trends, and delivers insights via WhatsApp or email. — Spots the anomaly before it becomes a bad quarter."
+    "text": "Analytics Agent — Anomaly Detection & Forecasting — Continuously monitors business KPIs across all data sources, surfaces anomalies within minutes, forecasts trends, and delivers insights via WhatsApp or email. — Data pulled from all connected tools — Baseline models trained on your data — Anomaly detection runs every 15 min — Insight narratives auto-generated — WhatsApp / email alert delivered — Time-series anomaly models — LLM-powered insight narrative — Google Analytics / GA4 + Sheets sync — Custom KPI definition engine — Analytics Agent: Anomaly Detection & Forecasting — AGENTiX — Analytics Agent: Continuously monitors business KPIs across all data sources, surfaces anomalies within minutes, forecasts trends, and delivers insights via WhatsApp or email. — Spots the anomaly before it becomes a bad quarter."
   },
   {
     "id": "c231",
@@ -1635,7 +1635,7 @@
     "route": "/technology/content-agent",
     "title": "Content Agent (Agent)",
     "source": "agent.content-agent",
-    "text": "Content Agent — Research, Write & Publish — Takes a keyword or brief, researches competitors, writes a full SEO-optimized post with images, generates metadata, and auto-publishes to your CMS and social accounts. — Keyword / brief input received — SERP research & competitor analysis — Outline + draft generated with brand voice — Image generation & embedding — Auto-publish to CMS + social scheduling — Claude / GPT-4 with brand fine-tuning — DALL·E 3 / Stable Diffusion images — WordPress / Webflow CMS API — Buffer / Hootsuite social scheduling — Content Agent: Research, Write & Publish — AI Agentix — Content Agent: Takes a keyword or brief, researches competitors, writes a full SEO-optimized post with images, generates metadata, and auto-publishes to your CMS and social accounts. — From keyword to published post — in your brand voice."
+    "text": "Content Agent — Research, Write & Publish — Takes a keyword or brief, researches competitors, writes a full SEO-optimized post with images, generates metadata, and auto-publishes to your CMS and social accounts. — Keyword / brief input received — SERP research & competitor analysis — Outline + draft generated with brand voice — Image generation & embedding — Auto-publish to CMS + social scheduling — Claude / GPT-4 with brand fine-tuning — DALL·E 3 / Stable Diffusion images — WordPress / Webflow CMS API — Buffer / Hootsuite social scheduling — Content Agent: Research, Write & Publish — AGENTiX — Content Agent: Takes a keyword or brief, researches competitors, writes a full SEO-optimized post with images, generates metadata, and auto-publishes to your CMS and social accounts. — From keyword to published post — in your brand voice."
   },
   {
     "id": "c234",
@@ -1656,7 +1656,7 @@
     "route": "/technology/voice-agent",
     "title": "Voice Agent (Agent)",
     "source": "agent.voice-agent",
-    "text": "Voice Agent — Inbound Calls & Outbound Outreach — Handles inbound phone calls in English and Hindi — booking appointments, answering FAQs, qualifying leads, and escalating to humans when needed. — Inbound call received (Twilio / Exotel) — Speech-to-text transcription — Intent classification & routing logic — TTS response in caller's language — Call summary logged to CRM — Whisper ASR for STT — ElevenLabs / Polly for TTS — Exotel / Twilio for telephony — Real-time latency < 800ms — Voice Agent: Inbound Calls & Outbound Outreach — AI Agentix — Voice Agent: Handles inbound phone calls in English and Hindi — booking appointments, answering FAQs, qualifying leads, and escalating to humans when needed. — Answers every call in English or Hindi — day or night."
+    "text": "Voice Agent — Inbound Calls & Outbound Outreach — Handles inbound phone calls in English and Hindi — booking appointments, answering FAQs, qualifying leads, and escalating to humans when needed. — Inbound call received (Twilio / Exotel) — Speech-to-text transcription — Intent classification & routing logic — TTS response in caller's language — Call summary logged to CRM — Whisper ASR for STT — ElevenLabs / Polly for TTS — Exotel / Twilio for telephony — Real-time latency < 800ms — Voice Agent: Inbound Calls & Outbound Outreach — AGENTiX — Voice Agent: Handles inbound phone calls in English and Hindi — booking appointments, answering FAQs, qualifying leads, and escalating to humans when needed. — Answers every call in English or Hindi — day or night."
   },
   {
     "id": "c237",
@@ -1677,7 +1677,7 @@
     "route": "/technology/hr-agent",
     "title": "HR Agent (Agent)",
     "source": "agent.hr-agent",
-    "text": "HR Agent — Hiring, Onboarding & HR Ops — Screens resumes at scale, sends interview invites, answers candidate FAQs via WhatsApp, automates offer letters, and manages the full onboarding checklist — all without an HR coordinator. — JD published, applications collected — Resume parsed & scored vs. JD criteria — Shortlisted candidates messaged on WhatsApp — Interview slots auto-scheduled via Calendar API — Offer letter generated & sent digitally — LLM-based resume parsing (Claude / GPT-4) — Google Calendar / Cal.com API — Darwinbox / Keka / Zoho People sync — DocuSign / DigiLocker for digital docs — HR Agent: Hiring, Onboarding & HR Ops — AI Agentix — HR Agent: Screens resumes at scale, sends interview invites, answers candidate FAQs via WhatsApp, automates offer letters, and manages the full onboarding checklist — all without an HR coordinator."
+    "text": "HR Agent — Hiring, Onboarding & HR Ops — Screens resumes at scale, sends interview invites, answers candidate FAQs via WhatsApp, automates offer letters, and manages the full onboarding checklist — all without an HR coordinator. — JD published, applications collected — Resume parsed & scored vs. JD criteria — Shortlisted candidates messaged on WhatsApp — Interview slots auto-scheduled via Calendar API — Offer letter generated & sent digitally — LLM-based resume parsing (Claude / GPT-4) — Google Calendar / Cal.com API — Darwinbox / Keka / Zoho People sync — DocuSign / DigiLocker for digital docs — HR Agent: Hiring, Onboarding & HR Ops — AGENTiX — HR Agent: Screens resumes at scale, sends interview invites, answers candidate FAQs via WhatsApp, automates offer letters, and manages the full onboarding checklist — all without an HR coordinator."
   },
   {
     "id": "c240",
@@ -1698,7 +1698,7 @@
     "route": "/technology/finance-agent",
     "title": "Finance Agent (Agent)",
     "source": "agent.finance-agent",
-    "text": "Finance Agent — Invoicing, Reconciliation & GST — Processes incoming invoices, matches line items to POs, flags discrepancies, auto-reconciles bank statements, prepares GST returns, and sends payment reminders — fully automated. — Invoice received (email / WhatsApp / portal) — OCR extraction of line items & vendor data — PO matching & discrepancy detection — Bank reconciliation run against statement — GST data prepared and exported to Tally — Google Document AI / Nanonets OCR — Tally Prime API integration — Razorpay / HDFC Bank webhook — GST computation engine (GSTN API) — Finance Agent: Invoicing, Reconciliation & GST — AI Agentix — Finance Agent: Processes incoming invoices, matches line items to POs, flags discrepancies, auto-reconciles bank statements, prepares GST returns, and sends payment reminders — fully automated. — Closes the books without the month-end scramble."
+    "text": "Finance Agent — Invoicing, Reconciliation & GST — Processes incoming invoices, matches line items to POs, flags discrepancies, auto-reconciles bank statements, prepares GST returns, and sends payment reminders — fully automated. — Invoice received (email / WhatsApp / portal) — OCR extraction of line items & vendor data — PO matching & discrepancy detection — Bank reconciliation run against statement — GST data prepared and exported to Tally — Google Document AI / Nanonets OCR — Tally Prime API integration — Razorpay / HDFC Bank webhook — GST computation engine (GSTN API) — Finance Agent: Invoicing, Reconciliation & GST — AGENTiX — Finance Agent: Processes incoming invoices, matches line items to POs, flags discrepancies, auto-reconciles bank statements, prepares GST returns, and sends payment reminders — fully automated. — Closes the books without the month-end scramble."
   },
   {
     "id": "c243",
@@ -1719,7 +1719,7 @@
     "route": "/technology/document-agent",
     "title": "Document Agent (Agent)",
     "source": "agent.document-agent",
-    "text": "Document Agent — Contract Review & Document Processing — Reads any document — contracts, NDAs, policy files, compliance forms — extracts key clauses, flags risk, generates summaries, and routes for approval with context pre-filled. — Document uploaded (PDF / Word / scan) — OCR + layout parsing applied — Clause extraction & risk classification — Summary generated in plain language — Routed for e-sign or human review — Claude 3.5 for long-context analysis — Nanonets / AWS Textract OCR — Custom clause library (Indian law) — DigiLocker / DocuSign e-signature API — Document Agent: Contract Review & Document Processing — AI Agentix — Document Agent: Reads any document — contracts, NDAs, policy files, compliance forms — extracts key clauses, flags risk, generates summaries, and routes for approval with context pre-filled. — Reads the contract, flags the risk, routes for sign-off."
+    "text": "Document Agent — Contract Review & Document Processing — Reads any document — contracts, NDAs, policy files, compliance forms — extracts key clauses, flags risk, generates summaries, and routes for approval with context pre-filled. — Document uploaded (PDF / Word / scan) — OCR + layout parsing applied — Clause extraction & risk classification — Summary generated in plain language — Routed for e-sign or human review — Claude 3.5 for long-context analysis — Nanonets / AWS Textract OCR — Custom clause library (Indian law) — DigiLocker / DocuSign e-signature API — Document Agent: Contract Review & Document Processing — AGENTiX — Document Agent: Reads any document — contracts, NDAs, policy files, compliance forms — extracts key clauses, flags risk, generates summaries, and routes for approval with context pre-filled. — Reads the contract, flags the risk, routes for sign-off."
   },
   {
     "id": "c246",
@@ -1740,7 +1740,7 @@
     "route": "/solutions/sales-automation",
     "title": "Close 3x More Deals With AI-Powered Sales Automation",
     "source": "solution.sales-automation",
-    "text": "Sales Automation — AI Agentix — Qualify every lead in 90 seconds, automate multi-channel outreach, and close 3x more deals with AI-powered sales automation. — Sales Automation — Close 3x More Deals With AI-Powered Sales Automation — Qualify every lead in 90 seconds, automate multi-channel outreach, and give your reps the intelligence to close faster. From first touch to signed deal — fully automated. — Get Free Sales Audit — View Case Studies — Live Pipeline Activity — Alex M. — TechCorp — Qualified — Sarah K. — RetailX — Meeting Set — Raj P. — FinanceHub — Proposal Sent — Priya S. — HealthTech — Follow-Up — 4 leads scored · 2 meetings booked today — 340% — More Qualified Meetings — vs."
+    "text": "Sales Automation — AGENTiX — Qualify every lead in 90 seconds, automate multi-channel outreach, and close 3x more deals with AI-powered sales automation. — Sales Automation — Close 3x More Deals With AI-Powered Sales Automation — Qualify every lead in 90 seconds, automate multi-channel outreach, and give your reps the intelligence to close faster. From first touch to signed deal — fully automated. — Get Free Sales Audit — View Case Studies — Live Pipeline Activity — Alex M. — TechCorp — Qualified — Sarah K. — RetailX — Meeting Set — Raj P. — FinanceHub — Proposal Sent — Priya S. — HealthTech — Follow-Up — 4 leads scored · 2 meetings booked today — 340% — More Qualified Meetings — vs."
   },
   {
     "id": "c249",
@@ -1768,21 +1768,21 @@
     "route": "/solutions/sales-automation",
     "title": "Close 3x More Deals With AI-Powered Sales Automation",
     "source": "solution.sales-automation",
-    "text": "— Inbound leads / month — Average deal value — Current lead → meeting rate — Qualified meetings / month — Added revenue / month — Added revenue / year — The Process — From first touch to closed deal — end to end — Lead Captured — Inbound lead arrives via form, ad, or referral — AI Scores & Routes — Scored in 90 seconds, routed to best rep — Outreach Triggered — Personalized multi-channel sequence starts — Meeting Booked — AI schedules and prepares both sides — Deal Progresses — Pipeline tracked and updated automatically — Revenue Closes — Won deal logged, playbook refined by AI — Integrations — Connects to your existing stack — Works with every major CRM, email, and communication tool. No rip-and-replace required. — Salesforce — HubSpot — Zoho CRM — Pipedrive — Gmail — Outlook — LinkedIn — WhatsApp — Slack — Zapier — Calendly — Zoom — Why AI Agentix — AI-Powered Sales vs."
+    "text": "— Inbound leads / month — Average deal value — Current lead → meeting rate — Qualified meetings / month — Added revenue / month — Added revenue / year — The Process — From first touch to closed deal — end to end — Lead Captured — Inbound lead arrives via form, ad, or referral — AI Scores & Routes — Scored in 90 seconds, routed to best rep — Outreach Triggered — Personalized multi-channel sequence starts — Meeting Booked — AI schedules and prepares both sides — Deal Progresses — Pipeline tracked and updated automatically — Revenue Closes — Won deal logged, playbook refined by AI — Integrations — Connects to your existing stack — Works with every major CRM, email, and communication tool. No rip-and-replace required. — Salesforce — HubSpot — Zoho CRM — Pipedrive — Gmail — Outlook — LinkedIn — WhatsApp — Slack — Zapier — Calendly — Zoom — Why AGENTiX — AI-Powered Sales vs."
   },
   {
     "id": "c253",
     "route": "/solutions/sales-automation",
     "title": "Close 3x More Deals With AI-Powered Sales Automation",
     "source": "solution.sales-automation",
-    "text": "Traditional — Capability — AI Agentix — Traditional Team — Lead Response Time — < 90 seconds — 2–4 hours — Lead Scoring — AI-powered, real-time — Manual, subjective — Outreach Personalization — Dynamic, data-driven — Template-based — Working Hours — 24/7/365 — Business hours only — Cost per Lead Touched — ~₹6 — ~₹900–1400 — Fully automated — Back-and-forth emails — Real Results — Numbers that change the conversation — B2B SaaS — 45 employees — 340% more qualified meetings — Closed 12 enterprise deals in Q1 post-deployment. — Result in 3 months — E-commerce — 120 SKUs — ₹2.8Cr recovered in abandoned carts — AI reactivated 38% of abandoned leads via WhatsApp. — Result in 6 weeks — Financial Services — 12x ROI on sales AI investment — Outreach cost dropped from ₹900 to ₹65 per lead. — Result in 4 months — Sales Automation — Questions Answered — How long does deployment take?"
+    "text": "Traditional — Capability — AGENTiX — Traditional Team — Lead Response Time — < 90 seconds — 2–4 hours — Lead Scoring — AI-powered, real-time — Manual, subjective — Outreach Personalization — Dynamic, data-driven — Template-based — Working Hours — 24/7/365 — Business hours only — Cost per Lead Touched — ~₹6 — ~₹900–1400 — Fully automated — Back-and-forth emails — Real Results — Numbers that change the conversation — B2B SaaS — 45 employees — 340% more qualified meetings — Closed 12 enterprise deals in Q1 post-deployment. — Result in 3 months — E-commerce — 120 SKUs — ₹2.8Cr recovered in abandoned carts — AI reactivated 38% of abandoned leads via WhatsApp. — Result in 6 weeks — Financial Services — 12x ROI on sales AI investment — Outreach cost dropped from ₹900 to ₹65 per lead. — Result in 4 months — Sales Automation — Questions Answered — How long does deployment take?"
   },
   {
     "id": "c254",
     "route": "/solutions/sales-automation",
     "title": "Close 3x More Deals With AI-Powered Sales Automation",
     "source": "solution.sales-automation",
-    "text": "— Most clients are live within 2–3 weeks. Setup includes CRM integration, workflow configuration, and team onboarding. — Which CRMs does it connect to? — Salesforce, HubSpot, Zoho CRM, Pipedrive, and any CRM with API access. Custom integrations available on enterprise plans. — How is lead scoring configured? — You define your ICP criteria, deal size thresholds, and qualification rules. The AI learns and improves scoring accuracy over time. — Can reps still control their pipeline? — Yes. Reps see everything AI does, can override any decision, and receive priority alerts for high-value actions. — What about GDPR / data privacy? — All data is encrypted, stored in your region, and fully compliant. We sign DPA agreements for all enterprise clients. — Ready to 3x Your Sales Pipeline? — Join 200+ companies using AI Agentix to automate their sales process. Start with a free AI audit."
+    "text": "— Most clients are live within 2–3 weeks. Setup includes CRM integration, workflow configuration, and team onboarding. — Which CRMs does it connect to? — Salesforce, HubSpot, Zoho CRM, Pipedrive, and any CRM with API access. Custom integrations available on enterprise plans. — How is lead scoring configured? — You define your ICP criteria, deal size thresholds, and qualification rules. The AI learns and improves scoring accuracy over time. — Can reps still control their pipeline? — Yes. Reps see everything AI does, can override any decision, and receive priority alerts for high-value actions. — What about GDPR / data privacy? — All data is encrypted, stored in your region, and fully compliant. We sign DPA agreements for all enterprise clients. — Ready to 3x Your Sales Pipeline? — Join 200+ companies using AGENTiX to automate their sales process. Start with a free AI audit."
   },
   {
     "id": "c255",
@@ -1796,7 +1796,7 @@
     "route": "/solutions/marketing-automation",
     "title": "6x Your Marketing Output With AI-Powered Automation",
     "source": "solution.marketing-automation",
-    "text": "Marketing Automation — AI Agentix — Content, campaigns, lead nurturing, and analytics — all running on autopilot. 6x your marketing output with AI-powered automation. — Marketing Automation — 6x Your Marketing Output With AI-Powered Automation — Content, campaigns, lead nurturing, and analytics — all running on autopilot. Your marketing machine works 24/7 while your team focuses on strategy and growth. — Get Marketing Audit — See AI Studio — More Content Output — same team size — 280% — Increase in Organic Traffic — within 90 days — 90% — Email Open Rate Lift — vs. generic sequences — Faster Campaign Launch — from brief to live — Full-Stack Marketing AI — Every marketing function — automated — Content Engine — AI Content Factory — Zero Effort — Blog posts, social content, email sequences, ad copy — all generated, brand-checked, and scheduled automatically."
+    "text": "Marketing Automation — AGENTiX — Content, campaigns, lead nurturing, and analytics — all running on autopilot. 6x your marketing output with AI-powered automation. — Marketing Automation — 6x Your Marketing Output With AI-Powered Automation — Content, campaigns, lead nurturing, and analytics — all running on autopilot. Your marketing machine works 24/7 while your team focuses on strategy and growth. — Get Marketing Audit — See AI Studio — More Content Output — same team size — 280% — Increase in Organic Traffic — within 90 days — 90% — Email Open Rate Lift — vs. generic sequences — Faster Campaign Launch — from brief to live — Full-Stack Marketing AI — Every marketing function — automated — Content Engine — AI Content Factory — Zero Effort — Blog posts, social content, email sequences, ad copy — all generated, brand-checked, and scheduled automatically."
   },
   {
     "id": "c257",
@@ -1824,7 +1824,7 @@
     "route": "/solutions/marketing-automation",
     "title": "6x Your Marketing Output With AI-Powered Automation",
     "source": "solution.marketing-automation",
-    "text": "— WordPress — Webflow — Shopify — HubSpot — Mailchimp — Google Ads — Meta Ads — LinkedIn — Instagram — Google Analytics — Semrush — Zapier — Why AI Agentix — AI-Powered Marketing vs. Traditional — Capability — AI Agentix — Traditional Team — Content Output — 6x, brand-checked — 2–3 pieces/week — Campaign Launch — Hours, automated — 1–2 weeks, manual — A/B Testing — Continuous, auto-selected — Occasional, manual — Behavioral, real-time — Generic drip — Attribution — Multi-touch, real-time — Last-click guesswork — Cost per Content Piece — ~₹40 — ~₹2,000–5,000 — Marketing Results — Marketing results that move the needle — D2C Fashion Brand — 6x content output, 40% traffic growth — Went from 2 blogs/month to 14 with the same team, driving 280% organic traffic increase in 4 months."
+    "text": "— WordPress — Webflow — Shopify — HubSpot — Mailchimp — Google Ads — Meta Ads — LinkedIn — Instagram — Google Analytics — Semrush — Zapier — Why AGENTiX — AI-Powered Marketing vs. Traditional — Capability — AGENTiX — Traditional Team — Content Output — 6x, brand-checked — 2–3 pieces/week — Campaign Launch — Hours, automated — 1–2 weeks, manual — A/B Testing — Continuous, auto-selected — Occasional, manual — Behavioral, real-time — Generic drip — Attribution — Multi-touch, real-time — Last-click guesswork — Cost per Content Piece — ~₹40 — ~₹2,000–5,000 — Marketing Results — Marketing results that move the needle — D2C Fashion Brand — 6x content output, 40% traffic growth — Went from 2 blogs/month to 14 with the same team, driving 280% organic traffic increase in 4 months."
   },
   {
     "id": "c261",
@@ -1845,7 +1845,7 @@
     "route": "/solutions/hrms-hiring",
     "title": "Hire Faster. Manage Better. HR on Autopilot.",
     "source": "solution.hrms-hiring",
-    "text": "HRMS & Hiring Automation — AI Agentix — AI-powered recruitment, onboarding, payroll, and performance management. Reduce time-to-hire by 60% and handle 80% of HR queries automatically. — HRMS & Hiring — Hire Faster. Manage Better. HR on Autopilot. — Get HR Audit — See Case Studies — 85% — Recruiter Time Saved — on screening & scheduling — 60% — Faster Time-to-Hire — vs. manual process — More Candidate Pipeline — same team size — 40% — Lower Attrition — within 12 months — Full HRMS Suite — Every HR function — AI-powered — AI Candidate Screening — Resume parsing, JD matching, and intelligent shortlisting in minutes. AI screens hundreds of applications and ranks candidates by fit score, saving 85% of recruiter time."
+    "text": "HRMS & Hiring Automation — AGENTiX — AI-powered recruitment, onboarding, payroll, and performance management. Reduce time-to-hire by 60% and handle 80% of HR queries automatically. — HRMS & Hiring — Hire Faster. Manage Better. HR on Autopilot. — Get HR Audit — See Case Studies — 85% — Recruiter Time Saved — on screening & scheduling — 60% — Faster Time-to-Hire — vs. manual process — More Candidate Pipeline — same team size — 40% — Lower Attrition — within 12 months — Full HRMS Suite — Every HR function — AI-powered — AI Candidate Screening — Resume parsing, JD matching, and intelligent shortlisting in minutes. AI screens hundreds of applications and ranks candidates by fit score, saving 85% of recruiter time."
   },
   {
     "id": "c264",
@@ -1873,7 +1873,7 @@
     "route": "/solutions/hrms-hiring",
     "title": "Hire Faster. Manage Better. HR on Autopilot.",
     "source": "solution.hrms-hiring",
-    "text": "— LinkedIn — Naukri — Indeed — Shine — Zoho People — Keka — GreytHR — Darwinbox — RazorpayX — Slack — Google Workspace — DocuSign — Why AI Agentix — AI-Powered HR vs. Traditional — Capability — AI Agentix — Traditional Team — Time-to-Hire — 14–18 days — 40–45 days — Resume Screening — Minutes, ranked — Hours, manual — Interview Scheduling — Automated, async — Email back-and-forth — HR Query Handling — 80% self-service — Manual, ticket-based — Auto, always current — Manual, error-prone — Attrition Risk — Predicted 30–60 days early — Discovered at exit — Real Results — HR results that change how you operate — Fintech Startup — 200 employees — 60% faster time-to-hire — Reduced average hiring cycle from 45 days to 18 days across all roles using AI screening. — Achieved in 2 months — Manufacturing Co."
+    "text": "— LinkedIn — Naukri — Indeed — Shine — Zoho People — Keka — GreytHR — Darwinbox — RazorpayX — Slack — Google Workspace — DocuSign — Why AGENTiX — AI-Powered HR vs. Traditional — Capability — AGENTiX — Traditional Team — Time-to-Hire — 14–18 days — 40–45 days — Resume Screening — Minutes, ranked — Hours, manual — Interview Scheduling — Automated, async — Email back-and-forth — HR Query Handling — 80% self-service — Manual, ticket-based — Auto, always current — Manual, error-prone — Attrition Risk — Predicted 30–60 days early — Discovered at exit — Real Results — HR results that change how you operate — Fintech Startup — 200 employees — 60% faster time-to-hire — Reduced average hiring cycle from 45 days to 18 days across all roles using AI screening. — Achieved in 2 months — Manufacturing Co."
   },
   {
     "id": "c268",
@@ -1894,7 +1894,7 @@
     "route": "/solutions/operations",
     "title": "Eliminate 70% of Manual Operations Work With AI",
     "source": "solution.operations",
-    "text": "Operations Automation — AI Agentix — Workflow automation, document processing, approvals, and real-time ops visibility — all connected. Eliminate 70% of manual operations work with AI. — Operations Automation — Eliminate 70% of Manual Operations Work With AI — Workflow automation, document processing, approvals, and real-time ops visibility — all connected. Your operations team focuses on decisions, not manual tasks. — Map My Operations — View Technology — 70% — Manual Tasks Eliminated — on average after 90 days — 90% — Faster Document Processing — vs. manual handling — Process Launch Time — from workflow to live — 35% — Reduction in Operational Errors — through automation rules — Operations Platform — Every operational bottleneck — solved — Workflow Orchestration — Map, automate, and monitor every business process from one command center."
+    "text": "Operations Automation — AGENTiX — Workflow automation, document processing, approvals, and real-time ops visibility — all connected. Eliminate 70% of manual operations work with AI. — Operations Automation — Eliminate 70% of Manual Operations Work With AI — Workflow automation, document processing, approvals, and real-time ops visibility — all connected. Your operations team focuses on decisions, not manual tasks. — Map My Operations — View Technology — 70% — Manual Tasks Eliminated — on average after 90 days — 90% — Faster Document Processing — vs. manual handling — Process Launch Time — from workflow to live — 35% — Reduction in Operational Errors — through automation rules — Operations Platform — Every operational bottleneck — solved — Workflow Orchestration — Map, automate, and monitor every business process from one command center."
   },
   {
     "id": "c271",
@@ -1922,7 +1922,7 @@
     "route": "/solutions/operations",
     "title": "Eliminate 70% of Manual Operations Work With AI",
     "source": "solution.operations",
-    "text": "— SAP — Oracle — Zoho — Tally — Salesforce — Slack — Microsoft Teams — Google Workspace — QuickBooks — DocuSign — Zapier — Power BI — Why AI Agentix — AI-Powered Ops vs. Manual — Capability — AI Agentix — Traditional Team — Manual Task Volume — 70% eliminated — 100% manual — Document Processing — Seconds, auto-extracted — Minutes–hours, manual entry — Approvals — SLA-tracked, auto-escalated — Stuck in inboxes — Process Visibility — Real-time dashboards — Spreadsheets, guesswork — Error Rate — 35% lower — Human error-prone — New Process Launch — 48 hours — Weeks of setup — Real Results — Operations transformed, team hours reclaimed — Logistics Co. — 500 employees — 2,400 hours/month saved — 70% of manual data entry and approvals eliminated across finance, HR, and operations."
+    "text": "— SAP — Oracle — Zoho — Tally — Salesforce — Slack — Microsoft Teams — Google Workspace — QuickBooks — DocuSign — Zapier — Power BI — Why AGENTiX — AI-Powered Ops vs. Manual — Capability — AGENTiX — Traditional Team — Manual Task Volume — 70% eliminated — 100% manual — Document Processing — Seconds, auto-extracted — Minutes–hours, manual entry — Approvals — SLA-tracked, auto-escalated — Stuck in inboxes — Process Visibility — Real-time dashboards — Spreadsheets, guesswork — Error Rate — 35% lower — Human error-prone — New Process Launch — 48 hours — Weeks of setup — Real Results — Operations transformed, team hours reclaimed — Logistics Co. — 500 employees — 2,400 hours/month saved — 70% of manual data entry and approvals eliminated across finance, HR, and operations."
   },
   {
     "id": "c275",
@@ -1943,7 +1943,7 @@
     "route": "/solutions/supply-chain",
     "title": "Predict Demand. Eliminate Stockouts. Supply Chain AI.",
     "source": "solution.supply-chain",
-    "text": "Supply Chain Automation — AI Agentix — AI-powered demand forecasting, inventory management, vendor automation, and logistics optimization. Stop firefighting and start anticipating. — Supply Chain — Predict Demand. Eliminate Stockouts. Supply Chain AI. — Audit My Supply Chain — See Results — 60% — Reduction in Stockouts — vs. manual forecasting — 25% — Lower Logistics Costs — through route optimization — 40% — Less Dead Inventory — via demand intelligence — 98% — On-Time Delivery Rate — across all shipments — AI Supply Chain Platform — Every supply chain challenge — solved — Demand Forecasting AI — Predict demand 4–12 weeks ahead using historical data, market signals, and seasonality patterns. Reduce stockouts by 60% and overstock by 40%."
+    "text": "Supply Chain Automation — AGENTiX — AI-powered demand forecasting, inventory management, vendor automation, and logistics optimization. Stop firefighting and start anticipating. — Supply Chain — Predict Demand. Eliminate Stockouts. Supply Chain AI. — Audit My Supply Chain — See Results — 60% — Reduction in Stockouts — vs. manual forecasting — 25% — Lower Logistics Costs — through route optimization — 40% — Less Dead Inventory — via demand intelligence — 98% — On-Time Delivery Rate — across all shipments — AI Supply Chain Platform — Every supply chain challenge — solved — Demand Forecasting AI — Predict demand 4–12 weeks ahead using historical data, market signals, and seasonality patterns. Reduce stockouts by 60% and overstock by 40%."
   },
   {
     "id": "c278",
@@ -1978,7 +1978,7 @@
     "route": "/solutions/supply-chain",
     "title": "Predict Demand. Eliminate Stockouts. Supply Chain AI.",
     "source": "solution.supply-chain",
-    "text": "— SAP — Oracle — Tally — Zoho Inventory — QuickBooks — Shopify — Unicommerce — Delhivery — Shiprocket — Blue Dart — Power BI — Excel — Why AI Agentix — AI-Powered Supply Chain vs. Manual — Capability — AI Agentix — Traditional Team — Demand Forecasting — 12–18% MAPE — 35–45% MAPE — Stockouts — 60% fewer — Frequent, reactive — Reorder Decisions — Auto, per-SKU — Manual, gut-feel — Dead Inventory — 40% less — Piles up unnoticed — Logistics Cost — 25% lower — Fixed carrier, no optimization — Risk Alerts — 2–4 weeks early — Discovered at disruption — Real Results — Supply chain results you can measure — FMCG Manufacturer — 60% fewer stockouts in 90 days — Demand forecasting accuracy improved from 58% to 87%; eliminated emergency purchase premiums."
+    "text": "— SAP — Oracle — Tally — Zoho Inventory — QuickBooks — Shopify — Unicommerce — Delhivery — Shiprocket — Blue Dart — Power BI — Excel — Why AGENTiX — AI-Powered Supply Chain vs. Manual — Capability — AGENTiX — Traditional Team — Demand Forecasting — 12–18% MAPE — 35–45% MAPE — Stockouts — 60% fewer — Frequent, reactive — Reorder Decisions — Auto, per-SKU — Manual, gut-feel — Dead Inventory — 40% less — Piles up unnoticed — Logistics Cost — 25% lower — Fixed carrier, no optimization — Risk Alerts — 2–4 weeks early — Discovered at disruption — Real Results — Supply chain results you can measure — FMCG Manufacturer — 60% fewer stockouts in 90 days — Demand forecasting accuracy improved from 58% to 87%; eliminated emergency purchase premiums."
   },
   {
     "id": "c283",
@@ -1999,7 +1999,7 @@
     "route": "/solutions/finance-accounts",
     "title": "Close Books Faster. Stay Compliant. Finance AI.",
     "source": "solution.finance-accounts",
-    "text": "Finance & Accounts Automation — AI Agentix — Automate invoicing, expense management, GST compliance, and financial reporting. Eliminate 85% of manual finance work while staying audit-ready. — Finance & Accounts — Close Books Faster. Stay Compliant. Finance AI. — Get Finance Audit — See Results — 85% — Reduction in Manual Finance Work — within 60 days — 60% — Faster Month-End Close — vs. manual process — 99% — Invoice Processing Accuracy — 3-way matching AI — Saved Per Month Per Finance FTE — on average — Finance AI Platform — Every finance function — AI-powered — Invoice Automation — AI extracts data from any invoice format — PDF, email, scan — matches to POs, flags discrepancies, and routes for approval automatically. Zero manual data entry."
+    "text": "Finance & Accounts Automation — AGENTiX — Automate invoicing, expense management, GST compliance, and financial reporting. Eliminate 85% of manual finance work while staying audit-ready. — Finance & Accounts — Close Books Faster. Stay Compliant. Finance AI. — Get Finance Audit — See Results — 85% — Reduction in Manual Finance Work — within 60 days — 60% — Faster Month-End Close — vs. manual process — 99% — Invoice Processing Accuracy — 3-way matching AI — Saved Per Month Per Finance FTE — on average — Finance AI Platform — Every finance function — AI-powered — Invoice Automation — AI extracts data from any invoice format — PDF, email, scan — matches to POs, flags discrepancies, and routes for approval automatically. Zero manual data entry."
   },
   {
     "id": "c286",
@@ -2020,14 +2020,14 @@
     "route": "/solutions/finance-accounts",
     "title": "Close Books Faster. Stay Compliant. Finance AI.",
     "source": "solution.finance-accounts",
-    "text": "— Finance team members (FTEs) — Manual finance hours / FTE / month — Avg hourly cost — Hours reclaimed / month — Cost saved / month — Cost saved / year — Integrations — Connects to your accounting stack — Accounting software, banks, and statutory portals — live sync with no manual data import. — Tally — QuickBooks — Zoho Books — SAP — Oracle — GSTN — ClearTax — RazorpayX — HDFC Bank — ICICI Bank — Excel — Power BI — Why AI Agentix — AI-Powered Finance vs."
+    "text": "— Finance team members (FTEs) — Manual finance hours / FTE / month — Avg hourly cost — Hours reclaimed / month — Cost saved / month — Cost saved / year — Integrations — Connects to your accounting stack — Accounting software, banks, and statutory portals — live sync with no manual data import. — Tally — QuickBooks — Zoho Books — SAP — Oracle — GSTN — ClearTax — RazorpayX — HDFC Bank — ICICI Bank — Excel — Power BI — Why AGENTiX — AI-Powered Finance vs."
   },
   {
     "id": "c289",
     "route": "/solutions/finance-accounts",
     "title": "Close Books Faster. Stay Compliant. Finance AI.",
     "source": "solution.finance-accounts",
-    "text": "Manual — Capability — AI Agentix — Traditional Team — Invoice Processing — 99% accurate, seconds — Manual entry, errors — Month-End Close — 2–3 days — 7+ days — GST & Compliance — Auto-filed, always current — Manual, penalty risk — Expense Reports — WhatsApp capture, auto — Spreadsheets, delays — Cash Flow Visibility — 30/60/90-day forecast — Reactive, month-end only — Audit Readiness — Always audit-ready — Scramble at audit time — Real Results — Finance teams love the numbers — Mid-size IT Company — ₹24L saved in Year 1 finance ops — 85% of invoice processing automated, month-end close reduced from 7 days to 2.5 days. — Result in 1 year — FMCG Distributor — Zero GST penalty in 18 months — Automated GST filing and reconciliation eliminated all late filings and associated penalties."
+    "text": "Manual — Capability — AGENTiX — Traditional Team — Invoice Processing — 99% accurate, seconds — Manual entry, errors — Month-End Close — 2–3 days — 7+ days — GST & Compliance — Auto-filed, always current — Manual, penalty risk — Expense Reports — WhatsApp capture, auto — Spreadsheets, delays — Cash Flow Visibility — 30/60/90-day forecast — Reactive, month-end only — Audit Readiness — Always audit-ready — Scramble at audit time — Real Results — Finance teams love the numbers — Mid-size IT Company — ₹24L saved in Year 1 finance ops — 85% of invoice processing automated, month-end close reduced from 7 days to 2.5 days. — Result in 1 year — FMCG Distributor — Zero GST penalty in 18 months — Automated GST filing and reconciliation eliminated all late filings and associated penalties."
   },
   {
     "id": "c290",
@@ -2048,7 +2048,7 @@
     "route": "/solutions/ai-voice-chat",
     "title": "Your AI Sales & Support Agent. Always On.",
     "source": "solution.ai-voice-chat",
-    "text": "AI Voice & Chat Agents — AI Agentix — Human-like voice and chat agents that qualify leads, resolve support queries, and book meetings 24/7 — across WhatsApp, phone, website, and social channels. — AI Voice & Chat — Your AI Sales & Support Agent. Always On. — Deploy AI Agent — Visit AI Studio — 80% — Support Queries Resolved — without human agent — 24/7 — Availability — 365 days a year — 68% — Lead Qualification Rate — from inbound conversations — Faster Lead Response — vs. human team average — AI Capabilities — Intelligence that sounds human — Natural Language Understanding — Understands intent, context, and sentiment — not just keywords. Handles complex queries, follow-up questions, and multi-turn conversations naturally."
+    "text": "AI Voice & Chat Agents — AGENTiX — Human-like voice and chat agents that qualify leads, resolve support queries, and book meetings 24/7 — across WhatsApp, phone, website, and social channels. — AI Voice & Chat — Your AI Sales & Support Agent. Always On. — Deploy AI Agent — Visit AI Studio — 80% — Support Queries Resolved — without human agent — 24/7 — Availability — 365 days a year — 68% — Lead Qualification Rate — from inbound conversations — Faster Lead Response — vs. human team average — AI Capabilities — Intelligence that sounds human — Natural Language Understanding — Understands intent, context, and sentiment — not just keywords. Handles complex queries, follow-up questions, and multi-turn conversations naturally."
   },
   {
     "id": "c293",
@@ -2069,14 +2069,14 @@
     "route": "/solutions/ai-voice-chat",
     "title": "Your AI Sales & Support Agent. Always On.",
     "source": "solution.ai-voice-chat",
-    "text": "Your AI agent is trained on your product, tone, and qualification rules. — AI Agent — Live Conversation — Hi, I'm looking for a sales automation solution for my team of 15 reps — Great! We work with teams your size all the time. Quick question — are you currently using a CRM, or looking for one? — We use HubSpot but it's very manual — Perfect — we integrate directly with HubSpot. Can I schedule a 20-min demo for this week? — Lead qualified — Meeting link sent — HubSpot updated — Channel Coverage — One AI agent. Every channel. — Deploy the same agent across every channel your customers use — with conversations and leads synced to your CRM. — WhatsApp — Voice / Phone — Website Chat — Instagram — SMS — Email — Messenger — Telegram — HubSpot — Salesforce — Zoho CRM — Slack — Why AI Agentix — AI Agents vs."
+    "text": "Your AI agent is trained on your product, tone, and qualification rules. — AI Agent — Live Conversation — Hi, I'm looking for a sales automation solution for my team of 15 reps — Great! We work with teams your size all the time. Quick question — are you currently using a CRM, or looking for one? — We use HubSpot but it's very manual — Perfect — we integrate directly with HubSpot. Can I schedule a 20-min demo for this week? — Lead qualified — Meeting link sent — HubSpot updated — Channel Coverage — One AI agent. Every channel. — Deploy the same agent across every channel your customers use — with conversations and leads synced to your CRM. — WhatsApp — Voice / Phone — Website Chat — Instagram — SMS — Email — Messenger — Telegram — HubSpot — Salesforce — Zoho CRM — Slack — Why AGENTiX — AI Agents vs."
   },
   {
     "id": "c296",
     "route": "/solutions/ai-voice-chat",
     "title": "Your AI Sales & Support Agent. Always On.",
     "source": "solution.ai-voice-chat",
-    "text": "Human-Only Teams — Capability — AI Agentix — Traditional Team — 24/7/365 — Business hours only — Response Time — Instant, every time — Minutes to hours — Concurrent Conversations — Unlimited — One at a time — Languages — English, Hindi + 12 more — Limited by staff — Lead Qualification — Every lead, scored — Best-effort, inconsistent — Cost to Scale — Flat, no new hires — Linear headcount cost — Real Results — AI agents that close and support — EdTech Platform — 50K users — 80% support tickets resolved by AI — Course queries, fee questions, and technical support handled by AI bot — human team focuses on complex issues only. — Result in 45 days — Real Estate Agency — 4.2x more leads qualified per day — AI voice agent called every inbound inquiry within 60 seconds, qualifying and booking site visits automatically."
+    "text": "Human-Only Teams — Capability — AGENTiX — Traditional Team — 24/7/365 — Business hours only — Response Time — Instant, every time — Minutes to hours — Concurrent Conversations — Unlimited — One at a time — Languages — English, Hindi + 12 more — Limited by staff — Lead Qualification — Every lead, scored — Best-effort, inconsistent — Cost to Scale — Flat, no new hires — Linear headcount cost — Real Results — AI agents that close and support — EdTech Platform — 50K users — 80% support tickets resolved by AI — Course queries, fee questions, and technical support handled by AI bot — human team focuses on complex issues only. — Result in 45 days — Real Estate Agency — 4.2x more leads qualified per day — AI voice agent called every inbound inquiry within 60 seconds, qualifying and booking site visits automatically."
   },
   {
     "id": "c297",
@@ -2097,7 +2097,7 @@
     "route": "/solutions/manufacturing",
     "title": "Smart Factory. Zero Unplanned Downtime. Industry 4.0 AI.",
     "source": "solution.manufacturing",
-    "text": "Manufacturing AI Automation — AI Agentix — AI-powered production planning, predictive maintenance, quality control, and OEE optimization. Transform your factory floor with intelligent automation. — Manufacturing AI — Smart Factory. Zero Unplanned Downtime. Industry 4.0 AI. — Audit My Factory — View Technology — 35% — Reduction in Unplanned Downtime — via predictive maintenance — 60% — Faster Defect Detection — vs. manual inspection — 28% — Improvement in OEE — within 6 months — 92% — On-Time Production Rate — with AI scheduling — Industry 4.0 Platform — Smart manufacturing — every layer covered — Production Planning AI — AI-driven production schedules that balance orders, capacity, and material availability. Automatically adjust plans when conditions change — no manual replanning."
+    "text": "Manufacturing AI Automation — AGENTiX — AI-powered production planning, predictive maintenance, quality control, and OEE optimization. Transform your factory floor with intelligent automation. — Manufacturing AI — Smart Factory. Zero Unplanned Downtime. Industry 4.0 AI. — Audit My Factory — View Technology — 35% — Reduction in Unplanned Downtime — via predictive maintenance — 60% — Faster Defect Detection — vs. manual inspection — 28% — Improvement in OEE — within 6 months — 92% — On-Time Production Rate — with AI scheduling — Industry 4.0 Platform — Smart manufacturing — every layer covered — Production Planning AI — AI-driven production schedules that balance orders, capacity, and material availability. Automatically adjust plans when conditions change — no manual replanning."
   },
   {
     "id": "c300",
@@ -2132,7 +2132,7 @@
     "route": "/solutions/manufacturing",
     "title": "Smart Factory. Zero Unplanned Downtime. Industry 4.0 AI.",
     "source": "solution.manufacturing",
-    "text": "— SAP S/4HANA — SAP Business One — Oracle — Microsoft Dynamics — MES — MQTT — OPC-UA — Siemens — Rockwell — Power BI — Tally — REST API — Why AI Agentix — AI-Powered Factory vs. Traditional — Capability — AI Agentix — Traditional Plant — Unplanned Downtime — 35% lower — Reactive breakdowns — Defect Detection — 60% faster, AI vision — Manual, sampling — Maintenance — Predictive, 7–14 days ahead — Scheduled or run-to-failure — OEE Visibility — Real-time, per line — End-of-shift, manual — Auto-optimized — Spreadsheet-based — Quality Consistency — SPC-monitored — Batch-variable — Real Results — Manufacturing results that move the bottom line — Auto Components Manufacturer — 35% reduction in unplanned downtime — Predictive maintenance on 12 CNC machines eliminated ₹42L in emergency repair costs in Year 1."
+    "text": "— SAP S/4HANA — SAP Business One — Oracle — Microsoft Dynamics — MES — MQTT — OPC-UA — Siemens — Rockwell — Power BI — Tally — REST API — Why AGENTiX — AI-Powered Factory vs. Traditional — Capability — AGENTiX — Traditional Plant — Unplanned Downtime — 35% lower — Reactive breakdowns — Defect Detection — 60% faster, AI vision — Manual, sampling — Maintenance — Predictive, 7–14 days ahead — Scheduled or run-to-failure — OEE Visibility — Real-time, per line — End-of-shift, manual — Auto-optimized — Spreadsheet-based — Quality Consistency — SPC-monitored — Batch-variable — Real Results — Manufacturing results that move the bottom line — Auto Components Manufacturer — 35% reduction in unplanned downtime — Predictive maintenance on 12 CNC machines eliminated ₹42L in emergency repair costs in Year 1."
   },
   {
     "id": "c305",
@@ -2153,7 +2153,7 @@
     "route": "/solutions/hospital-management",
     "title": "Run Your Hospital on AI-Powered Automation",
     "source": "solution.hospital-management",
-    "text": "Hospital Management System — AI Agentix — From patient booking to discharge — fully automated. Reduce admin overhead by 70%, eliminate billing errors, and give clinical staff more time for patient care. — Hospital Management System — Run Your Hospital on AI-Powered Automation — From patient booking to discharge — fully automated. Reduce admin overhead by 70%, eliminate billing errors, and give your clinical staff more time for patient care. — Book Free Demo — View Case Studies — 70% — Admin Work Reduced — across billing & scheduling — 45% — Faster Claim Processing — insurance & TPA claims — 90% — Billing Error Reduction — AI-validated invoices — Patient Throughput — more patients, same staff — Core Capabilities — Every hospital workflow — automated end to end — Patient Scheduling & OPD Automation — AI-powered appointment booking that eliminates manual scheduling."
+    "text": "Hospital Management System — AGENTiX — From patient booking to discharge — fully automated. Reduce admin overhead by 70%, eliminate billing errors, and give clinical staff more time for patient care. — Hospital Management System — Run Your Hospital on AI-Powered Automation — From patient booking to discharge — fully automated. Reduce admin overhead by 70%, eliminate billing errors, and give your clinical staff more time for patient care. — Book Free Demo — View Case Studies — 70% — Admin Work Reduced — across billing & scheduling — 45% — Faster Claim Processing — insurance & TPA claims — 90% — Billing Error Reduction — AI-validated invoices — Patient Throughput — more patients, same staff — Core Capabilities — Every hospital workflow — automated end to end — Patient Scheduling & OPD Automation — AI-powered appointment booking that eliminates manual scheduling."
   },
   {
     "id": "c308",
@@ -2188,7 +2188,7 @@
     "route": "/solutions/hospital-management",
     "title": "Run Your Hospital on AI-Powered Automation",
     "source": "solution.hospital-management",
-    "text": "— Practo — eVital HMS — Marg ERP — Tally — WhatsApp — Razorpay — Zoho CRM — Gmail — ICICI Pay — Cashfree — IndiaMART — Twilio — Why AI Agentix — AI-Powered HMS vs. Traditional System — Capability — AI Agentix HMS — Traditional HMS — Appointment Booking — WhatsApp / Web / Phone 24/7 — Manual phone calls only — Billing Errors — Near-zero with AI validation — 15–20% human error rate — Insurance Claims — Auto-submitted in minutes — Manual, 3–5 day turnaround — Lab Report Delivery — WhatsApp in 2 minutes — Manual counter / phone call — Patient Communication — Automated, personalized — Ad-hoc staff messaging — Operational Insights — Live dashboard & alerts — Monthly Excel reports — Real Results — Hospitals that transformed with AI Agentix — 80-bed Multi-Speciality, New Delhi — 70% reduction in front-desk staff work — OPD queue, billing & lab reports fully automated."
+    "text": "— Practo — eVital HMS — Marg ERP — Tally — WhatsApp — Razorpay — Zoho CRM — Gmail — ICICI Pay — Cashfree — IndiaMART — Twilio — Why AGENTiX — AI-Powered HMS vs. Traditional System — Capability — AGENTiX HMS — Traditional HMS — Appointment Booking — WhatsApp / Web / Phone 24/7 — Manual phone calls only — Billing Errors — Near-zero with AI validation — 15–20% human error rate — Insurance Claims — Auto-submitted in minutes — Manual, 3–5 day turnaround — Lab Report Delivery — WhatsApp in 2 minutes — Manual counter / phone call — Patient Communication — Automated, personalized — Ad-hoc staff messaging — Operational Insights — Live dashboard & alerts — Monthly Excel reports — Real Results — Hospitals that transformed with AGENTiX — 80-bed Multi-Speciality, New Delhi — 70% reduction in front-desk staff work — OPD queue, billing & lab reports fully automated."
   },
   {
     "id": "c313",
@@ -2209,7 +2209,7 @@
     "route": "/industries/healthcare",
     "title": "Better Patient Care. Less Administrative Work.",
     "source": "industry.healthcare",
-    "text": "AI for Healthcare — AI Agentix — AI-powered appointment management, patient communication, clinical documentation, and revenue cycle automation — built for hospitals, clinics, and healthcare networks. — Healthcare AI — Better Patient Care. Less Administrative Work. — AI-powered appointment management, patient communication, clinical documentation, and revenue cycle automation — built specifically for hospitals, clinics, and healthcare networks."
+    "text": "AI for Healthcare — AGENTiX — AI-powered appointment management, patient communication, clinical documentation, and revenue cycle automation — built for hospitals, clinics, and healthcare networks. — Healthcare AI — Better Patient Care. Less Administrative Work. — AI-powered appointment management, patient communication, clinical documentation, and revenue cycle automation — built specifically for hospitals, clinics, and healthcare networks."
   },
   {
     "id": "c316",
@@ -2265,7 +2265,7 @@
     "route": "/industries/education",
     "title": "Transform Learning with Intelligent Automation",
     "source": "industry.education",
-    "text": "AI for Education — AI Agentix — From admissions to alumni engagement, AI Agentix automates every touchpoint so educators can focus on what matters — inspiring students. — AI for Education — Transform Learning with Intelligent Automation — Book a Demo — View Case Studies — Admissions — Student Support — Personalized Learning — Faculty Tools — Alumni Engagement — 94% — Enrollment Conversion — lead to enrollment rate — 89% — Student Retention — year-over-year improvement — 38 hrs/wk — Admin Time Saved — per faculty member — 4.8/5 — Student Satisfaction — average CSAT score — Challenges We Solve — Student Engagement — Keeping students engaged in hybrid and online learning environments remains a persistent challenge for educators worldwide."
+    "text": "AI for Education — AGENTiX — From admissions to alumni engagement, AGENTiX automates every touchpoint so educators can focus on what matters — inspiring students. — AI for Education — Transform Learning with Intelligent Automation — Book a Demo — View Case Studies — Admissions — Student Support — Personalized Learning — Faculty Tools — Alumni Engagement — 94% — Enrollment Conversion — lead to enrollment rate — 89% — Student Retention — year-over-year improvement — 38 hrs/wk — Admin Time Saved — per faculty member — 4.8/5 — Student Satisfaction — average CSAT score — Challenges We Solve — Student Engagement — Keeping students engaged in hybrid and online learning environments remains a persistent challenge for educators worldwide."
   },
   {
     "id": "c324",
@@ -2300,21 +2300,21 @@
     "route": "/industries/education",
     "title": "Transform Learning with Intelligent Automation",
     "source": "industry.education",
-    "text": "— 38 hrs/week saved — Education AI — Questions Answered — Is student data kept secure and FERPA-compliant? — Yes. AI Agentix is FERPA-compliant with role-based access, data encryption, audit logs, and zero-retention policies for sensitive student information. — Can AI replace teachers or counselors? — No. AI handles repetitive administrative tasks so educators can focus on high-value interactions. Human oversight is always maintained for critical decisions. — How long does implementation take for a university? — Most institutions go live within 4-8 weeks with phased rollout starting from admissions workflows, then expanding to student services. — Does it integrate with our existing LMS? — Yes — we integrate with Canvas, Blackboard, Moodle, Salesforce Education Cloud, Banner, Ellucian, and 50+ other platforms. — How do you measure ROI for education institutions?"
+    "text": "— 38 hrs/week saved — Education AI — Questions Answered — Is student data kept secure and FERPA-compliant? — Yes. AGENTiX is FERPA-compliant with role-based access, data encryption, audit logs, and zero-retention policies for sensitive student information. — Can AI replace teachers or counselors? — No. AI handles repetitive administrative tasks so educators can focus on high-value interactions. Human oversight is always maintained for critical decisions. — How long does implementation take for a university? — Most institutions go live within 4-8 weeks with phased rollout starting from admissions workflows, then expanding to student services. — Does it integrate with our existing LMS? — Yes — we integrate with Canvas, Blackboard, Moodle, Salesforce Education Cloud, Banner, Ellucian, and 50+ other platforms. — How do you measure ROI for education institutions?"
   },
   {
     "id": "c329",
     "route": "/industries/education",
     "title": "Transform Learning with Intelligent Automation",
     "source": "industry.education",
-    "text": "— We track enrollment conversion rates, student retention, staff time saved, support ticket volume, and alumni engagement metrics with monthly reporting. — Ready to Transform Your Institution? — Join 200+ educational institutions already using AI Agentix to improve enrollment, retention, and student outcomes. — Get Started Today — See Case Studies"
+    "text": "— We track enrollment conversion rates, student retention, staff time saved, support ticket volume, and alumni engagement metrics with monthly reporting. — Ready to Transform Your Institution? — Join 200+ educational institutions already using AGENTiX to improve enrollment, retention, and student outcomes. — Get Started Today — See Case Studies"
   },
   {
     "id": "c330",
     "route": "/industries/hospitality",
     "title": "Delight Every Guest with AI-Powered Hospitality",
     "source": "industry.hospitality",
-    "text": "AI for Hospitality — AI Agentix — Automate reservations, personalize guest experiences, and optimize revenue — so your team can focus on delivering exceptional service. — AI for Hospitality — Delight Every Guest with AI-Powered Hospitality — Book a Demo — View Results — Reservations — Guest Personalization — Concierge AI — Housekeeping — Revenue Management — Reputation — 96% — Guest Satisfaction — average CSAT score — 32% — RevPAR Improvement — year-over-year increase — 70% — Call Volume Reduction — via AI automation — 88% — Average Occupancy — peak season rate — Complete Hospitality AI Suite — Six modules across every part of hotel operations — Reservation Automation — AI handles booking inquiries, modifications, and cancellations 24/7 via web, WhatsApp, and phone. Reduces front-desk call volume by 70% while improving response time to seconds."
+    "text": "AI for Hospitality — AGENTiX — Automate reservations, personalize guest experiences, and optimize revenue — so your team can focus on delivering exceptional service. — AI for Hospitality — Delight Every Guest with AI-Powered Hospitality — Book a Demo — View Results — Reservations — Guest Personalization — Concierge AI — Housekeeping — Revenue Management — Reputation — 96% — Guest Satisfaction — average CSAT score — 32% — RevPAR Improvement — year-over-year increase — 70% — Call Volume Reduction — via AI automation — 88% — Average Occupancy — peak season rate — Complete Hospitality AI Suite — Six modules across every part of hotel operations — Reservation Automation — AI handles booking inquiries, modifications, and cancellations 24/7 via web, WhatsApp, and phone. Reduces front-desk call volume by 70% while improving response time to seconds."
   },
   {
     "id": "c331",
@@ -2342,7 +2342,7 @@
     "route": "/industries/hospitality",
     "title": "Delight Every Guest with AI-Powered Hospitality",
     "source": "industry.hospitality",
-    "text": "— Guest Journey Automation — AI touches every stage of the guest lifecycle — Discovery — AI responds to inquiries across website, OTAs, and social 24/7 — Booking — Seamless reservation automation with instant confirmation — Pre-Arrival — Personalized welcome messages, upsells, and preference capture — In-Stay — Concierge AI handles requests, recommendations, and issues — Checkout — Smooth check-out, invoice delivery, and feedback collection — Post-Stay — Review requests, loyalty offers, and re-booking automation — Hotel Success Stories — Hotels that transformed with AI Agentix — Grand Palace Resort — 32% RevPAR increase — Dynamic pricing AI optimized 640 room rates in real-time, capturing peak demand events automatically."
+    "text": "— Guest Journey Automation — AI touches every stage of the guest lifecycle — Discovery — AI responds to inquiries across website, OTAs, and social 24/7 — Booking — Seamless reservation automation with instant confirmation — Pre-Arrival — Personalized welcome messages, upsells, and preference capture — In-Stay — Concierge AI handles requests, recommendations, and issues — Checkout — Smooth check-out, invoice delivery, and feedback collection — Post-Stay — Review requests, loyalty offers, and re-booking automation — Hotel Success Stories — Hotels that transformed with AGENTiX — Grand Palace Resort — 32% RevPAR increase — Dynamic pricing AI optimized 640 room rates in real-time, capturing peak demand events automatically."
   },
   {
     "id": "c335",
@@ -2356,14 +2356,14 @@
     "route": "/industries/hospitality",
     "title": "Delight Every Guest with AI-Powered Hospitality",
     "source": "industry.hospitality",
-    "text": "— Hotels using our dynamic pricing see 18-35% RevPAR improvement vs. manual rate setting, based on competitor analysis and demand forecasting across 200+ signals. — Is guest data handled securely and GDPR-compliant? — Absolutely. All guest data is encrypted, access-controlled, and compliant with GDPR, CCPA, and PCI-DSS. Guests can request data deletion at any time. — What languages does the guest-facing AI support? — The guest AI supports 40+ languages including Arabic, Mandarin, Hindi, French, German, Spanish, Japanese, and all major European languages. — Elevate Your Guest Experience — Join 300+ hotels and resorts already using AI Agentix to deliver exceptional hospitality at scale. — Start Free Trial — Talk to Sales"
+    "text": "— Hotels using our dynamic pricing see 18-35% RevPAR improvement vs. manual rate setting, based on competitor analysis and demand forecasting across 200+ signals. — Is guest data handled securely and GDPR-compliant? — Absolutely. All guest data is encrypted, access-controlled, and compliant with GDPR, CCPA, and PCI-DSS. Guests can request data deletion at any time. — What languages does the guest-facing AI support? — The guest AI supports 40+ languages including Arabic, Mandarin, Hindi, French, German, Spanish, Japanese, and all major European languages. — Elevate Your Guest Experience — Join 300+ hotels and resorts already using AGENTiX to deliver exceptional hospitality at scale. — Start Free Trial — Talk to Sales"
   },
   {
     "id": "c337",
     "route": "/industries/real-estate",
     "title": "Close More Deals with AI-Powered Real Estate",
     "source": "industry.real-estate",
-    "text": "AI for Real Estate — AI Agentix — From first inquiry to final handover, AI Agentix automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads. — AI for Real Estate — Close More Deals with AI-Powered Real Estate — Book a Demo — View Case Studies — Lead Qualification — Property Matching — Site Visits — Document Processing — Post-Sale — Market Intelligence — 73% — More Qualified Leads — higher lead quality score — 41% — Sales Conversion Lift — inquiry to booking rate — 45% — Fewer No-shows — site visit no-show reduction — 85% — Faster Documentation — reduction in doc processing time — Everything Your Real Estate Team Needs — Six AI modules that automate your sales process — Lead Qualification Engine — AI scores and qualifies every incoming lead based on budget, timeline, location preference, and engagement signals."
+    "text": "AI for Real Estate — AGENTiX — From first inquiry to final handover, AGENTiX automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads. — AI for Real Estate — Close More Deals with AI-Powered Real Estate — Book a Demo — View Case Studies — Lead Qualification — Property Matching — Site Visits — Document Processing — Post-Sale — Market Intelligence — 73% — More Qualified Leads — higher lead quality score — 41% — Sales Conversion Lift — inquiry to booking rate — 45% — Fewer No-shows — site visit no-show reduction — 85% — Faster Documentation — reduction in doc processing time — Everything Your Real Estate Team Needs — Six AI modules that automate your sales process — Lead Qualification Engine — AI scores and qualifies every incoming lead based on budget, timeline, location preference, and engagement signals."
   },
   {
     "id": "c338",
@@ -2398,21 +2398,21 @@
     "route": "/industries/real-estate",
     "title": "Close More Deals with AI-Powered Real Estate",
     "source": "industry.real-estate",
-    "text": "— 73% more qualified — HomeFinder Agency — 41% conversion increase — Automated follow-up sequences kept buyers engaged through a 90-day sales cycle, dramatically improving close rates. — +41% conversion — Nexus Realty Group — ₹12M saved in sales costs — AI reduced the sales team needed to handle 5x the lead volume, cutting cost per acquisition by 58%. — ₹12M saved — Real Estate AI — Questions Answered — How does the AI handle property inquiries at 2 AM? — The AI answers all inquiries 24/7 via website chat, WhatsApp, and email — qualifying leads, sharing property details, and scheduling visits automatically. No lead is ever missed. — Can it manage multiple project launches simultaneously? — Yes. AI Agentix can run parallel campaigns for multiple projects with separate workflows, pricing logic, and follow-up sequences — all managed from one dashboard."
+    "text": "— 73% more qualified — HomeFinder Agency — 41% conversion increase — Automated follow-up sequences kept buyers engaged through a 90-day sales cycle, dramatically improving close rates. — +41% conversion — Nexus Realty Group — ₹12M saved in sales costs — AI reduced the sales team needed to handle 5x the lead volume, cutting cost per acquisition by 58%. — ₹12M saved — Real Estate AI — Questions Answered — How does the AI handle property inquiries at 2 AM? — The AI answers all inquiries 24/7 via website chat, WhatsApp, and email — qualifying leads, sharing property details, and scheduling visits automatically. No lead is ever missed. — Can it manage multiple project launches simultaneously? — Yes. AGENTiX can run parallel campaigns for multiple projects with separate workflows, pricing logic, and follow-up sequences — all managed from one dashboard."
   },
   {
     "id": "c343",
     "route": "/industries/real-estate",
     "title": "Close More Deals with AI-Powered Real Estate",
     "source": "industry.real-estate",
-    "text": "— Does it work for both residential and commercial real estate? — Absolutely. We serve residential developers, commercial brokers, property management companies, and individual agents with tailored workflows for each. — How does document AI help with RERA compliance? — AI extracts key terms from agreements, flags non-standard clauses, organizes compliance documents, and maintains audit trails — reducing legal review time significantly. — What CRM platforms do you integrate with? — We integrate with Salesforce, HubSpot, Zoho CRM, LeadSquared, and all major real estate CRMs. Custom integrations available for proprietary systems. — Close More Deals, Faster — Join 500+ real estate developers and brokers using AI Agentix to automate their sales pipeline. — Get Started Today — Talk to Sales"
+    "text": "— Does it work for both residential and commercial real estate? — Absolutely. We serve residential developers, commercial brokers, property management companies, and individual agents with tailored workflows for each. — How does document AI help with RERA compliance? — AI extracts key terms from agreements, flags non-standard clauses, organizes compliance documents, and maintains audit trails — reducing legal review time significantly. — What CRM platforms do you integrate with? — We integrate with Salesforce, HubSpot, Zoho CRM, LeadSquared, and all major real estate CRMs. Custom integrations available for proprietary systems. — Close More Deals, Faster — Join 500+ real estate developers and brokers using AGENTiX to automate their sales pipeline. — Get Started Today — Talk to Sales"
   },
   {
     "id": "c344",
     "route": "/industries/retail-ecommerce",
     "title": "Sell Smarter with Retail AI Automation",
     "source": "industry.retail-ecommerce",
-    "text": "AI for Retail & E-commerce — AI Agentix — AI-powered shopping assistants, recovery campaigns, and inventory intelligence that drive revenue while you sleep. — AI for Retail & E-commerce — Sell Smarter with Retail AI Automation — Book a Demo — View Results — Conversational Commerce — Recommendations — Cart Recovery — Support Automation — Inventory — Loyalty — 28% — Higher AOV — average order value lift — 22% — Cart Recovery Rate — of abandoned carts recovered — 85% — queries resolved by AI — 34% — Customer Retention — repeat purchase rate increase — Complete Retail AI Platform — Six capabilities that drive revenue at every stage — AI shopping assistants on WhatsApp, website, and Instagram help customers discover products, compare options, and complete purchases — 24/7 without human intervention."
+    "text": "AI for Retail & E-commerce — AGENTiX — AI-powered shopping assistants, recovery campaigns, and inventory intelligence that drive revenue while you sleep. — AI for Retail & E-commerce — Sell Smarter with Retail AI Automation — Book a Demo — View Results — Conversational Commerce — Recommendations — Cart Recovery — Support Automation — Inventory — Loyalty — 28% — Higher AOV — average order value lift — 22% — Cart Recovery Rate — of abandoned carts recovered — 85% — queries resolved by AI — 34% — Customer Retention — repeat purchase rate increase — Complete Retail AI Platform — Six capabilities that drive revenue at every stage — AI shopping assistants on WhatsApp, website, and Instagram help customers discover products, compare options, and complete purchases — 24/7 without human intervention."
   },
   {
     "id": "c345",
@@ -2426,7 +2426,7 @@
     "route": "/industries/retail-ecommerce",
     "title": "Sell Smarter with Retail AI Automation",
     "source": "industry.retail-ecommerce",
-    "text": "— Order tracking & returns — Refunds & size guides — Product questions — Under-60-second resolution — Inventory Intelligence — Demand forecasting AI predicts stockouts before they happen, automates reorder triggers, and optimizes stock levels across warehouses and store locations. — Stockout prediction — Automated reorder triggers — Multi-location optimization — Demand forecasting — Loyalty & Retention Engine — Behavioral AI identifies at-risk customers before churn, triggers win-back campaigns, and optimizes loyalty program rewards based on individual purchase drivers. — At-risk churn detection — Win-back campaigns — Reward optimization — Purchase-driver analysis — Sell Everywhere — Sell everywhere, manage from one place — AI Agentix unifies your customer experience across every channel and platform your store sells on."
+    "text": "— Order tracking & returns — Refunds & size guides — Product questions — Under-60-second resolution — Inventory Intelligence — Demand forecasting AI predicts stockouts before they happen, automates reorder triggers, and optimizes stock levels across warehouses and store locations. — Stockout prediction — Automated reorder triggers — Multi-location optimization — Demand forecasting — Loyalty & Retention Engine — Behavioral AI identifies at-risk customers before churn, triggers win-back campaigns, and optimizes loyalty program rewards based on individual purchase drivers. — At-risk churn detection — Win-back campaigns — Reward optimization — Purchase-driver analysis — Sell Everywhere — Sell everywhere, manage from one place — AGENTiX unifies your customer experience across every channel and platform your store sells on."
   },
   {
     "id": "c347",
@@ -2447,14 +2447,14 @@
     "route": "/industries/retail-ecommerce",
     "title": "Sell Smarter with Retail AI Automation",
     "source": "industry.retail-ecommerce",
-    "text": "— It supports 40+ languages including Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, and all major regional Indian languages alongside global languages. — Ready to Grow Your Retail Revenue? — Join 1,000+ retail and e-commerce brands using AI Agentix to automate growth. — Start Free Trial — Talk to Sales"
+    "text": "— It supports 40+ languages including Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, and all major regional Indian languages alongside global languages. — Ready to Grow Your Retail Revenue? — Join 1,000+ retail and e-commerce brands using AGENTiX to automate growth. — Start Free Trial — Talk to Sales"
   },
   {
     "id": "c350",
     "route": "/industries/manufacturing",
     "title": "Intelligent Manufacturing with Industrial AI",
     "source": "industry.manufacturing",
-    "text": "AI for Manufacturing — AI Agentix — Predictive maintenance, quality vision systems, and production AI that reduce downtime, improve quality, and cut operational costs across your factory floor. — AI for Manufacturing — Intelligent Manufacturing with Industrial AI — Book a Demo — Manufacturing Solutions — Predictive Maintenance — Quality Vision — Production Scheduling — Supply Chain — Energy Optimization — Worker Safety — 67% — Downtime Reduction — unplanned downtime eliminated — 99.4% — Defect Detection — accuracy rate, computer vision — 20% — Energy Cost Savings — average reduction — 31% — OEE Improvement — overall equipment effectiveness — Industrial AI Solutions Suite — Six AI modules built for the factory floor — IoT sensor data analyzed by AI detects equipment anomalies before failure."
+    "text": "AI for Manufacturing — AGENTiX — Predictive maintenance, quality vision systems, and production AI that reduce downtime, improve quality, and cut operational costs across your factory floor. — AI for Manufacturing — Intelligent Manufacturing with Industrial AI — Book a Demo — Manufacturing Solutions — Predictive Maintenance — Quality Vision — Production Scheduling — Supply Chain — Energy Optimization — Worker Safety — 67% — Downtime Reduction — unplanned downtime eliminated — 99.4% — Defect Detection — accuracy rate, computer vision — 20% — Energy Cost Savings — average reduction — 31% — OEE Improvement — overall equipment effectiveness — Industrial AI Solutions Suite — Six AI modules built for the factory floor — IoT sensor data analyzed by AI detects equipment anomalies before failure."
   },
   {
     "id": "c351",
@@ -2482,21 +2482,21 @@
     "route": "/industries/manufacturing",
     "title": "Intelligent Manufacturing with Industrial AI",
     "source": "industry.manufacturing",
-    "text": "— ₹8.4Cr saved — PharmaLine Industries — 99.4% defect detection — Vision AI at 3 inspection stations reduced customer returns by 94% and eliminated a manual QC team of 12 inspectors. — 94% fewer returns — GreenTex Mills — 20% energy cost reduction — AI optimized compressor scheduling and HVAC based on production load, saving ₹1.2Cr annually in energy costs. — ₹1.2Cr/year saved — Manufacturing AI — Questions Answered — Does this require replacing our existing equipment? — No. AI Agentix connects to your existing PLCs, SCADA systems, and ERP via IoT gateways and APIs. Most manufacturers go live without any capital equipment replacement. — How quickly can we see ROI from predictive maintenance? — Most manufacturers see positive ROI within 3-4 months. The first prevented breakdown event often pays for an entire year of the platform. — What ERPs and manufacturing systems do you support?"
+    "text": "— ₹8.4Cr saved — PharmaLine Industries — 99.4% defect detection — Vision AI at 3 inspection stations reduced customer returns by 94% and eliminated a manual QC team of 12 inspectors. — 94% fewer returns — GreenTex Mills — 20% energy cost reduction — AI optimized compressor scheduling and HVAC based on production load, saving ₹1.2Cr annually in energy costs. — ₹1.2Cr/year saved — Manufacturing AI — Questions Answered — Does this require replacing our existing equipment? — No. AGENTiX connects to your existing PLCs, SCADA systems, and ERP via IoT gateways and APIs. Most manufacturers go live without any capital equipment replacement. — How quickly can we see ROI from predictive maintenance? — Most manufacturers see positive ROI within 3-4 months. The first prevented breakdown event often pays for an entire year of the platform. — What ERPs and manufacturing systems do you support?"
   },
   {
     "id": "c355",
     "route": "/industries/manufacturing",
     "title": "Intelligent Manufacturing with Industrial AI",
     "source": "industry.manufacturing",
-    "text": "— We integrate with SAP, Oracle Manufacturing, Microsoft Dynamics, Epicor, Infor, and all major ERP platforms via standard APIs and custom connectors. — Is the AI reliable enough for safety-critical applications? — Yes. Our safety monitoring AI has 99.2% detection accuracy and operates in real-time with under 200ms latency. All safety alerts are logged, audited, and never suppressed. — Can this work in multi-plant or multi-country environments? — Absolutely. AI Agentix supports multi-plant deployments with centralized dashboards, plant-specific configurations, and aggregated reporting across locations. — Modernize Your Factory Floor — Join 150+ manufacturers using AI Agentix to reduce downtime, improve quality, and cut costs. — Schedule Assessment — View All Features"
+    "text": "— We integrate with SAP, Oracle Manufacturing, Microsoft Dynamics, Epicor, Infor, and all major ERP platforms via standard APIs and custom connectors. — Is the AI reliable enough for safety-critical applications? — Yes. Our safety monitoring AI has 99.2% detection accuracy and operates in real-time with under 200ms latency. All safety alerts are logged, audited, and never suppressed. — Can this work in multi-plant or multi-country environments? — Absolutely. AGENTiX supports multi-plant deployments with centralized dashboards, plant-specific configurations, and aggregated reporting across locations. — Modernize Your Factory Floor — Join 150+ manufacturers using AGENTiX to reduce downtime, improve quality, and cut costs. — Schedule Assessment — View All Features"
   },
   {
     "id": "c356",
     "route": "/industries/logistics",
     "title": "Move Smarter with Logistics AI",
     "source": "industry.logistics",
-    "text": "AI for Logistics — AI Agentix — Route optimization, automated customer updates, and warehouse intelligence that cut costs, improve delivery performance, and delight customers."
+    "text": "AI for Logistics — AGENTiX — Route optimization, automated customer updates, and warehouse intelligence that cut costs, improve delivery performance, and delight customers."
   },
   {
     "id": "c357",
@@ -2545,6 +2545,6 @@
     "route": "/industries/logistics",
     "title": "Move Smarter with Logistics AI",
     "source": "industry.logistics",
-    "text": "— Yes. The platform handles express B2C last-mile, bulk B2B freight, and mixed fleets with different SLA rules, documentation requirements, and notification flows. — How does the freight rate AI avoid choosing unreliable carriers? — Carrier reliability scoring uses historical on-time performance, damage rates, and customer feedback alongside rate comparisons. Reliability weights are configurable per lane. — What visibility do customers and shippers get? — A branded tracking portal provides real-time GPS visibility, ETA updates, and proof of delivery photos. Embeddable on your website or accessible via direct link. — Optimize Your Logistics Operations — Join 250+ logistics companies using AI Agentix to cut costs and improve delivery performance. — Get Started Today — Talk to Sales"
+    "text": "— Yes. The platform handles express B2C last-mile, bulk B2B freight, and mixed fleets with different SLA rules, documentation requirements, and notification flows. — How does the freight rate AI avoid choosing unreliable carriers? — Carrier reliability scoring uses historical on-time performance, damage rates, and customer feedback alongside rate comparisons. Reliability weights are configurable per lane. — What visibility do customers and shippers get? — A branded tracking portal provides real-time GPS visibility, ETA updates, and proof of delivery photos. Embeddable on your website or accessible via direct link. — Optimize Your Logistics Operations — Join 250+ logistics companies using AGENTiX to cut costs and improve delivery performance. — Get Started Today — Talk to Sales"
   }
 ]

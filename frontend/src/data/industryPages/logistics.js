@@ -5,7 +5,7 @@ export default {
   slug: 'logistics',
   heroImage: '/images/hero-ind-logistics.webp',
   meta: {
-    title: 'AI for Logistics — AI Agentix',
+    title: 'AI for Logistics — AGENTiX',
     description: 'Route optimization, automated customer updates, and warehouse intelligence that cut costs, improve delivery performance, and delight customers.',
   },
   hero: {
@@ -92,7 +92,7 @@ export default {
   },
   cta: {
     heading: 'Optimize Your Logistics Operations',
-    body: 'Join 250+ logistics companies using AI Agentix to cut costs and improve delivery performance.',
+    body: 'Join 250+ logistics companies using AGENTiX to cut costs and improve delivery performance.',
     ctas: [
       { label: 'Get Started Today', to: '/contact', primary: true },
       { label: 'Talk to Sales', to: '/contact', primary: false },

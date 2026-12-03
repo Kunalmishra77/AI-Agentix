@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 
 /**
  * Scroll-triggered fade-up reveal. Respects reduced-motion (Framer disables

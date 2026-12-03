@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
+import { LazyMotion, domAnimation } from 'framer-motion'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import ScrollReset from './components/common/ScrollReset.jsx'
 import ScrollToTop from './components/common/ScrollToTop.jsx'
 import WhatsAppFloat from './components/common/WhatsAppFloat.jsx'
 import AssistantWidget from './components/assistant/AssistantWidget.jsx'
 import CookieConsent from './components/common/CookieConsent.jsx'
+import StickyActionBar from './components/layout/StickyActionBar.jsx'
 import { trackPageView } from './lib/analytics'
 import HomePage from './pages/HomePage.jsx'
 
@@ -24,6 +26,11 @@ const PrivacyPage = lazy(() => import('./pages/PrivacyPage.jsx'))
 const TermsPage = lazy(() => import('./pages/TermsPage.jsx'))
 const RefundPage = lazy(() => import('./pages/RefundPage.jsx'))
 const ThankYouPage = lazy(() => import('./pages/ThankYouPage.jsx'))
+const SoftwareIndexPage = lazy(() => import('./pages/SoftwareIndexPage.jsx'))
+const SoftwarePage = lazy(() => import('./pages/SoftwarePage.jsx'))
+const LocationPage = lazy(() => import('./pages/LocationPage.jsx'))
+const BlogIndexPage = lazy(() => import('./pages/BlogIndexPage.jsx'))
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 // Google Ads landing page: its own header, CTAs and mobile action bar, no site floats.
 const LandingPage = lazy(() => import('./pages/LandingPage.jsx'))
@@ -48,7 +55,7 @@ export default function App() {
   const isLanding = pathname.startsWith('/book-a-demo')
   usePageViews(pathname)
   return (
-    <>
+    <LazyMotion features={domAnimation}>
       <ScrollReset />
       <Suspense fallback={<PageFallback />}>
         <Routes>
@@ -58,6 +65,11 @@ export default function App() {
           <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
           <Route path="/industries" element={<IndustriesPage />} />
           <Route path="/industries/:slug" element={<IndustryDetailPage />} />
+          <Route path="/software" element={<SoftwareIndexPage />} />
+          <Route path="/software/:slug" element={<SoftwarePage />} />
+          <Route path="/locations/:slug" element={<LocationPage />} />
+          <Route path="/blog" element={<BlogIndexPage />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/technology" element={<TechnologyPage />} />
           <Route path="/technology/:slug" element={<AgentDetailPage />} />
@@ -80,7 +92,8 @@ export default function App() {
           <AssistantWidget />
         </>
       )}
+      {!isLanding && <StickyActionBar />}
       <CookieConsent />
-    </>
+    </LazyMotion>
   )
 }

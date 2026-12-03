@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ShieldCheck } from 'lucide-react'
 import Section from '../common/Section'
 import { CAP_ICONS } from '../solution-detail/icons'

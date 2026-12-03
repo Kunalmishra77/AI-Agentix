@@ -3,22 +3,22 @@
 // does (forms → our server, email + Google Sheet; optional AI assistant). Have counsel
 // review before relying on it; update when data flows change (e.g. analytics added).
 // Refund Policy is unchanged from content-archive/pages/refund.md.
-const COMPANY = 'AI Agentix (Santure AI Private Limited)'
+const COMPANY = 'AGENTiX (Santure AI Private Limited)'
 const UPDATED = '1 January 2025'
 const POLICY_UPDATED = '27 October 2026'
-const EMAIL = 'myai@ai-agentix.com'
+const EMAIL = 'aiagentix2025@gmail.com'
 const ADDRESS = 'T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075'
 const GRIEVANCE_OFFICER = 'Vital Sai (CMO)'
 
 export const privacy = {
-  meta: { title: 'Privacy Policy — AI Agentix', description: 'How AI Agentix (Santure AI Private Limited) collects, uses, shares and protects personal data under India’s Digital Personal Data Protection Act, 2023, and how to exercise your rights.' },
+  meta: { title: 'Privacy Policy — AGENTiX', description: 'How AGENTiX (Santure AI Private Limited) collects, uses, shares and protects personal data under India’s Digital Personal Data Protection Act, 2023, and how to exercise your rights.' },
   badge: 'DPDP Act, 2023 · DPDP Rules, 2025',
   heading: 'Privacy Policy',
   body: 'What personal data we collect through this website, why, who we share it with, how long we keep it, and how you can control it — in plain language.',
   updated: POLICY_UPDATED, appliesTo: COMPANY,
   sections: [
     { title: 'Who we are', paragraphs: [
-      'This website (ai-agentix.com) is operated by Santure AI Private Limited, ' + ADDRESS + ', India ("AI Agentix", "we", "us"). For personal data you share with us through this website, we are the Data Fiduciary under the Digital Personal Data Protection Act, 2023 (DPDP Act) and the Digital Personal Data Protection Rules, 2025.',
+      'This website (ai-agentix.com) is operated by Santure AI Private Limited, ' + ADDRESS + ', India ("AGENTiX", "we", "us"). For personal data you share with us through this website, we are the Data Fiduciary under the Digital Personal Data Protection Act, 2023 (DPDP Act) and the Digital Personal Data Protection Rules, 2025.',
       'This policy covers this website, its enquiry forms, the floating consultation form, the newsletter sign-up, the WhatsApp link and the on-site AI assistant. Services we deliver to clients under a contract are governed by that contract and its data processing terms.',
     ] },
     { title: 'Personal data we collect', paragraphs: [
@@ -28,7 +28,7 @@ export const privacy = {
       'Technical data sent with a form: the page you submitted it from, campaign parameters in the link you arrived by (for example utm_source or gclid), your IP address and your browser’s user-agent. We use these to prevent spam and abuse and as evidence of your consent.',
       'AI assistant: the questions you type (or dictate) and the page you are on. Voice input uses your browser’s built-in speech recognition (provided by your browser maker, e.g. Google in Chrome); we receive only the resulting text.',
       'We do not ask for, and please do not share, sensitive information such as government ID numbers, bank or card details, passwords or health records through this website.',
-      'Cookies and analytics: with your permission (the cookie banner shown on your first visit), we use Google Analytics 4 to understand how visitors use the site — pages viewed, approximate location (city level), device and browser, and clicks on our contact buttons. These cookies are off unless you accept them, and you can change your choice any time from “Cookie settings” in the footer. We do not use advertising cookies. The site also stores a few non-identifying values in your browser (your cookie choice, scroll position and the campaign that brought you here).',
+      'Cookies and analytics: with your permission (the cookie banner shown on your first visit), we use two optional kinds of cookies, which you can switch on or off separately. (1) Analytics cookies (Google Analytics, via Google Tag Manager; cookies named _ga and _ga_*) help us understand how visitors use the site: pages viewed, approximate location (city level), device and browser, and clicks on our contact buttons. (2) Advertising cookies (Google Ads; cookies such as _gcl_au and _gcl_aw) let us measure which of our Google ads lead to enquiries and, if you agree, show you relevant ads. They are off unless you accept them. You can change or withdraw your choice any time from “Cookie settings” in the footer; choosing Reject removes these cookies. Necessary storage in your browser (your cookie choice, scroll position and the campaign that brought you here) is not used for tracking.',
     ] },
     { title: 'Why we use it', paragraphs: [
       'To respond to your enquiry: reviewing your request, contacting you by phone call, WhatsApp, SMS or email — once or more than once — to understand your needs, schedule a demo or audit, and send you a proposal. We do this on the basis of the consent you give by ticking the box on the form.',
@@ -44,7 +44,7 @@ export const privacy = {
     { title: 'Who we share it with', paragraphs: [
       'We share personal data only with service providers that help us run this website and respond to you, under instructions to use it only for that purpose (Data Processors):',
       '• Our website hosting provider — stores enquiries on our server.',
-      '• Google (Gmail / Google Workspace and Google Sheets) — delivers each enquiry to our team’s inbox and our enquiry tracking sheet; and Google Analytics, only if you accept analytics cookies.',
+      '• Google (Gmail / Google Workspace and Google Sheets) — delivers each enquiry to our team’s inbox and our enquiry tracking sheet; and Google Analytics / Google Ads measurement through Google Tag Manager, only if you accept the matching cookies.',
       '• OpenAI — only if the AI assistant is running in AI mode: the text of your question and relevant website content are sent to generate an answer. OpenAI states that API data is not used to train its models and may be retained for up to 30 days for abuse monitoring.',
       '• WhatsApp (Meta) — if you choose to message us on WhatsApp, that conversation is also subject to WhatsApp’s own terms and privacy policy.',
       'We may also disclose personal data where required by law or by a lawful order of a court or government authority.',
@@ -83,15 +83,15 @@ export const privacy = {
 }
 
 export const terms = {
-  meta: { title: 'Terms of Service — AI Agentix', description: 'Terms of Service for the AI Agentix website and services by Santure AI Private Limited: website use, enquiries and communications, the AI assistant, and commercial terms.' },
+  meta: { title: 'Terms of Service — AGENTiX', description: 'Terms of Service for the AGENTiX website and services by Santure AI Private Limited: website use, enquiries and communications, the AI assistant, and commercial terms.' },
   badge: 'Legal Agreement',
   heading: 'Terms of Service',
-  body: 'Please read these terms carefully before using the AI Agentix website or services. They govern our relationship with every client and visitor.',
+  body: 'Please read these terms carefully before using the AGENTiX website or services. They govern our relationship with every client and visitor.',
   updated: POLICY_UPDATED, appliesTo: COMPANY,
   sections: [
     { title: 'Acceptance of Terms', paragraphs: [
-      'By accessing or using AI Agentix services — including our website, AI voice agents, automation workflows, dashboards, or any related product — you agree to be bound by these Terms of Service.',
-      'These terms apply to all visitors, clients, partners, and any other party who engages with Santure AI Private Limited ("AI Agentix," "we," "us," or "our").',
+      'By accessing or using AGENTiX services — including our website, AI voice agents, automation workflows, dashboards, or any related product — you agree to be bound by these Terms of Service.',
+      'These terms apply to all visitors, clients, partners, and any other party who engages with Santure AI Private Limited ("AGENTiX," "we," "us," or "our").',
       'If you are entering into these terms on behalf of a company or legal entity, you represent that you have the authority to bind that entity to these terms.',
     ] },
     { title: 'Using this website', paragraphs: [
@@ -108,8 +108,8 @@ export const terms = {
       'Do not enter sensitive personal information in the assistant. We may limit or suspend the assistant to prevent misuse.',
     ] },
     { title: 'Services Description', paragraphs: [
-      'AI Agentix provides AI-powered automation services including but not limited to: voice agents, WhatsApp chatbots, lead automation, document processing, and custom AI workflow development.',
-      'All services are delivered as described in individual project scope documents, service agreements, or proposals agreed upon between AI Agentix and the client. Specific deliverables, timelines, and pricing are governed by those agreements.',
+      'AGENTiX provides AI-powered automation services including but not limited to: voice agents, WhatsApp chatbots, lead automation, document processing, and custom AI workflow development.',
+      'All services are delivered as described in individual project scope documents, service agreements, or proposals agreed upon between AGENTiX and the client. Specific deliverables, timelines, and pricing are governed by those agreements.',
       'We reserve the right to modify, suspend, or discontinue any service with reasonable notice. For ongoing engagements, we will provide at least 30 days notice before any significant service changes.',
       'Where we process personal data on a client’s behalf while delivering services, we do so as the client’s Data Processor under the data processing terms in the service agreement, and the client remains responsible as Data Fiduciary for the consent and notices required for that data.',
     ] },
@@ -119,12 +119,12 @@ export const terms = {
       'Payments are processed via Razorpay or direct bank transfer. We do not store card details on our servers. Disputes regarding invoices must be raised in writing within 7 days of the invoice date.',
     ] },
     { title: 'Intellectual Property', paragraphs: [
-      'Upon full payment, clients receive ownership of all custom-developed code, workflows, and AI configurations built specifically for their project. AI Agentix retains ownership of its proprietary frameworks, reusable components, and underlying platform technology.',
+      'Upon full payment, clients receive ownership of all custom-developed code, workflows, and AI configurations built specifically for their project. AGENTiX retains ownership of its proprietary frameworks, reusable components, and underlying platform technology.',
       'All content on this website — including text, graphics, logos, and design — is the property of Santure AI Private Limited and may not be reproduced without prior written consent.',
       'You may not reverse-engineer, disassemble, or create derivative works from our proprietary systems. Any third-party tools used in your project are subject to their respective licenses.',
     ] },
     { title: 'Limitation of Liability', paragraphs: [
-      'AI Agentix services are provided "as is." While we strive for reliability and accuracy, AI-generated outputs may occasionally contain errors. Human review is recommended for any business-critical decisions based on AI outputs.',
+      'AGENTiX services are provided "as is." While we strive for reliability and accuracy, AI-generated outputs may occasionally contain errors. Human review is recommended for any business-critical decisions based on AI outputs.',
       'To the maximum extent permitted by law, Santure AI Private Limited shall not be liable for any indirect, incidental, or consequential damages arising from the use of our services, including but not limited to loss of revenue, data, or business opportunity.',
       'Our total liability for any claim shall not exceed the amount paid by you for the specific service giving rise to the claim in the three months preceding the incident.',
     ] },
@@ -142,19 +142,19 @@ export const terms = {
 }
 
 export const refund = {
-  meta: { title: 'Refund Policy — AI Agentix', description: 'AI Agentix refund policy. Understand when refunds apply, the process to request one, and how we resolve disputes fairly.' },
+  meta: { title: 'Refund Policy — AGENTiX', description: 'AGENTiX refund policy. Understand when refunds apply, the process to request one, and how we resolve disputes fairly.' },
   badge: 'Fair & Transparent',
   heading: 'Refund Policy',
   body: "We stand behind our work. Here's exactly when refunds apply, how to request one, and what to expect from the process.",
   updated: UPDATED, appliesTo: COMPANY,
   sections: [
     { title: 'Our Commitment', paragraphs: [
-      'At AI Agentix, we are committed to delivering measurable value. If we fail to deliver the agreed-upon scope of work, we will work to resolve it — including partial refunds where warranted.',
+      'At AGENTiX, we are committed to delivering measurable value. If we fail to deliver the agreed-upon scope of work, we will work to resolve it — including partial refunds where warranted.',
       'Every project begins with a clearly defined scope document. Our refund policy is applied against the deliverables and milestones outlined in that agreement.',
     ] },
     { title: 'Eligible Refunds', paragraphs: [
-      'A full refund of the advance/upfront payment is applicable if: (a) AI Agentix fails to initiate work within 14 business days of payment without communication, or (b) both parties mutually agree to cancel the project before any work commences.',
-      'A partial refund (proportional to undelivered milestones) is applicable if: (a) AI Agentix is unable to deliver a specific milestone as defined in the scope document, or (b) a project is terminated by AI Agentix without cause.',
+      'A full refund of the advance/upfront payment is applicable if: (a) AGENTiX fails to initiate work within 14 business days of payment without communication, or (b) both parties mutually agree to cancel the project before any work commences.',
+      'A partial refund (proportional to undelivered milestones) is applicable if: (a) AGENTiX is unable to deliver a specific milestone as defined in the scope document, or (b) a project is terminated by AGENTiX without cause.',
       'Refunds for subscription/retainer services: if you cancel a monthly retainer within the first 7 days of a billing cycle and no significant work has been initiated for that cycle, a prorated refund for unused days will be issued.',
     ] },
     { title: 'Non-Refundable Situations', paragraphs: [

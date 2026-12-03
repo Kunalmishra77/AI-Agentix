@@ -8,7 +8,7 @@ and the Apps Script "Script properties".
 
 ## A. Google Sheet for leads (browser, ~10 min)
 
-1. Log in to the Google account that should own the leads sheet (currently **kunal.mishra.50999@gmail.com**) → open <https://sheets.new> → name it **AI Agentix Website Leads**.
+1. Log in to the Google account that should own the leads sheet (currently **aiagentix2025@gmail.com**) → open <https://sheets.new> → name it **AI Agentix Website Leads**.
 2. Menu **Extensions → Apps Script**. A new tab opens with a file `Code.gs`.
 3. Delete everything in `Code.gs`, paste the full content of
    [`server/docs/google-sheet-apps-script.gs`](../server/docs/google-sheet-apps-script.gs), click **Save** (disk icon).
@@ -38,7 +38,7 @@ If you change the script later: **Deploy → Manage deployments → ✏ Edit →
 
 ## B. Google Analytics 4 (browser, ~10 min)
 
-1. Open <https://analytics.google.com> with myai@ai-agentix.com → **Admin (⚙) → Create → Property**.
+1. Open <https://analytics.google.com> with aiagentix2025@gmail.com → **Admin (⚙) → Create → Property**.
 2. Property name `AI Agentix Website`, time zone **India**, currency **INR** → Next → business details → Create.
 3. Choose platform **Web** → Website URL `https://ai-agentix.com`, stream name `Website` →
    keep **Enhanced measurement ON** → **Create stream**.
@@ -124,16 +124,21 @@ LEADS_DIR=/var/lib/ai-agentix/leads
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=465
 SMTP_SECURE=true
-SMTP_USER=myai@ai-agentix.com
+SMTP_USER=aiagentix2025@gmail.com
 SMTP_PASS=<Gmail app password, 16 letters, no spaces>
-LEAD_FROM=myai@ai-agentix.com
-LEAD_NOTIFY_TO=myai@ai-agentix.com
+LEAD_FROM=aiagentix2025@gmail.com
+LEAD_NOTIFY_TO=aiagentix2025@gmail.com
 
 GOOGLE_SHEET_WEBHOOK_URL=<the /exec URL from step A6>
 GOOGLE_SHEET_WEBHOOK_TOKEN=<same token as LEADS_TOKEN in step A4>
 
 OPENAI_API_KEY=<new OpenAI key, or leave empty for the free assistant>
 LLM_DAILY_LIMIT=300
+
+# Optional anti-spam tuning (defaults shown)
+LEAD_RATE_PER_MIN=5
+LEAD_RATE_PER_DAY=30
+LEAD_MIN_FILL_SECONDS=2
 ```
 
 Save: `Ctrl+O`, `Enter`, `Ctrl+X`.
@@ -200,13 +205,50 @@ the website works without it.
    **+91 92171 67347**; lead-form icon bottom-right; "Ask AI" above it.
 2. `/contact` → fill the Free AI Audit form with name **AUDIT TEST**, your phone, `test@example.invalid`,
    tick the consent box → Submit → **Thank-you page in the same tab**.
-3. Within a minute: email "New lead: …" in myai@ai-agentix.com (check Spam the first time and mark *Not spam*),
+3. Within a minute: email "New lead: …" in aiagentix2025@gmail.com (check Spam the first time and mark *Not spam*),
    and a new row in the Google Sheet.
 4. Ask the assistant "What services do you offer?" → it answers.
 5. On the VPS: `cd server && npm run leads -- --pending` → `email: 0 not delivered`, `sheet: 0 not delivered`.
 6. https://ai-agentix.com/sitemap.xml and https://ai-agentix.com/robots.txt show ai-agentix.com URLs.
 
 Delete the test rows from the Sheet afterwards if you like.
+
+### C8b. Lead email delivery: SPF / DKIM / DMARC and the test-lead checklist
+
+All forms (contact page Audit/Demo/Partner, `/book-a-demo`, footer newsletter, floating lead widget) post to
+`/api/leads`, which saves the lead and emails **aiagentix2025@gmail.com** (`LEAD_NOTIFY_TO`). Credentials live only
+in `server/.env` (never in the frontend). Real inbox delivery can only be confirmed by the owner after deploy.
+
+**Sending through Gmail SMTP (current setup)**
+1. Google Account of `aiagentix2025@gmail.com` -> Security -> turn on **2-Step Verification**.
+2. Security -> **App passwords** -> create one named "AI Agentix website" -> copy the 16 letters into `SMTP_PASS` (no spaces).
+3. `SMTP_USER` and `LEAD_FROM` must be that same Gmail address (Gmail rewrites other From addresses).
+4. Because mail is sent from and to the same Gmail account, Google signs it (SPF/DKIM/DMARC pass automatically).
+   Gmail may still file the first mails under Spam: open one, click **Not spam**, and create a filter
+   "From: aiagentix2025@gmail.com -> Never send to Spam".
+
+**If you later send from your own domain (e.g. leads@ai-agentix.com via Google Workspace, Zoho, Brevo, SES)**
+Add these DNS records at your domain registrar; then verify with <https://www.mail-tester.com> or Gmail "Show original" (SPF/DKIM/DMARC = PASS):
+- **SPF** (TXT on `ai-agentix.com`): one single record, e.g. Google Workspace `v=spf1 include:_spf.google.com ~all`
+  (use your provider's include; never create two SPF records).
+- **DKIM**: generate the key in the provider's admin console (Workspace: Admin -> Apps -> Gmail -> Authenticate email),
+  publish the TXT it shows (e.g. `google._domainkey`), then click Start/Verify.
+- **DMARC** (TXT on `_dmarc.ai-agentix.com`): start with `v=DMARC1; p=none; rua=mailto:aiagentix2025@gmail.com`,
+  move to `p=quarantine` after 2-4 weeks of clean reports.
+- Then set `SMTP_*` to the provider's values and `LEAD_FROM=leads@ai-agentix.com`.
+
+**Send-test-lead checklist (owner, after deploy)**
+1. `cd /var/www/ai-agentix/server && npm run leads:test-email` -> prints `OK: test email sent to aiagentix2025@gmail.com`.
+   If it prints FAILED, the message names what is wrong (usually a wrong app password or blocked port 465).
+2. Submit **each** form once with name **AUDIT TEST** and an address like `test@example.invalid`
+   (wait at least 3 seconds after the page opens; faster submissions are treated as bots and dropped silently):
+   Contact -> Free AI Audit, Contact -> Book a Demo, Contact -> Partnership, `/book-a-demo`, footer newsletter, floating lead widget.
+3. Each should show the thank-you state and produce an email "New lead: ..." in aiagentix2025@gmail.com within a minute
+   (check Spam too) plus a Sheet row.
+4. `npm run leads -- --pending` -> `email: 0 not delivered`. Anything listed is retried automatically every few minutes.
+5. Spam rules in force: hidden honeypot field filled -> dropped; submit sooner than `LEAD_MIN_FILL_SECONDS` after the form
+   opened -> dropped; more than `LEAD_RATE_PER_MIN` / `LEAD_RATE_PER_DAY` per IP -> HTTP 429. Dropped bot posts look
+   like a normal success to the bot and are not stored or emailed. No captcha is used.
 
 ### Rollback (if something is wrong)
 

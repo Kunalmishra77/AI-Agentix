@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, RotateCcw, Sparkles, Info } from 'lucide-react'
 import { demos } from '../../data/landing'
 import { PhoneFrame, Bubble } from './Mockups'
@@ -89,7 +89,7 @@ export default function LiveDemo() {
         <div>
           <div className="rounded-[28px] border border-line bg-white p-5 shadow-float sm:p-7">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-body-soft">AI Agentix CRM · new lead</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-body-soft">AGENTiX CRM · new lead</p>
               <span className={cn('rounded-full px-2.5 py-1 text-[11px] font-semibold', done ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700')}>
                 {done ? 'Qualified ✓' : 'AI qualifying…'}
               </span>

@@ -8,9 +8,9 @@ import { analytics } from '../data/site'
 const STORE = 'agx_consent'
 export const CONSENT_EVENT = 'agx:consent-open'
 export const gtmEnabled = () => !!(typeof window !== 'undefined' && window.agxTags?.gtm?.length)
-export const analyticsEnabled = () => !!(analytics.ga4Id || analytics.googleAdsId || gtmEnabled())
-// Ad cookies are asked for only when the site actually runs Google Ads measurement and the
-// Privacy Policy says so (analytics.adCookies). Ad personalisation is never switched on.
+// No window = server prerender: GTM is always configured for this site, so render the same markup the browser will (hydration-safe).
+export const analyticsEnabled = () => typeof window === 'undefined' || !!(analytics.ga4Id || analytics.googleAdsId || gtmEnabled())
+// Advertising choice is always offered (Privacy Policy documents Google Ads cookies).
 export const adCookiesUsed = () => !!(analytics.googleAdsId || analytics.adCookies)
 export const adsEnabled = () => !!(analytics.googleAdsId && analytics.googleAdsLeadLabel)
 
@@ -19,7 +19,7 @@ export function getConsent() {
 }
 
 // One gtag.js for both GA4 and Google Ads. Consent Mode v2: everything denied by default;
-// accepting cookies grants analytics + ad measurement (never ad personalisation).
+// each choice (analytics, ads) grants its own signals; ad_personalization follows the ads choice.
 let base = false
 function ensureGtag(id) {
   if (base) return
@@ -29,7 +29,7 @@ function ensureGtag(id) {
   // agx-tags.js already set the consent defaults (from the saved choice) before GTM loaded
   if (!window.agxConsentDefaultSet) {
     window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' })
-    if (getConsent()?.analytics) grant()
+    if (getConsent()) grant()
   }
   window.gtag('js', new Date())
   const s = document.createElement('script')
@@ -37,7 +37,18 @@ function ensureGtag(id) {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`
   document.head.appendChild(s)
 }
-const grant = () => window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: adCookiesUsed() ? 'granted' : 'denied', ad_user_data: adCookiesUsed() ? 'granted' : 'denied' })
+// Pushes the saved choice to Google Consent Mode v2 immediately (no reload needed).
+export function applyConsent(c) {
+  window.dataLayer = window.dataLayer || []
+  if (typeof window.gtag !== 'function') window.gtag = function gtag() { window.dataLayer.push(arguments) } // eslint-disable-line prefer-rest-params
+  window.gtag('consent', 'update', {
+    analytics_storage: c.analytics ? 'granted' : 'denied',
+    ad_storage: c.ads ? 'granted' : 'denied',
+    ad_user_data: c.ads ? 'granted' : 'denied',
+    ad_personalization: c.ads ? 'granted' : 'denied',
+  })
+}
+const grant = () => applyConsent(getConsent() || { analytics: true, ads: false })
 
 let gaLoaded = false
 function loadGa() {
@@ -67,21 +78,23 @@ export function reportAdsConversion(leadId) {
   window.gtag('event', 'conversion', { send_to: `${analytics.googleAdsId}/${analytics.googleAdsLeadLabel}`, transaction_id: leadId })
 }
 
-export function setConsent(accepted) {
-  try { localStorage.setItem(STORE, JSON.stringify({ analytics: accepted, ads: accepted && adCookiesUsed(), at: new Date().toISOString() })) } catch { /* private mode */ }
-  if (accepted) { if (window.gtag) grant(); loadGa() }
-  else if (window.gtag) {
-    // withdrawing: stop collection now and remove Google cookies for this site
-    window.gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied' })
-    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga') || n.startsWith('_gcl'))
+// c = { analytics: bool, ads: bool }. Saved as {"analytics":bool,"ads":bool,"at":ISO date}.
+export function setConsent(c) {
+  const choice = { analytics: !!c.analytics, ads: !!c.ads }
+  try { localStorage.setItem(STORE, JSON.stringify({ ...choice, at: new Date().toISOString() })) } catch { /* private mode */ }
+  applyConsent(choice)
+  if (choice.analytics) loadGa()
+  if (!choice.analytics || !choice.ads) {
+    // withdrawing: remove Google cookies for this site (_ga* with analytics off, _gcl* with ads off)
+    const strip = (n) => (!choice.analytics && n.startsWith('_ga')) || (!choice.ads && n.startsWith('_gcl'))
+    document.cookie.split(';').map((x) => x.split('=')[0].trim()).filter(strip)
       .forEach((n) => { document.cookie = `${n}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, '')}`; document.cookie = `${n}=; Max-Age=0; path=/` })
   }
 }
 
 export function track(name, params = {}) {
   try {
-    if (gaLoaded || adsLoaded) window.gtag('event', name, params)
-    // plain dataLayer event so GTM triggers ("Custom Event") can use it
+    // dataLayer only (never gtag('event') as well: that would double-count in GTM). GTM triggers on these.
     if (gtmEnabled()) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: name, ...params }) }
   } catch { /* analytics must never break the page */ }
 }

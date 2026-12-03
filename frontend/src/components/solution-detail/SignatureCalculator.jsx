@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import SectionHeading from '../common/SectionHeading'
 
@@ -78,7 +78,7 @@ export default function SignatureCalculator({ signature }) {
             <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/25 blur-[90px]" aria-hidden />
             <div className="relative">
               <span className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90">
-                <Sparkles className="h-3.5 w-3.5 text-accent" /> With AI Agentix
+                <Sparkles className="h-3.5 w-3.5 text-accent" /> With AGENTiX
               </span>
               <div className="mt-6 space-y-6">
                 {outputs.map((o) => (

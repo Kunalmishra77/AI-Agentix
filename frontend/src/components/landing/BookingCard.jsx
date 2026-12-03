@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Loader2, Lock, MessageCircle } from 'lucide-react'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import { consent as consentText } from '../../data/consent'

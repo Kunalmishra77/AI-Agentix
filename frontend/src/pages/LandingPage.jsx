@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { ArrowRight, Check, ChevronDown, Phone, ShieldCheck, FileLock2, Unlock, Languages, Wrench, LifeBuoy, Quote, CalendarCheck } from 'lucide-react'
 import { SiWhatsapp } from 'react-icons/si'
 import Seo from '../components/common/Seo'
@@ -13,7 +13,7 @@ import { contactInfo, whatsappLink } from '../data/site'
 import { loadAds, track } from '../lib/analytics'
 import { cn } from '../lib/cn'
 
-const WA_TEXT = 'Hi AI Agentix, I saw your ad and want to know how AI can automate my business.'
+const WA_TEXT = 'Hi AGENTiX, I saw your ad and want to know how AI can automate my business.'
 const reveal = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }
 
 function useLpBody() {
@@ -58,7 +58,7 @@ function LpHeader() {
   return (
     <header className={cn('fixed inset-x-0 top-0 z-50 transition-all duration-300', scrolled ? 'border-b border-line bg-white/90 shadow-sm backdrop-blur-lg' : 'bg-transparent')}>
       <div className="container-x flex h-[68px] items-center justify-between gap-4">
-        <Link to="/" aria-label="AI Agentix home" className="shrink-0"><img src="/agentix-logo-dark.png" alt="AGENTiX" className="h-10 w-auto md:h-11" /></Link>
+        <Link to="/" aria-label="AGENTiX home" className="shrink-0"><img src="/agentix-logo-dark.png" alt="AGENTiX" width="300" height="125" className="h-10 w-auto md:h-11" /></Link>
         <nav aria-label="On this page" className="hidden items-center gap-1 rounded-full border border-line bg-white/70 p-1 backdrop-blur lg:flex">
           {links.map(([h, l]) => <a key={h} href={h} className="rounded-full px-4 py-2 text-sm font-medium text-body transition hover:bg-surface-2 hover:text-heading">{l}</a>)}
         </nav>
@@ -100,23 +100,23 @@ function Hero() {
       <div className="pointer-events-none absolute -left-40 top-1/2 h-[420px] w-[420px] rounded-full bg-[#FFD9C2]/60 blur-[110px]" aria-hidden />
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14">
         <div>
-          <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-accent-strong shadow-sm">
+          <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-accent-strong shadow-sm">
             <span className="h-2 w-2 animate-pulse-dot rounded-full bg-accent" aria-hidden /> {hero.eyebrow}
-          </motion.p>
+          </p>
           <h1 className="mt-6 font-display text-[clamp(2.75rem,5.3vw,5.1rem)] font-bold leading-[1.02] tracking-[-0.04em] text-heading">
             <span className="block">{hero.line1}</span>
             <RotatingWord words={hero.rotating} />
             <span className="sr-only">{hero.rotating.join(' ')}</span>
           </h1>
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mt-6 max-w-xl text-[17px] leading-relaxed text-body md:text-[19px]">
+          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-body md:text-[19px]">
             {hero.body}
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#book" className="btn-primary rounded-full px-7 py-4 text-base shadow-orange">Book a free AI call <ArrowRight className="h-4 w-4" aria-hidden /></a>
             <a href={whatsappLink(WA_TEXT)} target="_blank" rel="noopener noreferrer" className="btn rounded-full border border-line bg-white px-7 py-4 text-base text-heading hover:border-heading">
               <SiWhatsapp className="h-5 w-5 text-[#25D366]" aria-hidden /> Chat on WhatsApp
             </a>
-          </motion.div>
+          </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
             {hero.ticks.map((t) => (
               <li key={t} className="flex items-center gap-2 text-sm text-body">
@@ -134,9 +134,9 @@ function Hero() {
             ))}
           </dl>
         </div>
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="lg:pl-4">
+        <div className="lg:pl-4">
           <BookingCard id="book" />
-        </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -270,7 +270,7 @@ function Founders() {
   return (
     <section className="bg-[#FBFAF8] py-20 md:py-28">
       <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <Heading eyebrow="Who you’ll work with" title="Founder-led. Engineering-first." sub="AI Agentix is led by founders with an MBA from IIM Calcutta and a B.Tech & M.Tech from IIT Kharagpur — strategy and engineering at the same table." />
+        <Heading eyebrow="Who you’ll work with" title="Founder-led. Engineering-first." sub="AGENTiX is led by founders with an MBA from IIM Calcutta and a B.Tech & M.Tech from IIT Kharagpur — strategy and engineering at the same table." />
         <div className="grid gap-4 sm:grid-cols-3">
           {people.map((p, i) => (
             <motion.div key={p.name} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }} className="overflow-hidden rounded-3xl border border-line bg-white shadow-card">
@@ -403,14 +403,14 @@ function LpFooter() {
     <footer className="border-t border-line bg-white pb-28 pt-10 md:pb-10">
       <div className="container-x flex flex-col gap-6 text-sm text-body md:flex-row md:items-center md:justify-between">
         <div>
-          <img src="/agentix-logo-dark.png" alt="AGENTiX" className="h-9 w-auto" loading="lazy" />
+          <img src="/agentix-logo-dark.png" alt="AGENTiX" width="300" height="125" className="h-9 w-auto" loading="lazy" />
           <p className="mt-3 max-w-md text-[13px] leading-relaxed text-body-soft">{contactInfo.address} · <a href={`mailto:${contactInfo.email}`} className="hover:text-heading">{contactInfo.email}</a></p>
         </div>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-[13px]">
           <Link to="/privacy" className="hover:text-heading">Privacy Policy</Link>
           <Link to="/terms" className="hover:text-heading">Terms</Link>
           <Link to="/" className="hover:text-heading">Main website</Link>
-          <span className="text-body-soft">© {new Date().getFullYear()} AI Agentix</span>
+          <span className="text-body-soft">© {new Date().getFullYear()} AGENTiX</span>
         </nav>
       </div>
     </footer>

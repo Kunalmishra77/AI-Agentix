@@ -5,7 +5,7 @@ export default {
   slug: 'hrms-hiring',
   heroImage: '/images/hero-hrms-hiring.webp',
   meta: {
-    title: 'HRMS & Hiring Automation — AI Agentix',
+    title: 'HRMS & Hiring Automation — AGENTiX',
     description: 'AI-powered recruitment, onboarding, payroll, and performance management. Reduce time-to-hire by 60% and handle 80% of HR queries automatically.',
   },
   hero: {
@@ -83,9 +83,9 @@ export default {
     tools: ['LinkedIn', 'Naukri', 'Indeed', 'Shine', 'Zoho People', 'Keka', 'GreytHR', 'Darwinbox', 'RazorpayX', 'Slack', 'Google Workspace', 'DocuSign'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered HR vs. Traditional',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Time-to-Hire', ai: '14–18 days', traditional: '40–45 days' },
       { cap: 'Resume Screening', ai: 'Minutes, ranked', traditional: 'Hours, manual' },

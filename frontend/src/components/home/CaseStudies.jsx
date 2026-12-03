@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowLeft, Pause, Play } from 'lucide-react'
 import Section from '../common/Section'
 import Placeholder from '../common/Placeholder'
@@ -64,7 +64,7 @@ export default function CaseStudies() {
           >
             {c.image ? (
               <div className="relative aspect-[4/3]">
-                <img src={c.image} alt={`${c.client} — ${c.industry}`} loading="lazy" decoding="async" width="1448" height="1086" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src={c.image} alt={`${c.client} — ${c.industry}`} loading="lazy" decoding="async" width="960" height="720" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
               </div>
             ) : (

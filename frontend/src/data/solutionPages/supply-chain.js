@@ -5,7 +5,7 @@ export default {
   slug: 'supply-chain',
   heroImage: '/images/hero-supply-chain.webp',
   meta: {
-    title: 'Supply Chain Automation — AI Agentix',
+    title: 'Supply Chain Automation — AGENTiX',
     description: 'AI-powered demand forecasting, inventory management, vendor automation, and logistics optimization. Stop firefighting and start anticipating.',
   },
   hero: {
@@ -83,9 +83,9 @@ export default {
     tools: ['SAP', 'Oracle', 'Tally', 'Zoho Inventory', 'QuickBooks', 'Shopify', 'Unicommerce', 'Delhivery', 'Shiprocket', 'Blue Dart', 'Power BI', 'Excel'],
   },
   compare: {
-    eyebrow: 'Why AI Agentix',
+    eyebrow: 'Why AGENTiX',
     heading: 'AI-Powered Supply Chain vs. Manual',
-    cols: ['Capability', 'AI Agentix', 'Traditional Team'],
+    cols: ['Capability', 'AGENTiX', 'Traditional Team'],
     rows: [
       { cap: 'Demand Forecasting', ai: '12–18% MAPE', traditional: '35–45% MAPE' },
       { cap: 'Stockouts', ai: '60% fewer', traditional: 'Frequent, reactive' },

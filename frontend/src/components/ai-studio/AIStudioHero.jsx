@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { m as motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { hero, channels } from '../../data/aiStudio'
 import { STUDIO_ICONS } from './icons'

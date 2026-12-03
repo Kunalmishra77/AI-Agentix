@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, BarChart3 } from 'lucide-react'
 import { hero } from '../../data/home'
 
@@ -83,12 +83,8 @@ export default function Hero() {
       </div>
 
       <div className="container-x relative z-10 flex flex-1 flex-col justify-center pt-20 pb-2 md:pt-24">
-        <motion.div
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.21, 0.5, 0.25, 1] }}
-          className="max-w-4xl"
-        >
+        {/* No entry animation here: the H1 / intro are the LCP element and must paint with the first HTML. */}
+        <div className="max-w-4xl">
           <p className="flex items-center gap-2.5 text-base font-medium text-white/85 md:text-lg">
             <span className="h-2 w-2 rounded-full bg-accent" />
             {hero.eyebrow}
@@ -98,7 +94,7 @@ export default function Hero() {
             {hero.headingPrefix}
             <br className="hidden sm:block" />{' '}
             <span className="relative inline-block align-baseline">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={wordIdx}
                   initial={{ opacity: 0, y: '0.4em' }}
@@ -128,7 +124,7 @@ export default function Hero() {
             ))}
           </div>
 
-        </motion.div>
+        </div>
       </div>
 
       {/* ADDEPTO-style service band — solid grey panel that bleeds off the left

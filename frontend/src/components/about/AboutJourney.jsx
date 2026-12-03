@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
 import { journey } from '../../data/about'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m as motion } from 'framer-motion'
 import { Plus, MessageCircle } from 'lucide-react'
 import Section from '../common/Section'
 import { faq, details } from '../../data/contact'

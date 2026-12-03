@@ -5,13 +5,13 @@ export default {
   slug: 'real-estate',
   heroImage: '/images/hero-ind-real-estate.webp',
   meta: {
-    title: 'AI for Real Estate — AI Agentix',
-    description: 'From first inquiry to final handover, AI Agentix automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads.',
+    title: 'AI for Real Estate — AGENTiX',
+    description: 'From first inquiry to final handover, AGENTiX automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads.',
   },
   hero: {
     eyebrow: 'AI for Real Estate',
     heading: 'Close More Deals with AI-Powered Real Estate',
-    subheading: 'From first inquiry to final handover, AI Agentix automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads.',
+    subheading: 'From first inquiry to final handover, AGENTiX automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads.',
     ctas: [
       { label: 'Book a Demo', to: '/contact', primary: true },
       { label: 'View Case Studies', to: '/case-studies', primary: false },
@@ -83,7 +83,7 @@ export default {
     heading: 'Real Estate AI — Questions Answered',
     items: [
       { q: 'How does the AI handle property inquiries at 2 AM?', a: 'The AI answers all inquiries 24/7 via website chat, WhatsApp, and email — qualifying leads, sharing property details, and scheduling visits automatically. No lead is ever missed.' },
-      { q: 'Can it manage multiple project launches simultaneously?', a: 'Yes. AI Agentix can run parallel campaigns for multiple projects with separate workflows, pricing logic, and follow-up sequences — all managed from one dashboard.' },
+      { q: 'Can it manage multiple project launches simultaneously?', a: 'Yes. AGENTiX can run parallel campaigns for multiple projects with separate workflows, pricing logic, and follow-up sequences — all managed from one dashboard.' },
       { q: 'Does it work for both residential and commercial real estate?', a: 'Absolutely. We serve residential developers, commercial brokers, property management companies, and individual agents with tailored workflows for each.' },
       { q: 'How does document AI help with RERA compliance?', a: 'AI extracts key terms from agreements, flags non-standard clauses, organizes compliance documents, and maintains audit trails — reducing legal review time significantly.' },
       { q: 'What CRM platforms do you integrate with?', a: 'We integrate with Salesforce, HubSpot, Zoho CRM, LeadSquared, and all major real estate CRMs. Custom integrations available for proprietary systems.' },
@@ -91,7 +91,7 @@ export default {
   },
   cta: {
     heading: 'Close More Deals, Faster',
-    body: 'Join 500+ real estate developers and brokers using AI Agentix to automate their sales pipeline.',
+    body: 'Join 500+ real estate developers and brokers using AGENTiX to automate their sales pipeline.',
     ctas: [
       { label: 'Get Started Today', to: '/contact', primary: true },
       { label: 'Talk to Sales', to: '/contact', primary: false },

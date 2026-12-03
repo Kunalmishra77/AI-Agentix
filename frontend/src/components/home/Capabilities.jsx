@@ -22,7 +22,7 @@ function Card({ c, Icon }) {
       {/* background image + light legibility overlay (default state; hidden under orange fill on hover) */}
       {c.image && (
         <div className="absolute inset-0 transition-opacity duration-300 lg:group-hover:opacity-0" aria-hidden>
-          <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+          <img src={c.image} alt="" loading="lazy" decoding="async" width="960" height="720" className="h-full w-full object-cover" />
           {/* dark left-to-right scrim: white title (left) stays crisp, image shows on the right */}
           <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/25" />
         </div>

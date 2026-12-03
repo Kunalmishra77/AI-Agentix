@@ -2,18 +2,19 @@
 // Do not rewrite/shorten/expand copy. Presentation lives in components.
 
 export const meta = {
-  title: 'AI Agentix — AI Automation Experts for Indian Businesses',
+  title: 'AGENTiX | Software & AI Company in Dwarka, Delhi',
   description:
-    'Deploy agentic AI and automation that cuts costs, generates leads, and scales operations. Trusted by 200+ businesses across India.',
+    'AI agents, CRM and custom software for businesses across India. Subscription or one-time projects. Based in Dwarka, New Delhi. Book a free consultation.',
 }
 
 export const hero = {
   eyebrow: 'End-to-End AI Automation Partner',
-  headingPrefix: 'Your Business,',
-  rotatingWords: ['Automated.', 'Transformed.', 'Supercharged.', 'Unstoppable.'],
+  // C-2 H1: "Software and AI Agents Built Around Your Business" (single word = no rotation).
+  headingPrefix: 'Software and AI Agents Built Around',
+  rotatingWords: ['Your Business'],
   body:
-    'AI agents that automate your sales, marketing, support, HR, finance, and operations—with minimal human effort.',
-  rating: '4.9/5 from 200+ Indian businesses · Avg. ROI 8x in 6 months',
+    'AGENTiX builds software that helps your team reply faster, follow up on time and manage work in one place. Choose a ready subscription or a custom build.',
+  rating: 'Trusted by 200+ Indian businesses',
   ctas: [
     { label: 'Book Free Strategy Call', to: '/contact', primary: true },
     { label: 'See Results', to: '/case-studies', primary: false },
@@ -137,7 +138,6 @@ export const process = {
     { title: '~2 weeks to first automation', text: 'Full rollout typically 4–10 weeks' },
     { title: 'No lock-in contract', text: 'Month-to-month, cancel anytime' },
     { title: '24/7 post-launch support', text: 'We stay with you after go-live' },
-    { title: 'Results-backed pricing', text: 'Milestones tied to your KPIs' },
   ],
   miniTestimonial: {
     quote: 'From first call to live automation in 11 days. The process was seamless — exactly as described.',
@@ -244,10 +244,10 @@ export const caseStudies = {
 }
 
 export const whyUs = {
-  eyebrow: 'Why AI Agentix',
+  eyebrow: 'Why AGENTiX',
   heading: 'Old Way vs. The AI Way',
   sub: 'Every manual process is a liability. See exactly what changes when you automate with us.',
-  cols: ['WITHOUT AUTOMATION', 'WITH AI AGENTIX'],
+  cols: ['WITHOUT AUTOMATION', 'WITH AGENTiX'],
   rows: [
     { label: 'Response Time', bad: 'Hours or days delay', badMeta: '4+ hrs avg.', good: 'Responds in seconds, always', goodMeta: '< 90 sec', gain: '160x faster' },
     { label: 'Scalability', bad: 'Hire more staff to grow', badMeta: '+₹5L per hire', good: 'AI scales with zero extra cost', goodMeta: '10x capacity', gain: 'Zero extra cost' },
@@ -256,7 +256,7 @@ export const whyUs = {
     { label: 'Operating Cost', bad: 'Manual overhead + errors', badMeta: '₹8L+/mo waste', good: 'Automated, lean operations', goodMeta: '60% cut', gain: 'Save ₹8L/mo' },
   ],
   bottomNote: 'Free strategy call · No commitment · Milestones tied to your KPIs',
-  cta: { label: 'See AI Agentix in Action', to: '/contact' },
+  cta: { label: 'See AGENTiX in Action', to: '/contact' },
 }
 
 export const testimonialsSection = {
@@ -278,7 +278,7 @@ export const testimonialsSection = {
 
 export const roi = {
   eyebrow: 'The ROI Case',
-  heading: 'The Business Case for AI Agentix',
+  heading: 'The Business Case for AGENTiX',
   sub: 'What changes once the work runs itself',
   stats: [
     { value: '12x', label: 'Faster Operations', sub: 'Task completion speed' },
@@ -299,3 +299,40 @@ export const finalCta = {
     { label: 'Explore Solutions', to: '/solutions', primary: false },
   ],
 }
+
+// C-2 home sections: Our software (links to all 7 software pages), Dwarka office + all-India, FAQs.
+export const ourSoftware = {
+  heading: 'Our software',
+  intro: 'AI agents, CRM and custom software, as a subscription or a one-time project.',
+  items: [
+    { label: 'Custom Software Development', to: '/software/custom-software-development', desc: 'Software built around your workflow' },
+    { label: 'CRM and Lead Management', to: '/software/crm', desc: 'Leads and follow-ups in one place' },
+    { label: 'WhatsApp AI Agent', to: '/software/whatsapp-ai-agent', desc: 'AI replies to enquiries' },
+    { label: 'AI Voice Agent', to: '/software/ai-voice-agent', desc: 'AI calling' },
+    { label: 'Hospital Management', to: '/software/hospital-management', desc: 'Hospital and clinic software' },
+    { label: 'Property Management', to: '/software/property-management', desc: 'Property and hotel software' },
+    { label: 'Gym Management', to: '/software/gym-management', desc: 'Gym software' },
+  ],
+}
+
+export const office = {
+  heading: 'Dwarka office and all-India service',
+  body: 'Our office is in Sector 5, Dwarka, New Delhi, and we serve clients across India. Meet us in person by appointment, or work with us online.',
+  links: [
+    { label: 'Dwarka', to: '/locations/dwarka' },
+    { label: 'West Delhi', to: '/locations/west-delhi' },
+    { label: 'Gurugram', to: '/locations/gurugram' },
+    { label: 'Noida', to: '/locations/noida' },
+    { label: 'Read the blog', to: '/blog' },
+  ],
+}
+
+export const faqs = [
+  { q: 'What does AGENTiX do?', a: 'We build AI agents, CRM, automation and custom software for businesses.' },
+  { q: 'Do you work outside Delhi?', a: 'Yes, we serve clients across India. Our office is in Dwarka, New Delhi.' },
+  { q: 'Is it a subscription or a one-time purchase?', a: 'Both. It depends on the software and your requirement.' },
+  { q: 'How is pricing decided?', a: 'By scope, features and plan. We share a quote after a free consultation.' },
+  { q: 'Can I see your work?', a: 'Yes, product demos are in our portfolio: https://agentix-portfolio.vercel.app/' },
+]
+
+export const homeBreadcrumb = [{ name: 'Home', path: '/' }]

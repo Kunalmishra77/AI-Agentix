@@ -5,13 +5,13 @@ export default {
   slug: 'education',
   heroImage: '/images/hero-ind-education.webp',
   meta: {
-    title: 'AI for Education — AI Agentix',
-    description: 'From admissions to alumni engagement, AI Agentix automates every touchpoint so educators can focus on what matters — inspiring students.',
+    title: 'AI for Education — AGENTiX',
+    description: 'From admissions to alumni engagement, AGENTiX automates every touchpoint so educators can focus on what matters — inspiring students.',
   },
   hero: {
     eyebrow: 'AI for Education',
     heading: 'Transform Learning with Intelligent Automation',
-    subheading: 'From admissions to alumni engagement, AI Agentix automates every touchpoint so educators can focus on what matters — inspiring students.',
+    subheading: 'From admissions to alumni engagement, AGENTiX automates every touchpoint so educators can focus on what matters — inspiring students.',
     ctas: [
       { label: 'Book a Demo', to: '/contact', primary: true },
       { label: 'View Case Studies', to: '/case-studies', primary: false },
@@ -83,7 +83,7 @@ export default {
   faq: {
     heading: 'Education AI — Questions Answered',
     items: [
-      { q: 'Is student data kept secure and FERPA-compliant?', a: 'Yes. AI Agentix is FERPA-compliant with role-based access, data encryption, audit logs, and zero-retention policies for sensitive student information.' },
+      { q: 'Is student data kept secure and FERPA-compliant?', a: 'Yes. AGENTiX is FERPA-compliant with role-based access, data encryption, audit logs, and zero-retention policies for sensitive student information.' },
       { q: 'Can AI replace teachers or counselors?', a: 'No. AI handles repetitive administrative tasks so educators can focus on high-value interactions. Human oversight is always maintained for critical decisions.' },
       { q: 'How long does implementation take for a university?', a: 'Most institutions go live within 4-8 weeks with phased rollout starting from admissions workflows, then expanding to student services.' },
       { q: 'Does it integrate with our existing LMS?', a: 'Yes — we integrate with Canvas, Blackboard, Moodle, Salesforce Education Cloud, Banner, Ellucian, and 50+ other platforms.' },
@@ -92,7 +92,7 @@ export default {
   },
   cta: {
     heading: 'Ready to Transform Your Institution?',
-    body: 'Join 200+ educational institutions already using AI Agentix to improve enrollment, retention, and student outcomes.',
+    body: 'Join 200+ businesses already using AGENTiX to improve enrollment, retention, and student outcomes.',
     ctas: [
       { label: 'Get Started Today', to: '/contact', primary: true },
       { label: 'See Case Studies', to: '/case-studies', primary: false },

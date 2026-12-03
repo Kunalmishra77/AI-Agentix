@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m as motion, useInView } from 'framer-motion'
 import { Check, RotateCcw, Bot } from 'lucide-react'
 import SectionHeading from '../common/SectionHeading'
 import { cn } from '../../lib/cn'
