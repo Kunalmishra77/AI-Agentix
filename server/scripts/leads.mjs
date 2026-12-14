@@ -25,7 +25,7 @@ if (args.includes('--csv')) {
 } else if (args.includes('--pending')) {
   let log = []
   try { log = fs.readFileSync(leadsPaths.NOTIFY_FILE, 'utf8').split('\n').filter(Boolean).map((x) => JSON.parse(x)) } catch {}
-  for (const ch of ['email', 'sheet']) {
+  for (const ch of ['email', 'sheet', 'calendar']) {
     const done = new Set(log.filter((n) => n.status === 'sent' && (n.channel || 'email') === ch).map((n) => n.id))
     const pending = leads.filter((l) => !done.has(l.id))
     console.log(`${ch}: ${pending.length} not delivered${pending.length ? ' → ' + pending.slice(-10).map((l) => l.id).join(', ') : ''}`)

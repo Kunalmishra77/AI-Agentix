@@ -8,6 +8,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import nodemailer from 'nodemailer'
+import { calendarConfigured, needsCalendar, sendCalendar } from './calendar.mjs'
 
 // ---------------------------------------------------------------- config
 
@@ -322,6 +323,7 @@ async function sendSheet(lead) {
 const CHANNELS = [
   { name: 'email', enabled: emailConfigured, send: sendEmail },
   { name: 'sheet', enabled: sheetConfigured, send: sendSheet },
+  { name: 'calendar', enabled: calendarConfigured, send: sendCalendar, wants: needsCalendar },
 ]
 
 export const channelStatus = () => CHANNELS.map((c) => `${c.name}: ${c.enabled() ? 'on' : 'OFF'}`).join(' · ')
@@ -334,7 +336,7 @@ async function deliver(lead, channel) {
 
 function deliverAll(lead) {
   for (const c of CHANNELS) {
-    if (!c.enabled()) continue
+    if (!c.enabled() || (c.wants && !c.wants(lead))) continue
     deliver(lead, c).catch((err) => console.error(`[leads] ${c.name} pending ${lead.id}: ${err.message}`))
   }
 }
@@ -352,7 +354,7 @@ export async function retryPendingNotifications() {
       if (!c.enabled()) continue
       // records written before channels existed have no `channel` and were emails
       const done = new Set(log.filter((n) => (n.channel || 'email') === c.name).map((n) => n.id))
-      for (const lead of leads.filter((l) => !done.has(l.id)).slice(0, 20)) {
+      for (const lead of leads.filter((l) => !done.has(l.id) && (!c.wants || c.wants(l))).slice(0, 20)) {
         try {
           await deliver(lead, c)
           sent++

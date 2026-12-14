@@ -6,6 +6,16 @@ and the Apps Script "Script properties".
 
 ---
 
+## Calendar blocking for /book-a-demo calls
+
+1. In Google Cloud Console (project `agentix-automation`): enable the **Google Calendar API**, and on the
+   OAuth consent screen set publishing status to **In production** (in "Testing" the sign-in expires after 7 days).
+2. On your computer, in `server/`: `node scripts/calendar-auth.mjs "<path to client_secret json>"`.
+   Open the printed address and sign in as the account whose calendar should be blocked.
+3. Copy the lines from `google-calendar.env` (saved next to the JSON file) into `server/.env` on the VPS.
+4. Deploy (`deploy/deploy.sh`). The start-up log should show `calendar: on`.
+5. Book a test call and check the calendar. Never commit the JSON file or `google-calendar.env`.
+
 ## A. Google Sheet for leads (browser, ~10 min)
 
 1. Log in to the Google account that should own the leads sheet (currently **aiagentix2025@gmail.com**) → open <https://sheets.new> → name it **AI Agentix Website Leads**.
