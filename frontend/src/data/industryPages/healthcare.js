@@ -5,8 +5,8 @@ export default {
   slug: 'healthcare',
   heroImage: '/images/hero-ind-healthcare.webp',
   meta: {
-    title: 'AI for Healthcare — AGENTiX',
-    description: 'AI-powered appointment management, patient communication, clinical documentation, and revenue cycle automation — built for hospitals, clinics, and healthcare networks.',
+    title: 'AI & Software for Healthcare in India | AGENTiX',
+    description: 'Appointment reminders, patient follow-ups and hospital software with WhatsApp and AI voice agents. By AGENTiX, Dwarka, Delhi. Book a free demo.',
   },
   hero: {
     eyebrow: 'Healthcare AI',

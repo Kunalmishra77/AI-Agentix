@@ -5,8 +5,8 @@ export default {
   slug: 'operations',
   heroImage: '/images/hero-operations.webp',
   meta: {
-    title: 'Operations Automation — AGENTiX',
-    description: 'Workflow automation, document processing, approvals, and real-time ops visibility — all connected. Eliminate 70% of manual operations work with AI.',
+    title: 'Operations Automation for Businesses in India | AGENTiX',
+    description: 'Automate workflows, approvals and document processing, and see daily operations in one dashboard. By AGENTiX, Dwarka, Delhi. Book a demo.',
   },
   hero: {
     eyebrow: 'Operations Automation',

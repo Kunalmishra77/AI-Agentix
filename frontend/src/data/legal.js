@@ -7,11 +7,12 @@ const COMPANY = 'AGENTiX (Santure AI Private Limited)'
 const UPDATED = '1 January 2025'
 const POLICY_UPDATED = '27 October 2026'
 const EMAIL = 'aiagentix2025@gmail.com'
-const ADDRESS = 'T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075'
+const SUPPORT_EMAIL = 'support@ai-agentics.com'
+const ADDRESS = 'T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075'
 const GRIEVANCE_OFFICER = 'Vital Sai (CMO)'
 
 export const privacy = {
-  meta: { title: 'Privacy Policy — AGENTiX', description: 'How AGENTiX (Santure AI Private Limited) collects, uses, shares and protects personal data under India’s Digital Personal Data Protection Act, 2023, and how to exercise your rights.' },
+  meta: { title: 'Privacy Policy | AGENTiX', description: 'How AGENTiX collects, uses and protects your information when you use our website, software and services, under India’s DPDP Act, 2023.' },
   badge: 'DPDP Act, 2023 · DPDP Rules, 2025',
   heading: 'Privacy Policy',
   body: 'What personal data we collect through this website, why, who we share it with, how long we keep it, and how you can control it — in plain language.',
@@ -70,6 +71,7 @@ export const privacy = {
     { title: 'Grievances and complaints', paragraphs: [
       'Grievance Officer: ' + GRIEVANCE_OFFICER + ', Santure AI Private Limited, ' + ADDRESS + '. Email: ' + EMAIL + ' (subject “Grievance”). We acknowledge grievances promptly and resolve them within 30 days, and in any case within the 90 days allowed by the DPDP Rules.',
       'If you are not satisfied with our response, you may file a complaint with the Data Protection Board of India after using our grievance process, as provided under the DPDP Act.',
+      'For help with our software or an existing project (not data requests), email our support team at ' + SUPPORT_EMAIL + '.',
     ] },
     { title: 'Children', paragraphs: [
       'This website is meant for businesses and adults. We do not knowingly collect personal data from anyone under 18. If you believe a child has shared personal data with us, contact us and we will delete it.',
@@ -83,7 +85,7 @@ export const privacy = {
 }
 
 export const terms = {
-  meta: { title: 'Terms of Service — AGENTiX', description: 'Terms of Service for the AGENTiX website and services by Santure AI Private Limited: website use, enquiries and communications, the AI assistant, and commercial terms.' },
+  meta: { title: 'Terms of Service | AGENTiX', description: 'The terms that apply when you use the AGENTiX website, software and services, including accounts, payments and acceptable use.' },
   badge: 'Legal Agreement',
   heading: 'Terms of Service',
   body: 'Please read these terms carefully before using the AGENTiX website or services. They govern our relationship with every client and visitor.',
@@ -136,13 +138,14 @@ export const terms = {
     { title: 'Contact & Updates', paragraphs: [
       'These Terms of Service were last updated on ' + POLICY_UPDATED + '. We may update them periodically — significant changes will be communicated via email or a prominent notice on our website at least 14 days in advance.',
       'For any questions regarding these terms, please contact us at: ' + EMAIL + ' or write to Santure AI Private Limited, ' + ADDRESS + '.',
+      'For help with our software or an existing project, email our support team at ' + SUPPORT_EMAIL + '.',
     ] },
   ],
   finalCta: { heading: 'Questions about our terms?', body: 'Our team is happy to walk you through anything that needs clarification.', email: EMAIL },
 }
 
 export const refund = {
-  meta: { title: 'Refund Policy — AGENTiX', description: 'AGENTiX refund policy. Understand when refunds apply, the process to request one, and how we resolve disputes fairly.' },
+  meta: { title: 'Refund Policy | AGENTiX', description: 'AGENTiX refund policy. Understand when refunds apply, the process to request one, and how we resolve disputes fairly.' },
   badge: 'Fair & Transparent',
   heading: 'Refund Policy',
   body: "We stand behind our work. Here's exactly when refunds apply, how to request one, and what to expect from the process.",

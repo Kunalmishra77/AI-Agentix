@@ -89,6 +89,7 @@ export const details = {
   phone: contactInfo.phone,
   phoneHref: contactInfo.phoneHref,
   email: contactInfo.email,
+  supportEmail: contactInfo.supportEmail,
   office: contactInfo.address,
   whatsapp: whatsappLink(),
   whatsappDisplay: contactInfo.whatsappDisplay,

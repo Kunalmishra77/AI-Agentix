@@ -21,7 +21,7 @@ export default function ContactPage() {
       <main id="main" tabIndex={-1} className="outline-none">
         <ContactHero />
         <Section tone="white">
-          <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-10">
+          <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-10 [&>*]:min-w-0">
             <div className="space-y-8">
               <ContactQuickForm />
               <ContactForms />

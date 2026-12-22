@@ -43,7 +43,7 @@ export default function LegalLayout({ data }) {
         <Section tone="white">
           <div className="grid gap-10 lg:grid-cols-[0.32fr_0.68fr] lg:gap-14">
             {/* TOC */}
-            <aside className="lg:sticky lg:top-28 lg:self-start">
+            <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
               <div className="eyebrow mb-4"><span className="h-px w-6 bg-accent" aria-hidden /> On this page</div>
               <ol className="space-y-1">
                 {data.sections.map((s, i) => (
@@ -58,7 +58,7 @@ export default function LegalLayout({ data }) {
             </aside>
 
             {/* sections */}
-            <div className="max-w-2xl space-y-10">
+            <div className="min-w-0 max-w-2xl space-y-10">
               {data.sections.map((s, i) => (
                 <section key={s.title} id={`sec-${i}`} className="scroll-mt-28">
                   <div className="flex items-center gap-3">
@@ -67,7 +67,7 @@ export default function LegalLayout({ data }) {
                   </div>
                   <div className="mt-4 space-y-3.5 border-l-2 border-line pl-5">
                     {s.paragraphs.map((p, j) => (
-                      <p key={j} className="text-sm leading-relaxed text-body md:text-[15px]">{p}</p>
+                      <p key={j} className="[overflow-wrap:anywhere] text-sm leading-relaxed text-body md:text-[15px]">{p}</p>
                     ))}
                   </div>
                 </section>
@@ -77,7 +77,7 @@ export default function LegalLayout({ data }) {
               <div className="rounded-3xl bg-ink p-7 text-white md:p-8">
                 <h3 className="text-lg font-bold">{data.finalCta.heading}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{data.finalCta.body}</p>
-                <a href={`mailto:${data.finalCta.email}`} className="btn-primary mt-5">
+                <a href={`mailto:${data.finalCta.email}`} className="btn-primary mt-5 max-w-full [overflow-wrap:anywhere]">
                   <Mail className="h-4 w-4" /> {data.finalCta.email} <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>

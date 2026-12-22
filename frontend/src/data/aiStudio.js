@@ -3,8 +3,8 @@
 //  The hero shows an honest channels showcase instead.)
 
 export const meta = {
-  title: 'AI Content Studio — AGENTiX',
-  description: "India's AI-powered content and marketing studio. Videos, social posts, email campaigns, and ads — all automated.",
+  title: 'AI Content Studio for Business Posts | AGENTiX',
+  description: 'Create business posts, captions and marketing copy faster with the AGENTiX AI content studio. Review and edit before you publish.',
 }
 
 export const hero = {
@@ -71,13 +71,13 @@ export const channels = {
 export const pricing = {
   eyebrow: 'Pricing',
   heading: 'Choose Your AI Studio Package',
-  body: 'All packages include custom setup, onboarding, and dedicated AI marketing management.',
+  body: 'The price depends on your package and requirement. You get a quote in a free consultation.',
   packages: [
-    { name: 'Starter', price: '₹25,000', period: '/month', popular: false,
+    { name: 'Starter', price: 'Quote in free consultation', period: '', popular: false,
       features: ['8 videos per month', '30-day social calendar (3 platforms)', '2 email campaigns per month', 'Basic ad campaign management', 'Monthly performance report'] },
-    { name: 'Growth', price: '₹49,000', period: '/month', popular: true,
+    { name: 'Growth', price: 'Quote in free consultation', period: '', popular: true,
       features: ['20 videos per month', 'Daily content across 5 platforms', 'Weekly email sequences', 'Full Google & Meta ad management', 'Lead generation landing pages', 'A/B testing on all ads', 'Weekly analytics report'] },
-    { name: 'Dominator', price: '₹89,000', period: '/month', popular: false,
+    { name: 'Dominator', price: 'Quote in free consultation', period: '', popular: false,
       features: ['30+ videos per month', 'Full omnichannel marketing automation', 'Lead generation system included', 'AI voice agent for lead follow-up', 'Real-time analytics dashboard', 'Dedicated AI marketing manager', 'Unlimited platforms'] },
   ],
   cta: { label: 'Get Started', to: '/contact' },

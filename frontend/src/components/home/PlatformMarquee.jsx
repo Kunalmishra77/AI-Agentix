@@ -3,6 +3,7 @@ import {
   SiHuggingface, SiLangchain, SiNvidia, SiGooglecloud, SiN8N, SiZapier, SiSlack, SiHubspot,
 } from 'react-icons/si'
 import { platforms } from '../../data/home'
+import useMounted from '../../lib/useMounted'
 
 // Official brand marks (Simple Icons via react-icons) — inline SVG, no image
 // assets, crisp at any DPI. Default muted monochrome; each lights up in its brand
@@ -26,9 +27,10 @@ const LOGOS = [
   { name: 'HubSpot', Icon: SiHubspot, color: '#FF7A59' },
 ]
 
-function LogoItem({ name, Icon, color }) {
+function LogoItem({ name, Icon, color, hidden }) {
   return (
     <span
+      aria-hidden={hidden || undefined}
       title={name}
       style={{ color }}
       className="flex shrink-0 items-center transition-transform duration-300 hover:scale-110"
@@ -41,8 +43,9 @@ function LogoItem({ name, Icon, color }) {
 export default function PlatformMarquee() {
   // Track = two identical halves; each half repeats the list so it is always wider
   // than the viewport (seamless -50% loop with no gap, even on ultra-wide / 4K).
-  const half = [...LOGOS, ...LOGOS]
-  const row = [...half, ...half]
+  // In the HTML once; copied 4x after hydration (copies aria-hidden) - DEV-TASKS P1-1.
+  const mounted = useMounted()
+  const row = mounted ? [0, 1, 2, 3].flatMap((c) => LOGOS.map((l) => ({ ...l, copy: c }))) : LOGOS.map((l) => ({ ...l, copy: 0 }))
 
   return (
     <section className="bg-surface py-12 md:py-14">
@@ -53,8 +56,8 @@ export default function PlatformMarquee() {
 
         <div className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
           <div className="flex w-max items-center gap-10 pr-10 will-change-transform animate-marquee-slow group-hover:[animation-play-state:paused] sm:gap-12 sm:pr-12">
-            {row.map((logo, i) => (
-              <LogoItem key={`${logo.name}-${i}`} {...logo} />
+            {row.map(({ copy, ...logo }) => (
+              <LogoItem key={`${logo.name}-${copy}`} hidden={copy > 0} {...logo} />
             ))}
           </div>
         </div>

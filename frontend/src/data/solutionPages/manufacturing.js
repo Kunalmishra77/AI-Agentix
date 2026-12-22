@@ -6,8 +6,8 @@ export default {
   slug: 'manufacturing',
   heroImage: '/images/hero-manufacturing-solution.webp',
   meta: {
-    title: 'Manufacturing AI Automation — AGENTiX',
-    description: 'AI-powered production planning, predictive maintenance, quality control, and OEE optimization. Transform your factory floor with intelligent automation.',
+    title: 'Manufacturing Automation for Factories in India | AGENTiX',
+    description: 'Production planning, maintenance alerts, quality checks and plant reports with AI and custom software. By AGENTiX, Dwarka, Delhi. Free demo.',
   },
   hero: {
     eyebrow: 'Manufacturing AI',

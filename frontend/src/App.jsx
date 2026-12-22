@@ -29,6 +29,7 @@ const ThankYouPage = lazy(() => import('./pages/ThankYouPage.jsx'))
 const SoftwareIndexPage = lazy(() => import('./pages/SoftwareIndexPage.jsx'))
 const SoftwarePage = lazy(() => import('./pages/SoftwarePage.jsx'))
 const LocationPage = lazy(() => import('./pages/LocationPage.jsx'))
+const GbpReportPage = lazy(() => import('./pages/GbpReportPage.jsx'))
 const BlogIndexPage = lazy(() => import('./pages/BlogIndexPage.jsx'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
@@ -68,6 +69,7 @@ export default function App() {
           <Route path="/software" element={<SoftwareIndexPage />} />
           <Route path="/software/:slug" element={<SoftwarePage />} />
           <Route path="/locations/:slug" element={<LocationPage />} />
+          <Route path="/free-google-business-profile-report" element={<GbpReportPage />} />
           <Route path="/blog" element={<BlogIndexPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/contact" element={<ContactPage />} />

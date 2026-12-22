@@ -6,6 +6,7 @@ import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
+import IndustryStory from '../components/industry-detail/IndustryStory'
 import IndustryHero from '../components/industry-detail/IndustryHero'
 import IndustryStats from '../components/industry-detail/IndustryStats'
 import IndustryChallenges from '../components/industry-detail/IndustryChallenges'
@@ -28,6 +29,7 @@ export default function IndustryDetailPage() {
   // Flexible light sections alternate alt/white after the white stats band,
   // so the tone rhythm holds regardless of which optional sections a page has.
   const flexible = []
+  if (data.story) flexible.push((tone) => <IndustryStory key="story" story={data.story} tone={tone} />)
   if (data.challenges) flexible.push((tone) => <IndustryChallenges key="challenges" challenges={data.challenges} tone={tone} />)
   if (data.solutions) flexible.push((tone) => <IndustrySolutions key="solutions" solutions={data.solutions} tone={tone} />)
   if (data.segments) flexible.push((tone) => <IndustrySegments key="segments" segments={data.segments} tone={tone} />)

@@ -5,8 +5,8 @@ export default {
   slug: 'real-estate',
   heroImage: '/images/hero-ind-real-estate.webp',
   meta: {
-    title: 'AI for Real Estate — AGENTiX',
-    description: 'From first inquiry to final handover, AGENTiX automates the entire real estate sales cycle — so your agents focus on closing, not chasing leads.',
+    title: 'AI & CRM for Real Estate in India | AGENTiX',
+    description: 'Track property leads, site visits and follow-ups in one WhatsApp CRM, with AI agents answering first enquiries. AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'AI for Real Estate',

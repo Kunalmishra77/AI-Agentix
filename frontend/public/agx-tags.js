@@ -1,7 +1,8 @@
 /*
  * Google Tag Manager for ai-agentix.com: two containers, both kept on purpose.
- * GTM-WD65DKC2 holds the Google Ads conversion tags (AW-18596728896) and GTM-52VWQFQV holds GA4.
- * Do NOT remove WD65DKC2 until its Ads conversions are rebuilt inside GTM-52VWQFQV (checked 2026-12-03).
+ * One container only: GTM-52VWQFQV holds GA4, the Google Ads base tag (AW-18596728896) and every
+ * Ads conversion. GTM-WD65DKC2 was removed on 2026-12-22 (marketing DEV-TASKS P0-9) after its only
+ * tag, the Ads base tag, was added to GTM-52VWQFQV (container version 11).
  * Loaded synchronously as the FIRST script in <head> on every page (index.html and every
  * prerendered route copy it). It lives in its own file, not inline, so the
  * Content-Security-Policy can keep forbidding inline scripts.
@@ -21,7 +22,7 @@
  *   agx_page_view {page_path, page_title}   in-app navigation (the site is a single-page app)
  */
 (function (w, d) {
-  var CONTAINERS = ['GTM-WD65DKC2', 'GTM-52VWQFQV'];
+  var CONTAINERS = ['GTM-52VWQFQV'];
   w.agxTags = { gtm: CONTAINERS };
   w.dataLayer = w.dataLayer || [];
   if (typeof w.gtag !== 'function') w.gtag = function () { w.dataLayer.push(arguments); };

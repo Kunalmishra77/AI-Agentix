@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Check, MessageCircle, Clock } from 'lucide-react'
+import { Phone, Mail, MapPin, Check, MessageCircle, Clock, LifeBuoy } from 'lucide-react'
 import { details, nextSteps } from '../../data/contact'
 import { contactInfo } from '../../data/site'
 
@@ -6,7 +6,8 @@ export default function ContactAside() {
   const rows = [
     { icon: Phone, label: 'Call', value: details.phone, href: details.phoneHref },
     { icon: MessageCircle, label: 'WhatsApp', value: details.whatsappDisplay, href: details.whatsapp },
-    { icon: Mail, label: 'Email', value: details.email, href: `mailto:${details.email}` },
+    { icon: Mail, label: 'Sales email', value: details.email, href: `mailto:${details.email}` },
+    { icon: LifeBuoy, label: 'Support email', value: details.supportEmail, href: `mailto:${details.supportEmail}` },
     { icon: MapPin, label: 'Office', value: details.office, href: contactInfo.mapUrl },
     { icon: Clock, label: 'Hours', value: contactInfo.hours, href: null },
   ]
@@ -22,9 +23,9 @@ export default function ContactAside() {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
                   <r.icon className="h-5 w-5" strokeWidth={1.9} />
                 </span>
-                <span>
+                <span className="min-w-0">
                   <span className="block text-xs text-body-soft">{r.label}</span>
-                  <span className="block text-sm font-semibold text-heading">{r.value}</span>
+                  <span className="block [overflow-wrap:anywhere] text-sm font-semibold text-heading">{r.value}</span>
                 </span>
               </>
             )

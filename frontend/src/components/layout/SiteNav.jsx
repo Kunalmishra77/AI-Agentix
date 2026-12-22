@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, m as motion } from 'framer-motion'
 import { Menu, X, ArrowUpRight, ChevronDown } from 'lucide-react'
-import { navLinks, softwareMega, solutionsMega, industriesMega, aboutMega, technologyMega, brand } from '../../data/site'
+import { navLinks, softwareMega, solutionsMega, industriesMega, aboutMega, technologyMega, brand, productApp } from '../../data/site'
+import SocialLinks from '../common/SocialLinks'
 import useFocusTrap from '../../lib/useFocusTrap'
 import { cn } from '../../lib/cn'
 import Logo from './Logo'
@@ -84,6 +85,9 @@ export default function SiteNav() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
+          <a href={productApp.href} rel="noopener" className={cn('hidden whitespace-nowrap text-sm font-semibold underline-offset-4 hover:underline 2xl:inline', light ? 'text-heading' : 'text-white')}>
+            {productApp.label}
+          </a>
           <Link to={brand.audit.to} className="btn-primary whitespace-nowrap">
             {brand.audit.label}
             <ArrowUpRight className="h-4 w-4" />
@@ -292,6 +296,10 @@ function MobileDrawer({ onClose }) {
             {brand.audit.label}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
+          <a href={productApp.href} rel="noopener" className="btn mt-3 w-full border border-white/25 text-white hover:bg-white/10">
+            {productApp.label} <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </a>
+          <SocialLinks className="mt-4 justify-center" itemClassName="border-white/15 text-white/80" />
         </div>
       </motion.aside>
     </>

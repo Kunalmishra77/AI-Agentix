@@ -6,8 +6,8 @@ export default {
   slug: 'ai-voice-chat',
   heroImage: '/images/voice-chat.webp',
   meta: {
-    title: 'AI Voice & Chat Agents — AGENTiX',
-    description: 'Human-like voice and chat agents that qualify leads, resolve support queries, and book meetings 24/7 — across WhatsApp, phone, website, and social channels.',
+    title: 'AI Voice and Chat Agents for Business in India | AGENTiX',
+    description: 'Voice and chat agents that answer enquiries, qualify leads and book meetings on WhatsApp, phone and website. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'AI Voice & Chat',
