@@ -12,10 +12,11 @@ import { privacy, terms, refund } from '../data/legal'
 import { SOLUTION_PAGES } from '../data/solutionPages'
 import { INDUSTRY_PAGES } from '../data/industryPages'
 import { agentIndex, getAgentPage } from '../data/agents'
-import { contactInfo, footer } from '../data/site'
+import { contactInfo, footer, SOCIALS, productApp } from '../data/site'
 import { SOFTWARE_PAGES, softwareIndex } from '../data/softwarePages'
 import { LOCATION_PAGES } from '../data/locationPages'
 import { BLOG_POSTS, blogIndex } from '../data/blog'
+import { gbpReport } from '../data/gbpReport'
 
 export const SITE_URL = 'https://ai-agentix.com'
 export const SITE_NAME = 'AGENTiX'
@@ -40,6 +41,7 @@ export function indexableRoutes() {
     page('/software', softwareIndex.meta, '0.8'),
     ...Object.entries(SOFTWARE_PAGES).map(([slug, d]) => page(`/software/${slug}`, d.meta, '0.9')),
     ...Object.entries(LOCATION_PAGES).map(([slug, d]) => page(`/locations/${slug}`, d.meta, '0.7')),
+    page(gbpReport.path, gbpReport.meta, '0.6'),
     page('/blog', blogIndex.meta, '0.6'),
     ...Object.entries(BLOG_POSTS).map(([slug, d]) => page(`/blog/${slug}`, d.meta, '0.6')),
     page('/privacy', privacy.meta, '0.3'),
@@ -72,7 +74,7 @@ export function organizationJsonLd() {
     email: 'aiagentix2025@gmail.com',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka',
+      streetAddress: 'T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka',
       addressLocality: 'New Delhi',
       addressRegion: 'Delhi',
       postalCode: '110075',
@@ -100,15 +102,28 @@ export function organizationJsonLd() {
       contactType: 'sales',
       areaServed: 'IN',
       availableLanguage: ['en', 'hi'],
+    }, {
+      '@type': 'ContactPoint',
+      email: contactInfo.supportEmail,
+      contactType: 'customer support',
+      areaServed: 'IN',
+      availableLanguage: ['en', 'hi'],
     }],
-    // Only profiles that exist today. Add Justdial / Sulekha / YouTube here once they are created.
-    sameAs: [
-      'https://www.linkedin.com/company/ai-agentix/',
-      'https://www.instagram.com/ai_agentix',
-      'https://www.facebook.com/aiagentix',
-      'https://x.com/ai_agentix',
-      MAP_URL,
-    ],
+    // Same list as the footer icons (SOCIALS in data/site.js) + the Google Maps listing.
+    sameAs: [...SOCIALS.map((x) => x.href), MAP_URL],
+  }
+}
+
+/** The product app (separate domain, same brand). No price / offers by design (DEV-TASKS P1-5). */
+export function softwareApplicationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'AGENTiX',
+    url: productApp.href,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    publisher: { '@id': ORG_ID },
   }
 }
 

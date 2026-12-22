@@ -1,8 +1,8 @@
 // Solutions page content — verbatim from content-archive/pages/solutions.md.
 
 export const meta = {
-  title: 'Business Automation Solutions | AGENTiX',
-  description: 'Sales, marketing, HR, operations, supply chain and finance automation solutions for growing businesses.',
+  title: 'Business Automation Solutions for India | AGENTiX',
+  description: 'AI automation for sales, marketing, HR, finance and operations. See which AGENTiX solution fits your team and book a free consultation in Delhi.',
 }
 
 export const hero = {

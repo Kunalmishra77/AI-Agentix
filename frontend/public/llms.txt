@@ -2,26 +2,45 @@
 
 > AGENTiX (Santure AI Private Limited) is a software company in Dwarka, New Delhi, India. It builds AI agents, CRM, business automation and custom software for businesses across India.
 
-- Address: T-1, Pankaj Arcade, Plot No. 16, Sector 5, Dwarka, New Delhi 110075
+- Address: T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075
 - Phone: +91 91823 43956
 - WhatsApp: +91 92171 67347
-- Email: aiagentix2025@gmail.com
+- Sales email: aiagentix2025@gmail.com
+- Support email: support@ai-agentics.com
+- Platform: https://app.aiagentixdev.com
 - Hours: Monday to Saturday, 10:00 to 19:00 IST
 
 ## Software
 - [Custom software development](https://ai-agentix.com/software/custom-software-development): Software built around your workflow
-- [CRM](https://ai-agentix.com/software/crm): Leads and follow-ups in one place
+- [WhatsApp CRM](https://ai-agentix.com/software/crm): WhatsApp leads, follow-ups and reminders in one place
 - [WhatsApp AI agent](https://ai-agentix.com/software/whatsapp-ai-agent): AI replies to enquiries
-- [AI voice agent](https://ai-agentix.com/software/ai-voice-agent): AI calling
+- [AI voice agent](https://ai-agentix.com/software/ai-voice-agent): AI receptionist that answers and makes calls in Hindi and English
+- [Instagram automation](https://ai-agentix.com/software/instagram-automation): Replies to Instagram comments and DMs, enquiries go to the CRM
+- [WhatsApp marketing](https://ai-agentix.com/software/whatsapp-marketing): Approved WhatsApp templates to opted-in customers through the official API
 - [Hospital management](https://ai-agentix.com/software/hospital-management): Hospital and clinic software
 - [Property management](https://ai-agentix.com/software/property-management): Property and hotel software
 - [Gym management](https://ai-agentix.com/software/gym-management): Gym software
+
+## Free tools
+- [Free Google Business Profile report](https://ai-agentix.com/free-google-business-profile-report): Check your Google Business Profile for missing details
+
+## Locations
+- [Dwarka, New Delhi (office)](https://ai-agentix.com/locations/dwarka)
+- [West Delhi](https://ai-agentix.com/locations/west-delhi)
 
 ## Company
 - [About](https://ai-agentix.com/about)
 - [Industries](https://ai-agentix.com/industries)
 - [Contact](https://ai-agentix.com/contact)
 - [Full details](https://ai-agentix.com/llms-full.txt)
+
+## Social profiles
+- Facebook: https://www.facebook.com/aiagentix
+- Instagram: https://www.instagram.com/agentix_2025/
+- LinkedIn: https://www.linkedin.com/in/agentix/
+- YouTube: https://www.youtube.com/@AGENTiX_2025
+- Reddit: https://www.reddit.com/user/AGENTiX_25/
+- Quora: https://www.quora.com/profile/AI-AGENTIX
 
 ## Optional
 - [Portfolio](https://agentix-portfolio.vercel.app/)

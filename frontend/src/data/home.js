@@ -2,27 +2,37 @@
 // Do not rewrite/shorten/expand copy. Presentation lives in components.
 
 export const meta = {
-  title: 'AGENTiX | Software & AI Company in Dwarka, Delhi',
+  title: 'AGENTiX | WhatsApp CRM, AI Voice Agent & Software, Delhi',
   description:
-    'AI agents, CRM and custom software for businesses across India. Subscription or one-time projects. Based in Dwarka, New Delhi. Book a free consultation.',
+    'WhatsApp-first CRM and AI agents for Indian businesses: leads, follow-ups and AI replies in one place. Built by AGENTiX, Dwarka, Delhi. Book a free demo.',
 }
 
 export const hero = {
   eyebrow: 'End-to-End AI Automation Partner',
-  // C-2 H1: "Software and AI Agents Built Around Your Business" (single word = no rotation).
-  headingPrefix: 'Software and AI Agents Built Around',
-  rotatingWords: ['Your Business'],
+  // DEV-CONTENT C2 H1 (single word list = no rotation).
+  headingPrefix: 'AI agents, WhatsApp CRM and software',
+  rotatingWords: ['for businesses in India'],
   body:
-    'AGENTiX builds software that helps your team reply faster, follow up on time and manage work in one place. Choose a ready subscription or a custom build.',
+    'AGENTiX is a software and AI company in Sector 5, Dwarka, New Delhi. We build WhatsApp CRM, WhatsApp AI agents, AI voice agents and custom software, and we work with businesses across India.',
   rating: 'Trusted by 200+ Indian businesses',
   ctas: [
-    { label: 'Book Free Strategy Call', to: '/contact', primary: true },
-    { label: 'See Results', to: '/case-studies', primary: false },
+    { label: 'Book a free demo', to: '/book-a-demo', primary: true },
+    { label: 'Message us on WhatsApp', whatsapp: 'Hi AGENTiX, I would like a demo of your software.', primary: false },
   ],
+  // First-screen product links (DEV-TASKS P1-1: keyword anchor text).
+  productLinks: [
+    { label: 'WhatsApp CRM', to: '/software/crm' },
+    { label: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent' },
+    { label: 'AI voice agent', to: '/software/ai-voice-agent' },
+    { label: 'Instagram automation', to: '/software/instagram-automation' },
+    { label: 'WhatsApp marketing', to: '/software/whatsapp-marketing' },
+  ],
+  // Band under the hero: says what we build (was marketing labels).
+  bandHeading: 'WhatsApp CRM, AI agents and software we build',
   serviceBand: [
-    { title: 'Agentic AI Solutions', text: 'AI Agents That Work While You Sleep' },
-    { title: 'End-to-End Automation', text: 'Connect Every Tool. Eliminate Every Bottleneck.' },
-    { title: 'AI Content Studio', text: 'Scale Content Without Scaling Headcount' },
+    { title: 'WhatsApp CRM', text: 'Every lead, follow-up and reminder in one place.', to: '/software/crm' },
+    { title: 'AI agents', text: 'WhatsApp and voice agents that answer enquiries in Hindi and English.', to: '/software/whatsapp-ai-agent' },
+    { title: 'Custom software', text: 'Built around your process when a ready product does not fit.', to: '/software/custom-software-development' },
   ],
 }
 
@@ -96,27 +106,27 @@ export const capabilities = {
   heading: 'Our Core Capabilities',
   sub: 'Six core capabilities. One integrated system — deployed end-to-end for your business.',
   items: [
-    { title: 'Agentic AI Solutions', image: '/images/workflow-automation.webp', tagline: 'AI Agents That Work While You Sleep',
+    { title: 'Agentic AI Solutions', image: '/images/workflow-automation.webp', alt: 'Illustration of an AI assistant arranging an automated workflow on screen in an office', tagline: 'AI Agents That Work While You Sleep',
       text: 'Deploy intelligent agents that autonomously handle lead qualification, customer follow-ups, and business processes 24/7 — no human intervention needed.',
       bullets: ['Autonomous lead scoring & routing', 'Multi-step workflow execution', 'Self-learning from outcomes', 'Integrates with your CRM & tools'],
       metric: '98% task automation rate' },
-    { title: 'End-to-End Automation', image: '/images/crm-sync.webp', tagline: 'Connect Every Tool. Eliminate Every Bottleneck.',
+    { title: 'End-to-End Automation', image: '/images/crm-sync.webp', alt: 'Illustration of customer and lead data syncing between apps next to a sales executive', tagline: 'Connect Every Tool. Eliminate Every Bottleneck.',
       text: 'We map your entire business flow and automate every repetitive touchpoint — from data entry to reporting — using no-code and AI orchestration.',
       bullets: ['Cross-platform data sync', 'Auto-generated reports & alerts', 'Error-free invoice & billing flows', 'Slack/Email/WhatsApp integrations'],
       metric: '12x faster task completion' },
-    { title: 'AI Content Studio', image: '/images/content-studio.webp', tagline: 'Scale Content Without Scaling Headcount',
+    { title: 'AI Content Studio', image: '/images/content-studio.webp', alt: 'Illustration of an AI assistant helping a marketer create social media posts', tagline: 'Scale Content Without Scaling Headcount',
       text: 'Generate brand-aligned blog posts, social media content, product descriptions, and ad copy at scale — personalized for your audience segments.',
       bullets: ['Brand voice training', '50+ content formats', 'SEO-optimized output', 'Multi-language support'],
       metric: '10x content output increase' },
-    { title: 'Voice AI Agents', image: '/images/voice-agent.webp', tagline: '24/7 Voice Agents That Sound Human',
+    { title: 'Voice AI Agents', image: '/images/voice-agent.webp', alt: 'Illustration of an AI voice agent handling customer calls in several languages', tagline: '24/7 Voice Agents That Sound Human',
       text: 'Deploy AI-powered voice agents for inbound calls, appointment booking, and customer queries. Works on phone, WhatsApp voice, and web — in Hindi and English.',
       bullets: ['Natural language call handling', 'Appointment scheduling & reminders', 'Hindi + English + 12 regional langs', 'CRM sync after every call'],
       metric: '3x more calls handled daily' },
-    { title: 'Finance Automation', image: '/images/finance-gst.webp', tagline: 'Zero-Error Finance Ops on Autopilot',
+    { title: 'Finance Automation', image: '/images/finance-gst.webp', alt: 'Illustration of an invoice and GST workflow on screen with a finance team', tagline: 'Zero-Error Finance Ops on Autopilot',
       text: 'Automate invoicing, GST filing, bank reconciliation, and expense management. Integrated with Tally, Zoho Books, and all major Indian accounting platforms.',
       bullets: ['Auto invoice generation & dispatch', 'GST return preparation', 'Bank reconciliation automation', 'Real-time expense dashboards'],
       metric: '85% reduction in manual finance work' },
-    { title: 'Data Intelligence', image: '/images/analytics-bi.webp', tagline: 'From Raw Data to Revenue Decisions',
+    { title: 'Data Intelligence', image: '/images/analytics-bi.webp', alt: 'Illustration of a reports dashboard with sales charts reviewed by a manager', tagline: 'From Raw Data to Revenue Decisions',
       text: 'Pull data from every tool you use into unified dashboards. AI surfaces trends, predicts churn, forecasts demand, and delivers insights before problems escalate.',
       bullets: ['Multi-source data unification', 'Predictive churn & demand models', 'Anomaly detection & auto-alerts', 'Custom executive KPI dashboards'],
       metric: '2.4x faster strategic decisions' },
@@ -305,10 +315,12 @@ export const ourSoftware = {
   heading: 'Our software',
   intro: 'AI agents, CRM and custom software, as a subscription or a one-time project.',
   items: [
-    { label: 'Custom Software Development', to: '/software/custom-software-development', desc: 'Software built around your workflow' },
-    { label: 'CRM and Lead Management', to: '/software/crm', desc: 'Leads and follow-ups in one place' },
-    { label: 'WhatsApp AI Agent', to: '/software/whatsapp-ai-agent', desc: 'AI replies to enquiries' },
-    { label: 'AI Voice Agent', to: '/software/ai-voice-agent', desc: 'AI calling' },
+    { label: 'WhatsApp CRM', to: '/software/crm', desc: 'Every lead, follow-up and reminder in one place.' },
+    { label: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent', desc: 'Answers enquiries and passes serious leads to your team.' },
+    { label: 'AI voice agent and AI receptionist', to: '/software/ai-voice-agent', desc: 'Answers and makes calls in Hindi and English.' },
+    { label: 'Instagram automation', to: '/software/instagram-automation', desc: 'Instagram DMs and comments into your CRM.' },
+    { label: 'WhatsApp marketing', to: '/software/whatsapp-marketing', desc: 'Approved campaigns to customers who agreed to hear from you.' },
+    { label: 'Custom software', to: '/software/custom-software-development', desc: 'Built around your process when a ready product does not fit.' },
     { label: 'Hospital Management', to: '/software/hospital-management', desc: 'Hospital and clinic software' },
     { label: 'Property Management', to: '/software/property-management', desc: 'Property and hotel software' },
     { label: 'Gym Management', to: '/software/gym-management', desc: 'Gym software' },
@@ -316,8 +328,8 @@ export const ourSoftware = {
 }
 
 export const office = {
-  heading: 'Dwarka office and all-India service',
-  body: 'Our office is in Sector 5, Dwarka, New Delhi, and we serve clients across India. Meet us in person by appointment, or work with us online.',
+  heading: 'Where we work',
+  body: 'Our office is in Sector 5, Dwarka, New Delhi. We serve businesses across India by phone, WhatsApp and video call.',
   links: [
     { label: 'Dwarka', to: '/locations/dwarka' },
     { label: 'West Delhi', to: '/locations/west-delhi' },
@@ -327,12 +339,14 @@ export const office = {
   ],
 }
 
+// DEV-CONTENT C2 home FAQ (same text feeds FAQPage JSON-LD). Q6's export/deletion line waits for the owner.
 export const faqs = [
-  { q: 'What does AGENTiX do?', a: 'We build AI agents, CRM, automation and custom software for businesses.' },
-  { q: 'Do you work outside Delhi?', a: 'Yes, we serve clients across India. Our office is in Dwarka, New Delhi.' },
-  { q: 'Is it a subscription or a one-time purchase?', a: 'Both. It depends on the software and your requirement.' },
-  { q: 'How is pricing decided?', a: 'By scope, features and plan. We share a quote after a free consultation.' },
-  { q: 'Can I see your work?', a: 'Yes, product demos are in our portfolio: https://agentix-portfolio.vercel.app/' },
+  { q: 'What does AGENTiX do?', a: 'AGENTiX is a software company in Dwarka, New Delhi. We build WhatsApp CRM, WhatsApp AI agents, AI voice agents, Instagram automation and custom software for businesses across India. You can start with a ready product on a plan or ask for a custom project. We begin with a free consultation to understand what your team needs.' },
+  { q: 'How much does it cost?', a: 'The price depends on your package and requirement, such as the number of users, chats or calls and the features you need. After a free consultation we give you a clear quote. WhatsApp message charges from Meta are separate and depend on the type of message.' },
+  { q: 'Is AGENTiX a software company near me in Delhi?', a: 'Yes. Our office is at T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. You can visit by appointment or book a demo online. We also work with clients across India.' },
+  { q: 'Can the AI agent talk in Hindi?', a: 'Yes. The WhatsApp and voice agents can be set up for Hindi and English. We show a live demo so you can check how it sounds for your business.' },
+  { q: 'What is an AI receptionist?', a: 'An AI receptionist answers your business calls, asks the questions your team would ask, books appointments or collects lead details, and sends a summary to your team. It is best for repeated, simple calls. A person can take over any time.' },
+  { q: 'Who owns my customer data?', a: "Your customer data stays yours. We design with India's Digital Personal Data Protection (DPDP) Act in mind." },
 ]
 
 export const homeBreadcrumb = [{ name: 'Home', path: '/' }]

@@ -5,8 +5,8 @@ export default {
   slug: 'hrms-hiring',
   heroImage: '/images/hero-hrms-hiring.webp',
   meta: {
-    title: 'HRMS & Hiring Automation — AGENTiX',
-    description: 'AI-powered recruitment, onboarding, payroll, and performance management. Reduce time-to-hire by 60% and handle 80% of HR queries automatically.',
+    title: 'HRMS and Hiring Automation for Teams in India | AGENTiX',
+    description: 'Screen candidates, schedule interviews, onboard staff and answer HR questions with AI agents and an HRMS. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'HRMS & Hiring',

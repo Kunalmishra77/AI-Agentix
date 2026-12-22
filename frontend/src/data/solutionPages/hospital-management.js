@@ -6,8 +6,8 @@ export default {
   slug: 'hospital-management',
   heroImage: '/images/hero-hospital-management.webp',
   meta: {
-    title: 'Hospital Management System — AGENTiX',
-    description: 'From patient booking to discharge — fully automated. Reduce admin overhead by 70%, eliminate billing errors, and give clinical staff more time for patient care.',
+    title: 'Hospital Management Software for India | AGENTiX',
+    description: 'Patient booking, billing, reminders and discharge steps in one hospital management system with WhatsApp updates. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'Hospital Management System',

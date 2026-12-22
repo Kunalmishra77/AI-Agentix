@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, BarChart3 } from 'lucide-react'
+import { ArrowRight, MessageCircle, ChevronRight } from 'lucide-react'
 import { hero } from '../../data/home'
+import { whatsappLink } from '../../data/site'
 
 // Hero video (AGX-008): the poster paints first (LCP); after the page has loaded we
 // attach the smallest encode that fits the screen. No video at all for visitors who
@@ -49,7 +50,7 @@ export default function Hero() {
           src={POSTER}
           srcSet={`/home/hero-poster-800.webp 800w, ${POSTER} 1600w`}
           sizes="100vw"
-          alt=""
+          alt="Illustration of AI dashboards floating above a modern campus building"
           width="1600"
           height="900"
           fetchpriority="high"
@@ -112,17 +113,29 @@ export default function Hero() {
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85">{hero.body}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            {hero.ctas.map((c) => (
-              <Link
-                key={c.label}
-                to={c.to}
-                className={c.primary ? 'btn-primary' : 'btn border border-white/25 text-white hover:bg-white/10'}
-              >
-                {c.primary ? <ArrowRight className="h-4 w-4" aria-hidden /> : <BarChart3 className="h-4 w-4" aria-hidden />}
-                {c.label}
+            {hero.ctas.map((c) => c.whatsapp ? (
+              <a key={c.label} href={whatsappLink(c.whatsapp)} target="_blank" rel="noopener noreferrer" className="btn border border-white/25 text-white hover:bg-white/10">
+                <MessageCircle className="h-4 w-4" aria-hidden /> {c.label}
+              </a>
+            ) : (
+              <Link key={c.label} to={c.to} className="btn-primary">
+                <ArrowRight className="h-4 w-4" aria-hidden /> {c.label}
               </Link>
             ))}
           </div>
+
+          {/* first-screen product links (keyword anchor text) */}
+          <nav aria-label="Our products" className="mt-6">
+            <ul className="flex flex-wrap gap-2">
+              {hero.productLinks.map((p) => (
+                <li key={p.to}>
+                  <Link to={p.to} className="inline-flex min-h-[44px] items-center gap-1 rounded-full border border-white/20 bg-white/5 px-4 text-sm font-medium text-white/90 transition-colors hover:border-accent hover:text-white">
+                    {p.label} <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
         </div>
       </div>
@@ -138,13 +151,14 @@ export default function Hero() {
         >
           {/* grey panel background, extended past the left viewport edge for a full-bleed look */}
           <div className="absolute inset-y-0 left-[-100vw] right-[-100vw] bg-[#262A31]/95 backdrop-blur-sm sm:right-0" aria-hidden />
+          <h2 className="relative col-span-full px-6 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-white/60 md:pt-5">{hero.bandHeading}</h2>
           {hero.serviceBand.map((s) => (
             <div key={s.title} className="relative px-6 py-4 md:px-6 md:py-7">
               {/* short, vertically-centred leading divider before every column (incl. the first) */}
               <span aria-hidden className="absolute left-0 top-1/2 hidden h-[58%] w-px -translate-y-1/2 bg-white/15 sm:block" />
-              <h2 className="text-xl font-semibold leading-tight text-white md:text-2xl">
-                {s.title.replaceAll('-', '‑')}
-              </h2>
+              <h3 className="text-xl font-semibold leading-tight text-white md:text-2xl">
+                <Link to={s.to} className="hover:text-accent">{s.title.replaceAll('-', '‑')}</Link>
+              </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/70">{s.text}</p>
             </div>
           ))}

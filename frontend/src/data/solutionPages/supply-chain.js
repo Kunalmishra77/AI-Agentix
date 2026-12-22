@@ -5,8 +5,8 @@ export default {
   slug: 'supply-chain',
   heroImage: '/images/hero-supply-chain.webp',
   meta: {
-    title: 'Supply Chain Automation — AGENTiX',
-    description: 'AI-powered demand forecasting, inventory management, vendor automation, and logistics optimization. Stop firefighting and start anticipating.',
+    title: 'Supply Chain Automation for Businesses in India | AGENTiX',
+    description: 'Demand forecasts, stock alerts, vendor follow-ups and dispatch updates with AI agents and custom software. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'Supply Chain',

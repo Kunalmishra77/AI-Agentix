@@ -6,8 +6,8 @@ export default {
   slug: 'manufacturing',
   heroImage: '/images/hero-ind-manufacturing.webp',
   meta: {
-    title: 'AI for Manufacturing — AGENTiX',
-    description: 'Predictive maintenance, quality vision systems, and production AI that reduce downtime, improve quality, and cut operational costs across your factory floor.',
+    title: 'AI & Software for Manufacturing in India | AGENTiX',
+    description: 'Maintenance alerts, quality checks, production reports and dealer follow-ups with AI agents and custom software. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'AI for Manufacturing',

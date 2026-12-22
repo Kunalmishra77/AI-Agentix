@@ -5,8 +5,8 @@ export default {
   slug: 'hospitality',
   heroImage: '/images/hero-ind-hospitality.webp',
   meta: {
-    title: 'AI for Hospitality — AGENTiX',
-    description: 'Automate reservations, personalize guest experiences, and optimize revenue — so your team can focus on delivering exceptional service.',
+    title: 'AI & Software for Hospitality in India | AGENTiX',
+    description: 'Handle booking enquiries, guest messages and follow-ups on WhatsApp with AI agents and CRM. By AGENTiX, Dwarka, Delhi. Book a free demo.',
   },
   hero: {
     eyebrow: 'AI for Hospitality',
@@ -80,9 +80,26 @@ export default {
       { tag: 'CitiStay Hotel Chain', stat: '₹2.4M saved annually', text: 'Automated housekeeping scheduling and reservation management across 12 properties reduced labor costs by 22%.', meta: '₹2.4M/year saved' },
     ],
   },
+  story: {
+    heading: 'How AGENTiX helps hotels, guest houses and restaurants',
+    blocks: [
+      { h3: 'The problem we see', text: 'Booking enquiries arrive at night and on weekends, when the front desk is busy or closed. Calls are missed while staff check in a guest, and WhatsApp messages about room types, rates and availability wait until someone is free. Many guests book with whoever replies first. Enquiries that are answered are often not followed up, so a guest who asked about dates next month never hears back.' },
+      { h3: 'What we set up', bullets: [
+        'An AI receptionist for calls: an [AI voice agent](/software/ai-voice-agent) answers calls in Hindi and English when the desk is busy, takes the guest\'s dates and details and passes booking requests to your team.',
+        'WhatsApp replies for rooms and rates: a [WhatsApp AI agent](/software/whatsapp-ai-agent) answers common questions about room types, rates, check-in time and location from the details you approve.',
+        'Follow-up reminders: every enquiry goes into a [WhatsApp CRM](/software/crm), and the team is reminded to follow up with guests who have not confirmed.',
+      ] },
+      { h3: 'How we start', text: 'We begin with a free consultation. You share your room types, rates, policies and the questions guests ask most often. We set up the replies and call flow, your team checks them, and only then do they go live. You can change the rates and answers whenever they change.' },
+      { h3: 'Who it does not suit', text: 'If you need a new property management system or channel manager, this is not a replacement for one. We work alongside the tools you already use and focus on enquiries, calls and follow-ups. A very small property with only a few enquiries a week may not need this yet.' },
+      { h3: 'Talk to us', text: 'Our office is in [Sector 5, Dwarka, New Delhi](/locations/dwarka). Tell us how bookings come in today and we will show you what can be answered automatically. [Contact AGENTiX](/contact) or [book a free demo](/book-a-demo).' },
+    ],
+  },
   faq: {
     heading: 'Hospitality AI — Questions Answered',
     items: [
+      { q: 'Can the AI answer booking calls at night?', a: 'Yes. The AI voice agent can answer calls when the desk is busy or closed, take the guest\'s dates and details and pass the booking request to your team.' },
+      { q: 'Will the AI confirm bookings by itself?', a: 'Only if you want it to. By default it collects the details and your team confirms the booking, so rates and availability stay in your control.' },
+      { q: 'Does this replace our booking software?', a: 'No. It works alongside your existing booking or property management software and handles enquiries, calls and follow-ups.' },
       { q: 'Does the AI work with our existing PMS (Property Management System)?', a: 'Yes. We integrate with Opera, Cloudbeds, Mews, RMS, and 30+ other PMS platforms via API. No replacement needed.' },
       { q: 'Can the concierge AI handle special requests and complaints?', a: 'Yes. The AI handles routine requests autonomously and escalates complex issues to human staff with full context, guest history, and suggested resolutions.' },
       { q: 'How does revenue management AI compare to manual pricing?', a: 'Hotels using our dynamic pricing see 18-35% RevPAR improvement vs. manual rate setting, based on competitor analysis and demand forecasting across 200+ signals.' },

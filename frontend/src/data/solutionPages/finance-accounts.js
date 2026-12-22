@@ -6,8 +6,8 @@ export default {
   slug: 'finance-accounts',
   heroImage: '/images/hero-finance-accounts.webp',
   meta: {
-    title: 'Finance & Accounts Automation — AGENTiX',
-    description: 'Automate invoicing, expense management, GST compliance, and financial reporting. Eliminate 85% of manual finance work while staying audit-ready.',
+    title: 'Finance Automation for Businesses in India | AGENTiX',
+    description: 'Automate invoicing, payment reminders, expense entries and GST reports, with your team reviewing every step. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
     eyebrow: 'Finance & Accounts',

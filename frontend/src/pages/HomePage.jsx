@@ -1,4 +1,5 @@
 import Seo from '../components/common/Seo'
+import { softwareApplicationJsonLd } from '../lib/seo'
 import { meta, faqs as homeFaqs } from '../data/home'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
@@ -21,7 +22,7 @@ import { OurSoftware, OfficeAndFaqs } from '../components/home/HomeSeoSections'
 export default function HomePage() {
   return (
     <>
-      <Seo title={meta.title} description={meta.description} org faqs={homeFaqs} />
+      <Seo title={meta.title} description={meta.description} org faqs={homeFaqs} jsonLd={softwareApplicationJsonLd()} />
       <ScrollProgress />
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">

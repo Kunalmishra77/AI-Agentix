@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Linkedin, Instagram, Facebook, Twitter, MessageCircle, Mail, Phone, MapPin, Clock } from 'lucide-react'
+import { MessageCircle, Mail, Phone, MapPin, Clock, LifeBuoy, Navigation } from 'lucide-react'
 import {
   SiOpenai, SiAnthropic, SiClaude, SiGooglegemini, SiMeta, SiPerplexity, SiHuggingface,
   SiMistralai, SiNvidia, SiLangchain, SiN8N, SiZapier, SiMake, SiSlack, SiHubspot,
@@ -12,8 +12,9 @@ import { submitLead, trackLead, isEmail } from '../../lib/leads'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import { analyticsEnabled, CONSENT_EVENT } from '../../lib/analytics'
 import Logo from './Logo'
+import useMounted from '../../lib/useMounted'
+import SocialLinks from '../common/SocialLinks'
 
-const SOCIAL_ICONS = { LinkedIn: Linkedin, Instagram, Facebook, Twitter, WhatsApp: MessageCircle }
 
 // Footer "Powered by" marquee — logo + name, shown in monochrome (B&W).
 const FOOTER_PLATFORMS = [
@@ -56,9 +57,10 @@ export default function SiteFooter() {
       setBusy(false)
     }
   }
-  // Two identical halves, each repeated wide enough for a seamless -50% loop on ultra-wide.
-  const half = [...FOOTER_PLATFORMS, ...FOOTER_PLATFORMS]
-  const marqueeRow = [...half, ...half]
+  // The logo list is in the HTML once (SEO: no repeated strip). After hydration it is copied
+  // 4x for the seamless -50% loop; the copies are aria-hidden.
+  const mounted = useMounted()
+  const marqueeRow = mounted ? [0, 1, 2, 3].flatMap((c) => FOOTER_PLATFORMS.map((p) => ({ ...p, copy: c }))) : FOOTER_PLATFORMS.map((p) => ({ ...p, copy: 0 }))
 
   return (
     <footer className="border-t border-line bg-surface-alt text-body">
@@ -67,8 +69,8 @@ export default function SiteFooter() {
         <p className="container-x mb-6 text-center text-eyebrow uppercase text-body-soft">{footer.partnersCaption}</p>
         <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div className="flex w-max items-center gap-10 pr-10 will-change-transform animate-marquee-slow group-hover:[animation-play-state:paused]">
-            {marqueeRow.map(({ name, Icon }, i) => (
-              <span key={`${name}-${i}`} className="flex shrink-0 items-center gap-2.5">
+            {marqueeRow.map(({ name, Icon, copy }) => (
+              <span key={`${name}-${copy}`} aria-hidden={copy > 0 || undefined} className="flex shrink-0 items-center gap-2.5">
                 <Icon className="h-5 w-5 text-accent" aria-hidden />
                 <span className="whitespace-nowrap text-base font-semibold text-heading/80">{name}</span>
               </span>
@@ -83,23 +85,7 @@ export default function SiteFooter() {
         <div className="min-w-0">
           <Logo dark={false} />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-body">{footer.brandBlurb}</p>
-          <div className="mt-6 flex gap-3">
-            {footer.socials.map((s) => {
-              const Icon = SOCIAL_ICONS[s.label] || MessageCircle
-              return (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-body transition-colors hover:border-accent hover:bg-accent hover:text-white"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              )
-            })}
-          </div>
+          <SocialLinks withWhatsApp className="mt-6" />
         </div>
 
         {/* link cols */}
@@ -148,10 +134,12 @@ export default function SiteFooter() {
 
           <h4 className="mt-8 text-sm font-bold text-heading">{footer.contact.title}</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-body">
-            <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 text-accent" /><a href={`mailto:${footer.contact.email}`} className="hover:text-accent">{footer.contact.email}</a></li>
+            <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden /><span>Sales: <a href={`mailto:${footer.contact.email}`} className="break-all hover:text-accent">{footer.contact.email}</a></span></li>
+            <li className="flex items-center gap-2.5"><LifeBuoy className="h-4 w-4 shrink-0 text-accent" aria-hidden /><span>Support: <a href={`mailto:${footer.contact.supportEmail}`} className="break-all hover:text-accent">{footer.contact.supportEmail}</a></span></li>
             <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-accent" /><a href={footer.contact.phoneHref} className="hover:text-accent">{footer.contact.phone}</a></li>
             <li className="flex items-center gap-2.5"><MessageCircle className="h-4 w-4 text-accent" aria-hidden /><a href={footer.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-accent">WhatsApp {footer.contact.whatsappDisplay}</a></li>
             <li className="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><a href={footer.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent"><address className="not-italic">AGENTiX (Santure AI Private Limited), {footer.contact.address}</address></a></li>
+            <li className="flex items-center gap-2.5"><Navigation className="h-4 w-4 shrink-0 text-accent" aria-hidden /><a href={footer.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-accent">Find us on Google Maps</a></li>
             <li className="flex items-start gap-2.5"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><span>{footer.contact.hours}</span></li>
           </ul>
         </div>

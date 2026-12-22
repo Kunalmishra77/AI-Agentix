@@ -1,9 +1,9 @@
 // About page content — verbatim from content-archive/pages/about.md.
 
 export const meta = {
-  title: 'About AGENTiX | Software Company in Dwarka',
+  title: 'About AGENTiX | Software and AI Company, Dwarka Delhi',
   description:
-    'Meet the team behind AGENTiX, a software and AI company in Dwarka, New Delhi, serving businesses across India.',
+    'AGENTiX (Santure AI Private Limited) builds CRM, WhatsApp AI agents, AI voice agents and custom software for Indian businesses. Office in Dwarka, New Delhi.',
 }
 
 export const hero = {
@@ -41,7 +41,7 @@ export const mission = {
     'WhatsApp-first approach',
     'Hindi & regional language AI',
     'Tally, Razorpay, Zoho integrations',
-    'India-specific compliance (GST, PDPA)',
+    'India-specific compliance (GST, DPDP Act)',
   ],
   targets: {
     title: "Where We're Headed — 2026 Targets",

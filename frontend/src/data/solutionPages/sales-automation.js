@@ -5,8 +5,8 @@ export default {
   slug: 'sales-automation',
   heroImage: '/images/hero-sales-automation.webp',
   meta: {
-    title: 'Sales Automation — AGENTiX',
-    description: 'Qualify every lead in 90 seconds, automate multi-channel outreach, and close 3x more deals with AI-powered sales automation.',
+    title: 'Sales Automation Software with AI Agents | AGENTiX',
+    description: 'Capture leads, qualify them on WhatsApp and call, and never miss a follow-up. Sales automation by AGENTiX, Dwarka, Delhi. Book a free demo.',
   },
   hero: {
     eyebrow: 'Sales Automation',

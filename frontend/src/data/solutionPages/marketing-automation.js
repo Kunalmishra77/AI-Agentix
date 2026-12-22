@@ -5,8 +5,8 @@ export default {
   slug: 'marketing-automation',
   heroImage: '/images/hero-marketing-automation.webp',
   meta: {
-    title: 'Marketing Automation — AGENTiX',
-    description: 'Content, campaigns, lead nurturing, and analytics — all running on autopilot. 6x your marketing output with AI-powered automation.',
+    title: 'Marketing Automation for Businesses in India | AGENTiX',
+    description: 'Plan content, run campaigns, nurture leads on WhatsApp and email, and track results in one place. By AGENTiX, Dwarka, Delhi. Book a demo.',
   },
   hero: {
     eyebrow: 'Marketing Automation',

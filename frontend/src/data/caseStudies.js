@@ -2,8 +2,8 @@
 // Results-first design: NO photos ("just documented results"), so cards are data-driven.
 
 export const meta = {
-  title: 'Case Studies — AGENTiX',
-  description: 'Real results from real businesses. See how AGENTiX automated operations across healthcare, education, real estate, e-commerce, logistics, hospitality, and manufacturing.',
+  title: 'Case Studies: AI and CRM Projects | AGENTiX',
+  description: 'Read how AGENTiX helped businesses with WhatsApp CRM, AI agents and custom software. Real project stories from Delhi NCR teams.',
 }
 
 export const hero = {

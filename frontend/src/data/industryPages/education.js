@@ -5,8 +5,8 @@ export default {
   slug: 'education',
   heroImage: '/images/hero-ind-education.webp',
   meta: {
-    title: 'AI for Education — AGENTiX',
-    description: 'From admissions to alumni engagement, AGENTiX automates every touchpoint so educators can focus on what matters — inspiring students.',
+    title: 'AI & Software for Education in India | AGENTiX',
+    description: 'Admission enquiries, parent updates and fee reminders on WhatsApp with AI agents and CRM. By AGENTiX, Dwarka, Delhi. Book a free demo.',
   },
   hero: {
     eyebrow: 'AI for Education',

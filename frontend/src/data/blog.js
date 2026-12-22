@@ -71,8 +71,8 @@ export const getBlogPost = (slug) => (Object.prototype.hasOwnProperty.call(BLOG_
 export const blogIndex = {
   path: '/blog',
   meta: {
-    title: 'Blog | AGENTiX',
-    description: 'Practical guides for Indian businesses on CRM, AI agents and custom software, from the AGENTiX team in Dwarka, New Delhi.',
+    title: 'AGENTiX Blog: WhatsApp CRM and AI Guides',
+    description: 'Practical guides on WhatsApp CRM, AI agents and automation for Indian businesses, from the AGENTiX team in Dwarka, Delhi.',
   },
   h1: 'AGENTiX Blog',
   intro: 'Practical guides on leads, follow-ups, CRM, AI agents and custom software for Indian businesses.',

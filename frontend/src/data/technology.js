@@ -3,8 +3,8 @@
 //  no mock/telemetry data. The 8 agents are shown as an honest fleet roster.)
 
 export const meta = {
-  title: 'Technology — AGENTiX',
-  description: 'The AI stack behind AGENTiX — agentic AI, RAG pipelines, voice agents, and 200+ integrations, with India hosting available.',
+  title: 'AI Agents and Technology Stack | AGENTiX',
+  description: 'See the AI agents AGENTiX builds: sales, support, analytics, content, voice, HR, finance and document agents for Indian businesses.',
 }
 
 export const hero = {

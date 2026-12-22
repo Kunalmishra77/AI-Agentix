@@ -18,6 +18,18 @@ const SLUG = {
   document: 'document-agent',
 }
 
+// key -> search title/description (marketing DEV-CONTENT C1b, 22 Dec 2026)
+const META = {
+  sales: ['AI Sales Agent: Lead Qualification | AGENTiX', 'An AI sales agent that qualifies leads, follows up on WhatsApp and call, and hands serious buyers to your team. Book a free demo with AGENTiX.'],
+  support: ['AI Support Agent for Customer Tickets | AGENTiX', 'An AI support agent that answers common questions, resolves tickets and escalates hard cases to your team. By AGENTiX, Dwarka, Delhi.'],
+  analytics: ['AI Analytics Agent for Business Data | AGENTiX', 'An AI analytics agent that watches your business data, flags unusual changes and helps with forecasts. By AGENTiX, Dwarka, Delhi.'],
+  content: ['AI Content Agent: Research and Writing | AGENTiX', 'An AI content agent that helps with research, drafts and publishing so your team spends time on review, not blank pages. By AGENTiX.'],
+  voice: ['AI Voice Agent for Calls in Hindi & English | AGENTiX', 'An AI voice agent that answers and makes calls in Hindi and English, books appointments and passes leads to your team. By AGENTiX, Delhi.'],
+  hr: ['AI HR Agent for Hiring and Onboarding | AGENTiX', 'An AI HR agent that helps screen candidates, schedule interviews and handle onboarding steps. By AGENTiX, Dwarka, Delhi. Book a free demo.'],
+  finance: ['AI Finance Agent: Invoicing and GST | AGENTiX', 'An AI finance agent that helps with invoicing, payment reminders and reconciliation for Indian businesses. By AGENTiX, Dwarka, Delhi.'],
+  document: ['AI Document Agent for Contracts | AGENTiX', 'An AI document agent that reads contracts and business documents, pulls out key details and flags items for your review. By AGENTiX.'],
+}
+
 // key -> hero background image (from the latest Agentix designer set)
 const IMAGE = {
   sales: '/images/sales-agent.webp',
@@ -242,8 +254,8 @@ const REGISTRY = fleet.items.reduce((acc, base) => {
     flow: base.flow,
     tech: base.tech,
     meta: {
-      title: `${base.name}: ${base.role} — AGENTiX`,
-      description: `${base.name}: ${base.desc}`,
+      title: META[base.key]?.[0] || `${base.name}: ${base.role} | AGENTiX`,
+      description: META[base.key]?.[1] || `${base.name}: ${base.desc}`,
     },
     ...extra,
   }
