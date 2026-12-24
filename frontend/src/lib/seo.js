@@ -164,6 +164,7 @@ export function blogPostingJsonLd(post) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${canonicalUrl(post.path)}#post`,
     headline: post.title,
     description: post.description,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl(post.path) },
@@ -171,6 +172,7 @@ export function blogPostingJsonLd(post) {
     image: img.startsWith('http') ? img : SITE_URL + img,
     datePublished: post.datePublished,
     dateModified: post.dateModified || post.datePublished,
+    inLanguage: 'en-IN',
     author: { '@type': 'Organization', name: post.author || 'AGENTiX Team', url: `${SITE_URL}/` },
     publisher: { '@id': ORG_ID },
   }
