@@ -159,7 +159,6 @@ export const solutions = {
   eyebrow: 'Solutions',
   heading: 'Built for Every Business Function',
   // each tab links to the page that covers it (AGX-016)
-  linkLabel: 'Explore this solution',
   items: [
     { name: 'AI Sales Agent', to: '/solutions/sales-automation', image: '/images/sales-agent.webp', tagline: 'Never Miss a Lead Again',
       text: 'An AI agent that qualifies inbound leads, scores them by intent, routes to the right rep, and follows up automatically within minutes — not hours.',
@@ -333,8 +332,6 @@ export const office = {
   links: [
     { label: 'Dwarka', to: '/locations/dwarka' },
     { label: 'West Delhi', to: '/locations/west-delhi' },
-    { label: 'Gurugram', to: '/locations/gurugram' },
-    { label: 'Noida', to: '/locations/noida' },
     { label: 'Read the blog', to: '/blog' },
   ],
 }

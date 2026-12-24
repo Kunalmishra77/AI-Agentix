@@ -67,7 +67,7 @@ const SolutionCard = forwardRef(function SolutionCard({ s }, ref) {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {detail && (
             <Link to={detail} className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-heading">
-              Learn more<span className="sr-only"> about {s.name}</span>
+              Explore {s.name}
               <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" aria-hidden />
             </Link>
           )}

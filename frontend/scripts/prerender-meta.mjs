@@ -7,7 +7,7 @@
 //   * JSON-LD (Organization, Service, BreadcrumbList, FAQPage, BlogPosting - see <Seo>)
 // The browser then hydrates it (src/main.jsx). Also writes:
 //   * dist/404.html          - real-404 flow (nginx error_page 404 /404.html); noindex
-//   * dist/thank-you, dist/book-a-demo, dist/book-a-demo/thank-you - noindex, NOT in sitemap
+//   * dist/thank-you, dist/book-a-demo, dist/book-a-demo/thank-you, locations marked noindex - noindex, NOT in sitemap
 //   * dist/sitemap.xml       - indexable routes only, with content-based <lastmod>
 //
 // lastmod: a page's lastmod changes only when its rendered content changes. Each route
@@ -34,11 +34,12 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false },
   ssr: { noExternal: ['react-helmet-async'] },
 })
-let seo, server, landing
+let seo, server, landing, locations
 try {
   seo = await vite.ssrLoadModule('/src/lib/seo.js')
   server = await vite.ssrLoadModule('/src/entry-server.jsx')
   landing = await vite.ssrLoadModule('/src/data/landing.js')
+  locations = await vite.ssrLoadModule('/src/data/locationPages.js')
 
   const { SITE_URL, canonicalUrl, indexableRoutes } = seo
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -115,7 +116,8 @@ try {
     + '\n</urlset>\n')
 
   // ---- noindex routes (rendered, never in the sitemap) ----------------------------------------
-  const noindexRoutes = ['/thank-you', landing.LP_PATH, landing.LP_THANKS]
+  const noindexLocations = Object.values(locations.LOCATION_PAGES).filter((p) => p.noindex).map((p) => p.path)
+  const noindexRoutes = ['/thank-you', landing.LP_PATH, landing.LP_THANKS, ...noindexLocations]
   for (const route of noindexRoutes) writeRoute(route, (await renderRoute(route, { clientOnly: route.startsWith(landing.LP_PATH) })).html)
 
   // 404.html: nginx serves it with a real 404 status for unknown URLs; the SPA hydrates the 404 page.

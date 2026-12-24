@@ -11,6 +11,7 @@ import ContactQuickForm from '../components/contact/ContactQuickForm'
 import ContactLocation from '../components/contact/ContactLocation'
 import ContactFaq from '../components/contact/ContactFaq'
 import ContactCta from '../components/contact/ContactCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function ContactPage() {
   return (
@@ -18,7 +19,8 @@ export default function ContactPage() {
       <Seo title={meta.title} description={meta.description} org faqs={faq.items} />
       <ScrollProgress />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={meta.title} />
         <ContactHero />
         <Section tone="white">
           <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-10 [&>*]:min-w-0">

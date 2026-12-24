@@ -4,6 +4,7 @@ import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
 import { testimonialsSection } from '../../data/home'
 import { cn } from '../../lib/cn'
+import useMounted from '../../lib/useMounted'
 
 function Card({ t, hidden }) {
   return (
@@ -30,7 +31,9 @@ function Card({ t, hidden }) {
 // AGX-022: the scrolling row pauses on hover and keyboard focus and has a visible
 // pause button; the global reduced-motion CSS rule stops it entirely.
 function Row({ items, direction = 'left', speed = 'animate-marquee-slow', paused }) {
-  const doubled = [...items, ...items]
+  // In the HTML once (keeps the home page HTML small); doubled after hydration for the loop.
+  const mounted = useMounted()
+  const doubled = mounted ? [...items, ...items] : items
   return (
     <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
       <div

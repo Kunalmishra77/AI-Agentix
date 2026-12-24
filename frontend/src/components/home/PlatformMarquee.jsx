@@ -27,7 +27,9 @@ const LOGOS = [
   { name: 'HubSpot', Icon: SiHubspot, color: '#FF7A59' },
 ]
 
-function LogoItem({ name, Icon, color, hidden }) {
+// Brand SVGs are drawn after hydration only (same-size placeholder in the HTML, name kept as
+// aria-label): they were ~22 KB of the home page HTML (DEV-PENDING A5).
+function LogoItem({ name, Icon, color, hidden, mounted }) {
   return (
     <span
       aria-hidden={hidden || undefined}
@@ -35,7 +37,9 @@ function LogoItem({ name, Icon, color, hidden }) {
       style={{ color }}
       className="flex shrink-0 items-center transition-transform duration-300 hover:scale-110"
     >
-      <Icon aria-label={name} className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+      {mounted
+        ? <Icon aria-label={name} className="h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+        : <span role="img" aria-label={name} className="block h-6 w-6 sm:h-7 sm:w-7 md:h-8 md:w-8" />}
     </span>
   )
 }
@@ -57,7 +61,7 @@ export default function PlatformMarquee() {
         <div className="group relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
           <div className="flex w-max items-center gap-10 pr-10 will-change-transform animate-marquee-slow group-hover:[animation-play-state:paused] sm:gap-12 sm:pr-12">
             {row.map(({ copy, ...logo }) => (
-              <LogoItem key={`${logo.name}-${copy}`} hidden={copy > 0} {...logo} />
+              <LogoItem key={`${logo.name}-${copy}`} hidden={copy > 0} mounted={mounted} {...logo} />
             ))}
           </div>
         </div>

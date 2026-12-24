@@ -14,6 +14,7 @@ import AgentIntegrations from '../components/agent-detail/AgentIntegrations'
 import AgentFaq from '../components/agent-detail/AgentFaq'
 import AgentFleetNav from '../components/agent-detail/AgentFleetNav'
 import AgentCta from '../components/agent-detail/AgentCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function AgentDetailPage() {
   const { slug } = useParams()
@@ -30,7 +31,8 @@ export default function AgentDetailPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={agent.meta.title} />
         {/* Tone rhythm: only the hero is dark, everything else alternates white/alt. */}
         <AgentHero agent={agent} index={index} total={agentIndex.length} />
         <AgentPipeline agent={agent} />

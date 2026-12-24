@@ -10,6 +10,7 @@ import SolutionsDemo from '../components/solutions/SolutionsDemo'
 import SolutionsProcess from '../components/solutions/SolutionsProcess'
 import SolutionsCompare from '../components/solutions/SolutionsCompare'
 import SolutionsFinalCta from '../components/solutions/SolutionsFinalCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function SolutionsPage() {
   return (
@@ -18,7 +19,8 @@ export default function SolutionsPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={meta.title} />
         <SolutionsHero />
         <SolutionsCatalog />
         <SolutionsDemo />

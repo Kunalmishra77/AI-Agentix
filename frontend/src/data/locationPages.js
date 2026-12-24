@@ -47,6 +47,8 @@ export const LOCATION_PAGES = {
   gurugram: {
     slug: 'gurugram',
     name: 'Gurugram',
+    // P1-4 (23 Dec 2026): no unique local content yet -> noindex, out of the sitemap and internal link lists.
+    noindex: true,
     meta: {
       title: 'Custom Software & CRM in Gurugram | AGENTiX',
       description: 'Custom software, sales CRM and process automation for offices and manufacturers in Gurugram. Served from our Dwarka office.',
@@ -58,6 +60,7 @@ export const LOCATION_PAGES = {
   noida: {
     slug: 'noida',
     name: 'Noida',
+    noindex: true,
     meta: {
       title: 'Software Development & Automation for Noida | AGENTiX',
       description: 'Business automation, CRM and AI agents for IT, education and manufacturing businesses in Noida. Served from Delhi.',

@@ -5,6 +5,7 @@ import SiteNav from '../layout/SiteNav'
 import SiteFooter from '../layout/SiteFooter'
 import ScrollProgress from '../common/ScrollProgress'
 import Section from '../common/Section'
+import HeroBreadcrumb from '../common/HeroBreadcrumb'
 
 const jump = (i) => (e) => {
   e.preventDefault()
@@ -17,7 +18,8 @@ export default function LegalLayout({ data }) {
       <Seo title={data.meta.title} description={data.meta.description} />
       <ScrollProgress />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={data.meta.title} />
         {/* hero */}
         <section className="relative overflow-hidden bg-ink pt-32 pb-14 text-white md:pt-36 md:pb-16">
           <div className="absolute inset-0" aria-hidden>

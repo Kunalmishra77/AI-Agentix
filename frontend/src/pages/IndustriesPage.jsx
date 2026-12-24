@@ -9,6 +9,7 @@ import ScrollToHash from '../components/common/ScrollToHash'
 import Section from '../components/common/Section'
 import IndustryCta from '../components/industry-detail/IndustryCta'
 import { meta, hero, items, cta } from '../data/industries'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 const ICONS = {
   health: Stethoscope,
@@ -27,7 +28,8 @@ export default function IndustriesPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={meta.title} />
         {/* hero */}
         <section className="relative flex min-h-[560px] items-center overflow-hidden bg-ink pt-28 pb-16 text-white">
           <div className="absolute inset-0" aria-hidden>

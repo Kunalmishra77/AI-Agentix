@@ -170,7 +170,6 @@ export const footer = {
     ]},
     { title: 'Locations', links: [
       { label: 'Dwarka', to: '/locations/dwarka' }, { label: 'West Delhi', to: '/locations/west-delhi' },
-      { label: 'Gurugram', to: '/locations/gurugram' }, { label: 'Noida', to: '/locations/noida' },
       { label: 'Blog', to: '/blog' }, { label: 'Free Google Business Profile Report', to: '/free-google-business-profile-report' },
     ]},
     // AGX-016: every item links to its own detail page

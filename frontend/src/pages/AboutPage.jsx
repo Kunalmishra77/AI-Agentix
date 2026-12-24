@@ -12,6 +12,7 @@ import AboutLeadership from '../components/about/AboutLeadership'
 import AboutDifferent from '../components/about/AboutDifferent'
 import AboutCompare from '../components/about/AboutCompare'
 import AboutFinalCta from '../components/about/AboutFinalCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function AboutPage() {
   return (
@@ -20,7 +21,8 @@ export default function AboutPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={meta.title} />
         <AboutHero />
         <AboutMission />
         <AboutJourney />
