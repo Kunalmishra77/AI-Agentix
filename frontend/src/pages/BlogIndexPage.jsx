@@ -6,7 +6,8 @@ import { blogIndex, BLOG_LIST } from '../data/blog'
 import { SOFTWARE_LIST } from '../data/softwarePages'
 
 export default function BlogIndexPage() {
-  const posts = BLOG_LIST.map((p) => ({ label: p.h1, to: p.path, desc: p.meta.description }))
+  const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
+  const posts = BLOG_LIST.map((p) => ({ label: p.h1, to: p.path, desc: `${p.cardText || p.meta.description} · ${fmt(p.datePublished)}` }))
   return (
     <>
       <Seo title={blogIndex.meta.title} description={blogIndex.meta.description} />
