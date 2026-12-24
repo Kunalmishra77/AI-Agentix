@@ -16,6 +16,7 @@ import SolutionCompare from '../components/solution-detail/SolutionCompare'
 import SolutionResults from '../components/solution-detail/SolutionResults'
 import SolutionFaq from '../components/solution-detail/SolutionFaq'
 import SolutionCta from '../components/solution-detail/SolutionCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function SolutionDetailPage() {
   const { slug } = useParams()
@@ -30,7 +31,8 @@ export default function SolutionDetailPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={data.meta.title} />
         <SolutionHero hero={data.hero} image={data.heroImage} />
         {data.stats && <SolutionStats stats={data.stats} />}
         {data.capabilities && <SolutionCapabilities capabilities={data.capabilities} />}

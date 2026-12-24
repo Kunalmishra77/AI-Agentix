@@ -11,7 +11,7 @@ Config files: `deploy/nginx-recommended.conf` (server blocks) and `deploy/nginx-
 | MIME sniffing | `X-Content-Type-Options: nosniff` |
 | Clickjacking | `X-Frame-Options: DENY` and CSP `frame-ancestors 'none'` (the Maps embed is something WE frame, so this does not affect it) |
 | Referrer | `Referrer-Policy: strict-origin-when-cross-origin` |
-| CSP | `Content-Security-Policy-Report-Only` first. Allows self, Google Tag Manager, Google Analytics, Google Ads / DoubleClick, Google Maps embed (`frame-src https://www.google.com https://maps.google.com`). Fonts are self-hosted so Google Fonts is NOT allowed; YouTube is not needed. |
+| CSP | Enforced `Content-Security-Policy` (since 24 Dec 2026). Allows self, Google Tag Manager, Google Analytics, Google Ads / DoubleClick, Google Maps embed (`frame-src https://www.google.com https://maps.google.com`). Fonts are self-hosted so Google Fonts is NOT allowed; YouTube is not needed. |
 | Real 404 | `try_files $uri $uri/index.html =404;` plus `error_page 404 /404.html`. No SPA fallback to `/index.html`: the build prerenders an `index.html` for every route (`dist/<route>/index.html`), so unknown URLs get status 404 and the custom page. Trailing slashes get a 301 to the slash-less URL. |
 | Plain-text files | `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/.well-known/security.txt` are served with `text/plain; charset=utf-8` and `=404` if missing (never the homepage). `sitemap.xml` is `application/xml; charset=utf-8`. |
 | Compression | `gzip_static on` serves the `.gz` files made by `scripts/compress-dist.mjs`. Brotli: the build also writes `.br` files; uncomment `brotli_static on;` once `nginx -V` shows `ngx_brotli` (on Ubuntu: `sudo apt install libnginx-mod-http-brotli-static libnginx-mod-http-brotli-filter`). |
@@ -22,7 +22,7 @@ Config files: `deploy/nginx-recommended.conf` (server blocks) and `deploy/nginx-
 1. Deploy with the Report-Only header. Open Home, `/book-a-demo`, `/contact` (Maps), a software page and `/thank-you` with the browser console open; note every `[Report Only] Refused to ...` line.
 2. Ask the marketing team which tags live in GTM (container GTM-52VWQFQV). Add the hosts those tags need to `script-src`, `connect-src` and `img-src`.
 3. When the console is clean for a week, rename the header to `Content-Security-Policy` in the snippet and reload nginx.
-Known: `style-src` keeps `'unsafe-inline'` (React inline styles and the small critical-CSS block in `index.html`). Scripts need no `'unsafe-inline'`: the lead-widget loader is an external file (`/lead-widget/loader.js`).
+Done 24 Dec 2026: enforced. `script-src` needs `'unsafe-inline'` (GTM Custom HTML tags), `'unsafe-eval'` (GTM Custom JavaScript variables) and `https://www.gstatic.com` (Google Ads call tracking); without them the lead-source split and call tracking break. `style-src` keeps `'unsafe-inline'` (React inline styles and the critical-CSS block in `index.html`). Before publishing a GTM tag that calls a new host, add the host to the snippet.
 
 ## Test commands (after deploy)
 ```

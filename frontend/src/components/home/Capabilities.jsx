@@ -3,6 +3,7 @@ import Section from '../common/Section'
 import Reveal from '../common/Reveal'
 import { capabilities } from '../../data/home'
 import { cn } from '../../lib/cn'
+import useMounted from '../../lib/useMounted'
 
 const ICONS = [Bot, Workflow, PenTool, Mic, Calculator, BarChart3]
 
@@ -17,6 +18,9 @@ const CELL = [
 ]
 
 function Card({ c, Icon }) {
+  // The lg hover layer repeats the card text, so it is added after hydration only: the HTML
+  // (and crawlers) get the text once (DEV-PENDING A5, home HTML under 150 KB).
+  const mounted = useMounted()
   return (
     <article className="group relative h-full min-h-[220px] w-full overflow-hidden rounded-card border border-line bg-white transition-colors duration-300 hover:border-accent">
       {/* background image + light legibility overlay (default state; hidden under orange fill on hover) */}
@@ -40,11 +44,11 @@ function Card({ c, Icon }) {
       </div>
 
       {/* hover (lg): orange fill + description, same card bounds — no size change */}
-      <div className="absolute inset-0 hidden flex-col bg-accent p-7 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:flex">
+      {mounted && <div className="absolute inset-0 hidden flex-col bg-accent p-7 opacity-0 transition-opacity duration-300 group-hover:opacity-100 lg:flex">
         <p className="text-sm font-bold text-white">{c.tagline}</p>
         <p className="mt-2 text-sm leading-relaxed text-white/90">{c.text}</p>
         <span className="mt-auto w-fit rounded-pill bg-white px-3 py-1.5 text-xs font-semibold text-accent">{c.metric}</span>
-      </div>
+      </div>}
     </article>
   )
 }

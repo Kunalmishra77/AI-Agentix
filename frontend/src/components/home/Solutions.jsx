@@ -71,7 +71,7 @@ export default function Solutions() {
                   ))}
                 </ul>
                 <Link to={s.to} className="btn-ghost mt-6">
-                  {solutions.linkLabel}<span className="sr-only">: {s.name}</span>
+                  Explore {s.name}
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               </div>

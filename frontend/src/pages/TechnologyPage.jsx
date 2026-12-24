@@ -9,6 +9,7 @@ import TechStack from '../components/technology/TechStack'
 import TechIntegrations from '../components/technology/TechIntegrations'
 import TechSecurity from '../components/technology/TechSecurity'
 import TechCta from '../components/technology/TechCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function TechnologyPage() {
   return (
@@ -16,7 +17,8 @@ export default function TechnologyPage() {
       <Seo title={meta.title} description={meta.description} />
       <ScrollProgress />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={meta.title} />
         <TechHero />
         <TechAgents />
         <TechStack />

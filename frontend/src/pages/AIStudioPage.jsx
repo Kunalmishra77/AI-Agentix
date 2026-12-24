@@ -9,6 +9,7 @@ import AIStudioStats from '../components/ai-studio/AIStudioStats'
 import AIStudioCreate from '../components/ai-studio/AIStudioCreate'
 import AIStudioChannels from '../components/ai-studio/AIStudioChannels'
 import AIStudioCta from '../components/ai-studio/AIStudioCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function AIStudioPage() {
   return (
@@ -17,7 +18,8 @@ export default function AIStudioPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={meta.title} />
         <AIStudioHero />
         <AIStudioStats />
         <AIStudioCreate />

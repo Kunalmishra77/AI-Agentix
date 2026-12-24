@@ -71,7 +71,7 @@ export default function SiteFooter() {
           <div className="flex w-max items-center gap-10 pr-10 will-change-transform animate-marquee-slow group-hover:[animation-play-state:paused]">
             {marqueeRow.map(({ name, Icon, copy }) => (
               <span key={`${name}-${copy}`} aria-hidden={copy > 0 || undefined} className="flex shrink-0 items-center gap-2.5">
-                <Icon className="h-5 w-5 text-accent" aria-hidden />
+                {mounted ? <Icon className="h-5 w-5 text-accent" aria-hidden /> : <span className="block h-5 w-5" aria-hidden />}
                 <span className="whitespace-nowrap text-base font-semibold text-heading/80">{name}</span>
               </span>
             ))}

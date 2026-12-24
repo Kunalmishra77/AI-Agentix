@@ -86,7 +86,7 @@ export function LinkCards({ heading, intro, items, tone = 'alt', id }) {
               <span className="text-base font-bold text-heading group-hover:text-accent">{it.label}</span>
               {it.desc && <span className="mt-1.5 text-sm leading-relaxed text-body-soft">{it.desc}</span>}
               <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-accent">
-                Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                {it.cta || `Explore ${it.label}`} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
             </Link>
           </li>
@@ -101,5 +101,5 @@ export const softwareItems = (slugs) => slugs.map((s) => SOFTWARE_PAGES[s]).filt
   .map((p) => ({ label: p.name, to: p.path, desc: p.meta.description }))
 export const industryItems = (slugs) => slugs.map((s) => industriesMega.items.find((i) => i.to === `/industries/${s}`)).filter(Boolean)
   .map((i) => ({ label: i.label, to: i.to, desc: i.desc }))
-export const locationItems = (slugs) => slugs.map((s) => LOCATION_PAGES[s]).filter(Boolean)
+export const locationItems = (slugs) => slugs.map((s) => LOCATION_PAGES[s]).filter((p) => p && !p.noindex)
   .map((p) => ({ label: p.name, to: p.path, desc: p.meta.description }))

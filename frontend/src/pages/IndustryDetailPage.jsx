@@ -18,6 +18,7 @@ import SolutionProcess from '../components/solution-detail/SolutionProcess'
 import IndustryProof from '../components/industry-detail/IndustryProof'
 import IndustryFaq from '../components/industry-detail/IndustryFaq'
 import IndustryCta from '../components/industry-detail/IndustryCta'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
 export default function IndustryDetailPage() {
   const { slug } = useParams()
@@ -52,7 +53,8 @@ export default function IndustryDetailPage() {
       <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none">
+        <HeroBreadcrumb title={data.meta.title} />
         <IndustryHero hero={data.hero} image={data.heroImage} />
         {data.stats && <IndustryStats stats={data.stats} />}
         {rendered}

@@ -40,7 +40,7 @@ export function indexableRoutes() {
     page('/contact', contactMeta, '0.9'),
     page('/software', softwareIndex.meta, '0.8'),
     ...Object.entries(SOFTWARE_PAGES).map(([slug, d]) => page(`/software/${slug}`, d.meta, '0.9')),
-    ...Object.entries(LOCATION_PAGES).map(([slug, d]) => page(`/locations/${slug}`, d.meta, '0.7')),
+    ...Object.entries(LOCATION_PAGES).filter(([, d]) => !d.noindex).map(([slug, d]) => page(`/locations/${slug}`, d.meta, '0.7')),
     page(gbpReport.path, gbpReport.meta, '0.6'),
     page('/blog', blogIndex.meta, '0.6'),
     ...Object.entries(BLOG_POSTS).map(([slug, d]) => page(`/blog/${slug}`, d.meta, '0.6')),

@@ -18,7 +18,7 @@ export default function LocationPage() {
 
   return (
     <>
-      <Seo title={data.meta.title} description={data.meta.description} breadcrumb={data.breadcrumb} faqs={data.faqs} />
+      <Seo title={data.meta.title} description={data.meta.description} breadcrumb={data.breadcrumb} faqs={data.faqs} noindex={data.noindex} />
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
         <PageHero breadcrumb={data.breadcrumb} h1={data.h1}>
