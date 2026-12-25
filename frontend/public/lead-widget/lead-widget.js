@@ -2,8 +2,10 @@
  * Lead Widget: floating appointment form for Google Ads landing traffic.
  *
  * Behaviour (same as drshwetadiwan.com):
- *  - On the chosen pages the form pops open by itself, stays a few seconds, then minimises to an icon.
- *  - Clicking the icon (or any element with data-lead-open) opens the form again.
+ *  - On the chosen pages the form opens by itself once per browser session, only after the visitor has
+ *    scrolled past autoShowScroll of the page, on screens from autoShowMinWidth, and never while the
+ *    cookie banner, the assistant or the menu is open or a field is being filled in.
+ *  - Any element with data-lead-open (or the icon, when showToggle is on) opens the form.
  *  - Submit sends in the background to send-lead.php, then opens the thank-you page in a NEW TAB.
  *  - Validation and server errors show inside the form; no captcha (spam is blocked by a honeypot
  *    and a minimum fill time instead).
@@ -12,8 +14,8 @@
  * Set window.LeadWidgetConfig before this script loads (see README.md). Every key is optional.
  *
  * AGENTiX changes to the skill's kit: an unticked consent checkbox (DPDP Act 2023)
- * that must be ticked before submit (consentHtml / consentError). Everything else
- * is unchanged.
+ * that must be ticked before submit (consentHtml / consentError), visible field labels, and the
+ * scroll-based opening above. Submit, validation and tracking are the kit's own.
  */
 (function () {
   'use strict';
@@ -45,8 +47,10 @@
 
     autoShow: true,
     autoShowPages: ['/', '/index.php', '/index.html'], // [] = every page
-    autoShowDelay: 1200,                     // ms after page load before the form opens
-    autoShowStay: 3000,                      // ms it stays open before minimising (unless the visitor is using it)
+    autoShowScroll: 0.6,                     // share of the page to scroll before the form opens by itself
+    autoShowMinWidth: 768,                   // px; never opens by itself on narrower (or very short) screens
+    autoShowSessionKey: 'lw_popup',          // sessionStorage flag: shown once per session
+    showToggle: true,                        // the widget's own floating icon
 
     phonePattern: '^[6-9][0-9]{9}$',         // India 10-digit mobile; change for other countries
     phoneMaxLength: 10,
@@ -64,7 +68,6 @@
 
   var ICON_CALENDAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1Zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9Zm-4.3 2.3a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-1.4 0l-2-2a1 1 0 1 1 1.4-1.4l1.3 1.3 3.3-3.3a1 1 0 0 1 1.4 0Z"/></svg>';
   var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
@@ -179,21 +182,21 @@
     w.style.setProperty('--lw-side', cfg.sideOffset + 'px');
     w.innerHTML =
       '<div class="lw-panel" id="lwPanel" role="dialog" aria-labelledby="lwTitle" aria-hidden="true">' +
-        '<button type="button" class="lw-close" aria-label="Minimise form">' + ICON_CLOSE + '</button>' +
-        '<span class="lw-eyebrow">' + esc(cfg.eyebrow) + '</span>' +
+        '<button type="button" class="lw-close" aria-label="Close form">' + ICON_CLOSE + '</button>' +
+        (cfg.eyebrow ? '<span class="lw-eyebrow">' + esc(cfg.eyebrow) + '</span>' : '') +
         '<h3 class="lw-title" id="lwTitle">' + esc(cfg.title) + '</h3>' +
         '<p class="lw-text">' + esc(cfg.text) + '</p>' +
         '<form class="lw-form" action="' + esc(cfg.endpoint) + '" method="POST" novalidate>' +
           '<input type="hidden" name="form_source" value="popup">' +
           '<div class="lw-row">' +
-            '<input type="text" name="name" class="lw-input" placeholder="' + esc(cfg.namePlaceholder) + '" autocomplete="name" required>' +
-            '<input type="tel" name="phone" class="lw-input" maxlength="' + cfg.phoneMaxLength + '" inputmode="numeric" placeholder="' + esc(cfg.phonePlaceholder) + '" autocomplete="tel-national" required>' +
+            '<label class="lw-field"><span>' + esc(cfg.namePlaceholder) + '</span><input type="text" name="name" class="lw-input" autocomplete="name" required></label>' +
+            '<label class="lw-field"><span>' + esc(cfg.phonePlaceholder) + '</span><input type="tel" name="phone" class="lw-input" maxlength="' + cfg.phoneMaxLength + '" inputmode="numeric" autocomplete="tel-national" required></label>' +
           '</div>' +
-          (cfg.showEmail ? '<input type="email" name="email" class="lw-input" placeholder="' + esc(cfg.emailPlaceholder) + '" autocomplete="email">' : '') +
-          (cfg.showMessage ? '<textarea name="message" class="lw-input" rows="2" placeholder="' + esc(cfg.messagePlaceholder) + '"></textarea>' : '') +
+          (cfg.showEmail ? '<label class="lw-field"><span>' + esc(cfg.emailPlaceholder) + '</span><input type="email" name="email" class="lw-input" autocomplete="email"></label>' : '') +
+          (cfg.showMessage ? '<label class="lw-field"><span>' + esc(cfg.messagePlaceholder) + '</span><textarea name="message" class="lw-input" rows="2"></textarea></label>' : '') +
           (cfg.consentHtml ? '<label class="lw-consent"><input type="checkbox" name="consent" value="yes"><span>' + cfg.consentHtml + '</span></label>' : '') +
           '<p class="lw-error" role="alert" hidden></p>' +
-          '<button type="submit" class="lw-submit">' + esc(cfg.submitText) + ICON_ARROW + '</button>' +
+          '<button type="submit" class="lw-submit">' + esc(cfg.submitText) + '</button>' +
         '</form>' +
       '</div>' +
       '<button type="button" class="lw-toggle" aria-controls="lwPanel" aria-expanded="false" aria-label="' + esc(cfg.iconLabel) + '" title="' + esc(cfg.iconLabel) + '">' + ICON_CALENDAR + '</button>';
@@ -201,50 +204,66 @@
 
     var panel = w.querySelector('.lw-panel');
     var toggle = w.querySelector('.lw-toggle');
-    var autoTimer = null;
-    var engaged = false; // visitor is hovering or typing: never auto-minimise under them
+    var opener = null; // gets the focus back when the form closes
+    if (!cfg.showToggle) toggle.hidden = true;
 
-    function open() {
-      clearTimeout(autoTimer);
+    var shown = false; // also remembered here, for browsers that block sessionStorage
+    function seen(mark) {
+      if (mark) shown = true;
+      try {
+        if (mark) sessionStorage.setItem(cfg.autoShowSessionKey, '1');
+        return shown || sessionStorage.getItem(cfg.autoShowSessionKey) === '1';
+      } catch (err) { return shown; }
+    }
+    function open(byItself) {
+      seen(true);
       w.classList.add('is-open');
       panel.setAttribute('aria-hidden', 'false');
       toggle.setAttribute('aria-expanded', 'true');
+      // move the focus only when the visitor asked for the form
+      if (byItself !== true) {
+        opener = document.activeElement;
+        setTimeout(function () { w.querySelector('input[name=name]').focus({ preventScroll: true }); }, 60);
+      }
     }
     function minimise() {
-      clearTimeout(autoTimer);
+      var hadFocus = panel.contains(document.activeElement);
       w.classList.remove('is-open');
       panel.setAttribute('aria-hidden', 'true');
       toggle.setAttribute('aria-expanded', 'false');
-    }
-    function autoShow(showAfterMs, stayOpenMs) {
-      setTimeout(function () {
-        if (w.classList.contains('is-open')) return;
-        // never auto-open on phones: it covers the page, the cookie banner and the sticky action bar
-        if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) return;
-        open();
-        autoTimer = setTimeout(function () { if (!engaged) minimise(); }, stayOpenMs);
-      }, showAfterMs);
+      if (hadFocus && opener && opener.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
     }
 
     toggle.addEventListener('click', function () { w.classList.contains('is-open') ? minimise() : open(); });
     w.querySelector('.lw-close').addEventListener('click', minimise);
-    ['mouseenter', 'pointerdown', 'focusin', 'input', 'keydown'].forEach(function (evt) {
-      panel.addEventListener(evt, function () { engaged = true; clearTimeout(autoTimer); });
-    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && w.classList.contains('is-open')) minimise(); });
     document.addEventListener('click', function (e) {
-      var opener = e.target.closest && e.target.closest('[data-lead-open]');
-      if (opener) { e.preventDefault(); open(); }
+      var link = e.target.closest && e.target.closest('[data-lead-open]');
+      if (link) { e.preventDefault(); open(); }
     });
+
+    function mayAutoOpen() {
+      var path = location.pathname.replace(/\/+$/, '') || '/';
+      var pages = cfg.autoShowPages || [];
+      if (pages.length && !pages.some(function (p) { return (p.replace(/\/+$/, '') || '/') === path; })) return false;
+      if (window.innerWidth < cfg.autoShowMinWidth || window.innerHeight < 560) return false;
+      var b = document.body.classList;
+      if (b.contains('agx-consent-open') || b.contains('agx-drawer-open') || b.contains('agx-lp')) return false;
+      if (document.getElementById('agx-assistant-panel')) return false;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return false;
+      var room = document.documentElement.scrollHeight - window.innerHeight;
+      return room > 0 && window.scrollY / room >= cfg.autoShowScroll;
+    }
+    function onScroll() {
+      if (seen()) { window.removeEventListener('scroll', onScroll); return; }
+      if (mayAutoOpen()) open(true);
+    }
+    if (cfg.autoShow && !seen()) window.addEventListener('scroll', onScroll, { passive: true });
 
     wireForm(w.querySelector('.lw-form'), { errorBox: w.querySelector('.lw-error'), hideErrorBox: true, source: 'popup', onSuccess: minimise });
 
-    var path = location.pathname.replace(/\/+$/, '') || '/';
-    var pages = cfg.autoShowPages || [];
-    var onAutoPage = !pages.length || pages.some(function (p) { return (p.replace(/\/+$/, '') || '/') === path; });
-    if (cfg.autoShow && onAutoPage) autoShow(cfg.autoShowDelay, cfg.autoShowStay);
-
-    window.LeadWidget = { open: open, minimise: minimise, autoShow: autoShow };
+    window.LeadWidget = { open: open, minimise: minimise };
   }
 
   // ---------------------------------------------------------------- page forms

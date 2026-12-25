@@ -1,36 +1,29 @@
 import Seo from '../components/common/Seo'
-import { meta } from '../data/about'
+import { meta, finalCta } from '../data/about'
+import { whatsappLink } from '../data/site'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
-import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
-import AboutHero from '../components/about/AboutHero'
-import AboutMission from '../components/about/AboutMission'
-import AboutJourney from '../components/about/AboutJourney'
-import AboutValues from '../components/about/AboutValues'
-import AboutLeadership from '../components/about/AboutLeadership'
-import AboutDifferent from '../components/about/AboutDifferent'
-import AboutGlance from '../components/about/AboutGlance'
-import AboutFinalCta from '../components/about/AboutFinalCta'
 import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
+import Founders from '../components/about/Founders'
+import { Mission, Beliefs, Today, Checks, Glance } from '../components/about/AboutSections'
+import CompanyCta from '../components/about/CompanyCta'
 
 export default function AboutPage() {
   return (
     <>
       <Seo title={meta.title} description={meta.description} />
-      <ScrollProgress />
       <ScrollToHash />
-      <SiteNav />
+      <SiteNav tone="light" />
       <main id="main" tabIndex={-1} className="relative outline-none">
-        <HeroBreadcrumb title={meta.title} />
-        <AboutHero />
-        <AboutGlance />
-        <AboutMission />
-        <AboutJourney />
-        <AboutValues />
-        <AboutLeadership />
-        <AboutDifferent />
-        <AboutFinalCta />
+        <HeroBreadcrumb title={meta.title} tone="light" />
+        <Founders />
+        <Mission />
+        <Beliefs />
+        <Today />
+        <Checks />
+        <Glance />
+        <CompanyCta {...finalCta} tone="alt" wa={whatsappLink('Hi AGENTiX, I would like to discuss my business process.')} />
       </main>
       <SiteFooter />
     </>

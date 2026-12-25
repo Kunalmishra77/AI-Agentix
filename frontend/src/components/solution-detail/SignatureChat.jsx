@@ -1,171 +1,33 @@
-import { useState, useEffect, useRef } from 'react'
-import { m as motion, useInView } from 'framer-motion'
-import { Check, RotateCcw, Bot } from 'lucide-react'
-import SectionHeading from '../common/SectionHeading'
-import { cn } from '../../lib/cn'
+import { useState } from 'react'
+import { Check, RotateCcw } from 'lucide-react'
+import Section from '../common/Section'
+import { ChatScene, SceneStage } from '../scenes'
 
-/**
- * Animated conversation demo — the "signature" block for the AI Voice & Chat page.
- * Plays a scripted transcript (typing indicator + staggered bubbles), then checks
- * off the conversation outcomes. Data-driven via `signature.messages` / `.outcomes`.
- */
-export default function SignatureChat({ signature }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const total = signature.messages.length
-  const outcomeCount = signature.outcomes.length
-
-  const [shown, setShown] = useState(0)
-  const [typing, setTyping] = useState(false)
-  const [outcomes, setOutcomes] = useState(0)
-  const [playId, setPlayId] = useState(0)
-
-  const reduce =
-    typeof window !== 'undefined' && window.matchMedia
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false
-
-  useEffect(() => {
-    if (!inView) return
-    if (reduce) {
-      setShown(total)
-      setOutcomes(outcomeCount)
-      return
-    }
-    setShown(0)
-    setOutcomes(0)
-    setTyping(false)
-    const timers = []
-    let delay = 500
-    for (let i = 0; i < total; i++) {
-      const isAI = signature.messages[i].from === 'ai'
-      if (isAI) {
-        timers.push(setTimeout(() => setTyping(true), delay))
-        delay += 1000
-        timers.push(
-          setTimeout(() => {
-            setTyping(false)
-            setShown(i + 1)
-          }, delay),
-        )
-        delay += 500
-      } else {
-        timers.push(setTimeout(() => setShown(i + 1), delay))
-        delay += 1000
-      }
-    }
-    for (let k = 0; k < outcomeCount; k++) {
-      timers.push(setTimeout(() => setOutcomes(k + 1), delay))
-      delay += 550
-    }
-    return () => timers.forEach(clearTimeout)
-  }, [inView, playId, reduce, total, outcomeCount, signature.messages])
-
+/** Scripted handover: the chat plays once in view and again on Replay. signature = { heading, body, note, customer, messages, handover, outcomes } */
+export default function SignatureChat({ signature: s }) {
+  const [run, setRun] = useState(0)
   return (
-    <section ref={ref} className="relative overflow-hidden bg-accent-soft py-section">
-      <div className="pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" aria-hidden />
-      <div className="container-x relative">
-        <SectionHeading eyebrow={signature.eyebrow} heading={signature.heading} sub={signature.body} max="max-w-2xl" />
-
-        <div className="mt-12 grid items-stretch gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* chat window */}
-          <div className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card">
-            {/* header */}
-            <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-hover text-white">
-                  <Bot className="h-4 w-4" strokeWidth={2} />
-                </span>
-                <div>
-                  <div className="text-sm font-bold text-heading">{signature.agentName}</div>
-                  <div className="flex items-center gap-1.5 text-xs text-body-soft">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    {signature.status}
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={() => setPlayId((n) => n + 1)}
-                className="inline-flex items-center gap-1.5 rounded-pill border border-line px-4 py-2.5 text-xs font-semibold text-body transition-colors hover:border-accent/50 hover:text-accent"
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Replay
-              </button>
-            </div>
-
-            {/* messages */}
-            <div className="flex min-h-[320px] flex-col gap-3 bg-surface-alt/40 p-5">
-              {signature.messages.slice(0, shown).map((m, i) => (
-                <motion.div
-                  key={`${playId}-${i}`}
-                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ duration: 0.3 }}
-                  className={cn('flex', m.from === 'user' ? 'justify-end' : 'justify-start')}
-                >
-                  <div
-                    className={cn(
-                      'max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm',
-                      m.from === 'user'
-                        ? 'rounded-br-sm bg-accent text-white'
-                        : 'rounded-bl-sm border border-line bg-white text-heading',
-                    )}
-                  >
-                    {m.text}
-                  </div>
-                </motion.div>
+    <Section tone="night" full className="!py-0">
+      <SceneStage rounded={false} className="!px-0 !py-16 md:!py-24">
+        <div className="container-x grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-h2 text-white">{s.heading}</h2>
+            <p className="mt-4 text-lead text-white/75">{s.body}</p>
+            <ul className="mt-8 border-t border-white/15">
+              {s.outcomes.map((o) => (
+                <li key={o} className="flex items-center gap-3 border-b border-white/15 py-3.5 text-copy text-white"><Check className="h-5 w-5 shrink-0 text-accent" aria-hidden />{o}</li>
               ))}
-              {typing && (
-                <div className="flex justify-start">
-                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm border border-line bg-white px-4 py-3">
-                    {[0, 1, 2].map((d) => (
-                      <span
-                        key={d}
-                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-muted"
-                        style={{ animationDelay: `${d * 0.15}s` }}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
+            </ul>
+            <button type="button" onClick={() => setRun((n) => n + 1)} className="btn mt-6 border border-white/25 text-white hover:border-white/60 hover:bg-white/5">
+              <RotateCcw className="h-4 w-4" aria-hidden /> Play the chat again
+            </button>
           </div>
-
-          {/* outcomes panel */}
-          <div className="relative flex flex-col justify-center overflow-hidden rounded-3xl bg-ink p-7 text-white shadow-float md:p-8">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/25 blur-[90px]" aria-hidden />
-            <div className="relative">
-              <span className="inline-flex items-center gap-2 rounded-pill bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/90">
-                <Check className="h-3.5 w-3.5 text-accent" /> Conversation outcome
-              </span>
-              <div className="mt-6 space-y-3">
-                {signature.outcomes.map((o, i) => {
-                  const done = i < outcomes
-                  return (
-                    <motion.div
-                      key={o}
-                      animate={{ opacity: done ? 1 : 0.35 }}
-                      transition={{ duration: 0.3 }}
-                      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3"
-                    >
-                      <span
-                        className={cn(
-                          'flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-colors',
-                          done ? 'bg-accent text-white' : 'bg-white/10 text-white/40',
-                        )}
-                      >
-                        <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                      </span>
-                      <span className="text-sm font-semibold">{o}</span>
-                    </motion.div>
-                  )
-                })}
-              </div>
-            </div>
+          <div className="lg:col-span-7">
+            <div className="mx-auto max-w-[620px] lg:mr-0 2xl:max-w-[720px]"><ChatScene key={run} customer={s.customer} messages={s.messages} handover={s.handover} label={s.label} /></div>
+            <p className="mt-4 text-caption text-white/65 lg:text-right">{s.note}</p>
           </div>
         </div>
-
-        {signature.note && <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-body-soft">{signature.note}</p>}
-      </div>
-    </section>
+      </SceneStage>
+    </Section>
   )
 }

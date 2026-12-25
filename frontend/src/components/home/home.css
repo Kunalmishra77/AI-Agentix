@@ -1,0 +1,33 @@
+/* Hero: text and film never share the same ground. Phone: text, then a square film. Tablet: side by
+   side. Desktop: the full 16:9 frame, whose left half is empty by design. */
+.agx-hero { background: #131119; }
+.agx-hero-text { position: relative; z-index: 2; padding-top: 96px; }
+.agx-hero-film { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; margin: 4px auto 0; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent); }
+.agx-hero-pause { position: absolute; z-index: 3; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: rgba(255, 255, 255, .75); border: 1px solid rgba(255, 255, 255, .2); background: rgba(19, 17, 25, .6); transition: color .2s, border-color .2s; }
+.agx-hero-pause:hover { color: #fff; border-color: #fff; }
+.agx-hero-pause:focus-visible { outline: 2px solid #F26522; outline-offset: 2px; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .agx-hero { display: flex; align-items: center; min-height: 570px; }
+  .agx-hero-copy { max-width: 46%; }
+  .agx-hero-text { padding-block: 88px 40px; }
+  .agx-hero-film { position: absolute; right: -16px; top: 60px; width: 60%; max-width: none; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(transparent, #000 9%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(transparent, #000 9%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+}
+@media (min-width: 1024px) {
+  /* 40px lower than the frame's own top, so no card starts under the navigation */
+  .agx-hero { height: min(100svh, 56.25vw + 40px); min-height: 540px; }
+  .agx-hero-text { height: 100%; display: flex; align-items: center; padding-top: 72px; }
+  .agx-hero-copy { max-width: 46vw; }
+  /* on a short laptop window the frame shrinks towards the right, so its cards stay whole and clear of the contact dock */
+  .agx-hero-film { position: absolute; right: 0; top: 40px; width: min(100%, calc((100svh - 40px) * 1.92)); max-width: none; aspect-ratio: 16 / 9; margin: 0; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .agx-hero-film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #131119 40%, rgba(19, 17, 25, 0) 58%); }
+  .agx-hero-pause { right: auto; bottom: 20px; left: max(40px, calc((100vw - 1280px) / 2 + 40px)); }
+}
+@media (min-width: 1536px) { .agx-hero-pause { left: max(40px, calc((100vw - 1440px) / 2 + 40px)); } }
+@media (min-width: 1920px) { .agx-hero-pause { left: calc((100vw - 1600px) / 2 + 40px); } }
+
+/* The three captions of the story stand under the three cards of FlowScene (same tracks). */
+.agx-story { container-type: inline-size; }
+@container (min-width: 920px) {
+  .agx-story .agx-story-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(40px, 6cqw, 88px); }
+}

@@ -1,30 +1,36 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { m as motion } from 'framer-motion'
-import { CheckCircle2, MessageCircle, ArrowRight, Home, Clock, PhoneCall, FileText } from 'lucide-react'
+import { Check } from 'lucide-react'
+import { SiWhatsapp } from 'react-icons/si'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
+import { StepLine } from '../components/solution-detail/parts'
 import { details } from '../data/contact'
+import { leadership } from '../data/leadership'
+import useMounted from '../lib/useMounted'
 
 // Copy per form. Visitors land here only after the server confirmed the lead was saved.
-// Branded default (content file C-9). Used for every lead form.
-const BRANDED = {
-  title: 'Thank you, we have received your request.',
-  body: 'Our team will contact you during office hours (Monday to Saturday, 10 AM to 7 PM). For a quicker reply, message us on WhatsApp.',
-}
 const COPY = {
-  newsletter: { title: "You're subscribed", body: 'You will receive occasional AI automation updates by email. You can unsubscribe at any time.' },
+  lead: {
+    title: 'Thank you, we have received your request.',
+    body: 'Our team will contact you during office hours (Monday to Saturday, 10 AM to 7 PM). For a quicker reply, message us on WhatsApp.',
+  },
+  newsletter: { title: 'You are subscribed.', body: 'You will receive occasional AI automation updates by email. You can unsubscribe at any time.' },
 }
 const STEPS = [
-  { icon: Clock, text: 'We review your request during office hours' },
-  { icon: PhoneCall, text: 'A consultant contacts you to understand your workflow' },
-  { icon: FileText, text: 'You get a clear automation plan — no commitment required' },
+  { title: 'We read it', text: 'Your request is reviewed during office hours.' },
+  { title: 'We talk', text: 'A consultant contacts you to understand your workflow.' },
+  { title: 'You get a plan', text: 'A clear automation plan, with no commitment required.' },
 ]
+const MORE = [['See our work', '/case-studies'], ['Look at the software', '/software'], ['Meet the founders', '/about']]
 
 export default function ThankYouPage() {
-  const [params] = useSearchParams()
+  const [search] = useSearchParams()
+  // The prerendered page knows no query string: read it after hydration, so both renders match.
+  const mounted = useMounted()
+  const params = mounted ? search : new URLSearchParams()
   const type = params.get('type') === 'newsletter' ? 'newsletter' : 'lead'
-  const copy = type === 'newsletter' ? COPY.newsletter : BRANDED
+  const copy = COPY[type]
   const rawName = (params.get('n') || '').slice(0, 30)
   const name = /^[\p{L}\p{M}.'-]+$/u.test(rawName) ? rawName : ''
 
@@ -34,60 +40,45 @@ export default function ThankYouPage() {
         <title>Thank You — AGENTiX</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
-      <SiteNav />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <section className="relative overflow-hidden bg-ink pt-32 pb-20 text-white md:pt-40 md:pb-28">
-          <div className="pointer-events-none absolute inset-0" aria-hidden style={{ backgroundImage: 'radial-gradient(45% 55% at 50% 0%, rgba(242,101,34,0.22) 0%, transparent 65%)' }} />
-          <div className="container-x relative z-10">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mx-auto max-w-2xl text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent/15 text-accent">
-                <CheckCircle2 className="h-9 w-9" strokeWidth={1.8} aria-hidden />
-              </span>
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.14em] text-accent">Thank you{name ? `, ${name}` : ''}</p>
-              <h1 className="mt-3 font-display text-[clamp(2rem,4.4vw,3.2rem)] font-bold leading-[1.08] text-white">{copy.title}</h1>
-              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{copy.body}</p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a href={details.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                  <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
-                </a>
-                <Link to="/" className="btn border border-white/20 text-white hover:border-white/50">
-                  <Home className="h-4 w-4" aria-hidden /> Back to home
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {type !== 'newsletter' && (
-          <section className="bg-surface py-16 md:py-20">
-            <div className="container-x">
-              <h2 className="text-center text-xl font-bold text-heading md:text-2xl">What happens next</h2>
-              <ol className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-3">
-                {STEPS.map((s, i) => (
-                  <li key={s.text} className="flex items-start gap-3 rounded-2xl border border-line bg-white p-5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                      <s.icon className="h-5 w-5" aria-hidden />
-                    </span>
-                    <span className="text-sm leading-relaxed text-body"><span className="sr-only">Step {i + 1}: </span>{s.text}</span>
-                  </li>
-                ))}
-              </ol>
+      <SiteNav tone="light" />
+      <main id="main" tabIndex={-1} data-tone="light" className="bg-surface outline-none">
+        <div className="container-x grid gap-10 pb-14 pt-28 md:pb-20 md:pt-36 lg:grid-cols-12 lg:gap-12 2xl:pb-28 2xl:pt-44">
+          <div className="lg:col-span-7">
+            <p className="flex items-center gap-3 text-copy font-medium text-heading">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-heading text-white"><Check className="h-4 w-4" strokeWidth={3} aria-hidden /></span>
+              {name ? `Received, ${name}` : 'Received'}
+            </p>
+            <h1 className="mt-5 text-display text-heading">{copy.title}</h1>
+            <p className="mt-5 max-w-[52ch] text-lead text-body">{copy.body}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={details.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primary"><SiWhatsapp className="h-4 w-4" aria-hidden /> Message on WhatsApp</a>
+              <Link to="/" className="btn-outline">Back to home</Link>
             </div>
-          </section>
-        )}
+          </div>
 
-        <section className="bg-surface-alt py-16 md:py-20">
-          <div className="container-x text-center">
-            <h2 className="text-xl font-bold text-heading md:text-2xl">While you wait, explore</h2>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {[['Our Solutions', '/solutions'], ['Case Studies', '/case-studies'], ['Industries', '/industries'], ['AI Studio', '/ai-studio']].map(([label, to]) => (
-                <Link key={to} to={to} className="btn-outline">
-                  {label} <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
+          <aside className="lg:col-span-5 lg:pl-6">
+            <ul className="grid grid-cols-3 gap-3">
+              {leadership.members.map((m) => (
+                <li key={m.name}><img src={m.image} alt={`${m.name}, ${m.role}`} width="480" height="480" decoding="async" className="aspect-[4/5] w-full rounded-card object-cover" /></li>
               ))}
-            </div>
-          </div>
-        </section>
+            </ul>
+            <p className="mt-3 text-base text-body">Anant, Vimlendra and Vitalsai, the founders of AGENTiX.</p>
+          </aside>
+
+          {type !== 'newsletter' && (
+            <section className="border-t border-line pt-9 lg:col-span-12 lg:pt-12">
+              <h2 className="mb-6 text-h3">What happens next</h2>
+              <StepLine steps={STEPS} />
+            </section>
+          )}
+
+          <nav aria-label="While you wait" className="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-line pt-6 lg:col-span-12">
+            <span className="w-full text-copy text-body sm:w-auto">While you wait:</span>
+            {MORE.map(([label, to]) => (
+              <Link key={to} to={to} className="inline-flex min-h-[44px] items-center rounded text-copy font-medium text-heading underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">{label}</Link>
+            ))}
+          </nav>
+        </div>
       </main>
       <SiteFooter />
     </>

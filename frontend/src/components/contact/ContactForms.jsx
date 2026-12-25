@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { m as motion } from 'framer-motion'
-import { ClipboardCheck, MonitorPlay, Handshake, Check, Loader2, ArrowRight, AlertCircle, MessageCircle, Mail, RotateCcw } from 'lucide-react'
-import { types, forms, details } from '../../data/contact'
+import { Check, Loader2, AlertCircle, MessageCircle, Mail, RotateCcw } from 'lucide-react'
+import { types, forms, details, longForm } from '../../data/contact'
 import { consent as consentText } from '../../data/consent'
 import { submitLead, trackLead, isEmail, isPhone, LeadError } from '../../lib/leads'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import { cn } from '../../lib/cn'
 
-const TYPE_ICONS = { audit: ClipboardCheck, demo: MonitorPlay, partner: Handshake }
 // URL hash → form tab, so /contact#partnerships or #demo opens the right form (AGX-017)
 const HASH_TO_TYPE = { audit: 'audit', demo: 'demo', partner: 'partner', partnership: 'partner', partnerships: 'partner' }
 const AUTOCOMPLETE = { name: 'name', phone: 'tel', email: 'email', company: 'organization', agency: 'organization', website: 'url' }
@@ -22,23 +20,23 @@ function Field({ f, value, error, onChange }) {
   const id = `f-${f.key}`
   const errId = error ? `${id}-error` : undefined
   const base =
-    'w-full rounded-xl border bg-white px-4 py-3 text-base text-heading transition-colors placeholder:text-body-soft focus:outline-none focus:ring-2 focus:ring-accent/20 sm:text-sm'
-  const border = error ? 'border-danger focus:border-danger' : 'border-line focus:border-accent'
+    'min-h-[52px] w-full rounded-[10px] border bg-white px-4 py-3 text-base text-heading transition-colors placeholder:text-body-soft focus:outline-none focus:ring-2 focus:ring-accent/40'
+  const border = error ? 'border-danger focus:border-danger' : 'border-[#8A93A3] hover:border-heading focus:border-accent'
   const common = { id, name: f.key, 'aria-invalid': error ? true : undefined, 'aria-describedby': errId, 'aria-required': f.required || undefined }
 
   return (
     <div className={cn(!f.half && 'sm:col-span-2')}>
       {f.type === 'chips' ? (
-        <span id={`${id}-label`} className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-heading">
+        <span id={`${id}-label`} className="mb-1.5 flex items-center gap-1.5 text-base font-medium text-heading">
           {f.label}
-          {f.hint && <span className="text-xs font-normal text-body-soft">· {f.hint}</span>}
+          {f.hint && <span className="text-sm font-normal text-body">({f.hint.toLowerCase()})</span>}
         </span>
       ) : (
-        <label htmlFor={id} className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-heading">
+        <label htmlFor={id} className="mb-1.5 flex items-center gap-1.5 text-base font-medium text-heading">
           {f.label}
           {f.required && <span className="text-accent" aria-hidden>*</span>}
           {f.required && <span className="sr-only">(required)</span>}
-          {f.hint && <span className="text-xs font-normal text-body-soft">· {f.hint}</span>}
+          {f.hint && <span className="text-sm font-normal text-body">({f.hint.toLowerCase()})</span>}
         </label>
       )}
 
@@ -61,8 +59,8 @@ function Field({ f, value, error, onChange }) {
                 aria-pressed={on}
                 onClick={() => onChange(on ? arr.filter((x) => x !== o) : [...arr, o])}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-pill border px-4 py-2.5 text-sm font-medium transition-all',
-                  on ? 'border-accent-cta bg-accent-cta text-white shadow-orange' : 'border-line bg-white text-body hover:border-accent/50 hover:text-heading',
+                  'inline-flex min-h-[44px] items-center gap-1.5 rounded-[10px] border px-4 py-2 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
+                  on ? 'border-heading bg-heading text-white' : 'border-[#8A93A3] bg-white text-heading hover:border-heading',
                 )}
               >
                 {on && <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />}
@@ -86,7 +84,7 @@ function Field({ f, value, error, onChange }) {
         />
       )}
 
-      {error && <p id={errId} className="mt-1 text-xs font-medium text-danger">{error}</p>}
+      {error && <p id={errId} className="mt-1.5 text-sm font-medium text-danger">{error}</p>}
     </div>
   )
 }
@@ -94,7 +92,10 @@ function Field({ f, value, error, onChange }) {
 export default function ContactForms() {
   const { hash } = useLocation()
   const navigate = useNavigate()
-  const [active, setActive] = useState(() => HASH_TO_TYPE[hash.slice(1)] || 'audit')
+  // Starts as in the prerendered HTML; the hash effect below switches it.
+  const [active, setActive] = useState('audit')
+  // Closed until a visitor picks a form or arrives with its hash; the form itself stays in the page.
+  const [open, setOpen] = useState(false)
   const [data, setData] = useState({})
   const [errors, setErrors] = useState({})
   const [agree, setAgree] = useState(false)
@@ -114,11 +115,13 @@ export default function ContactForms() {
     const t = HASH_TO_TYPE[hash.slice(1)]
     if (!t) return
     setActive(t)
+    setOpen(true)
     const id = setTimeout(() => wrapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120)
     return () => clearTimeout(id)
   }, [hash])
 
   const switchType = (key) => {
+    setOpen(true)
     if (key === active) return
     setActive(key); setData({}); setErrors({}); setFailure('')
   }
@@ -191,55 +194,61 @@ export default function ContactForms() {
   const errorList = Object.entries(errors).filter(([, v]) => v)
 
   return (
-    <div ref={wrapRef} id="enquiry" className="scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-card md:p-8">
-      {/* form type selector */}
-      <div role="radiogroup" aria-label="What would you like to do?" className="grid gap-2.5 sm:grid-cols-3">
-        {types.map((t) => {
-          const Icon = TYPE_ICONS[t.key]
-          const on = active === t.key
-          return (
-            <button
-              key={t.key}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => switchType(t.key)}
-              className={cn(
-                'flex flex-col rounded-2xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-                on ? 'border-accent bg-accent-soft' : 'border-line bg-white hover:border-accent/40',
-              )}
-            >
-              <span className={cn('flex h-9 w-9 items-center justify-center rounded-xl', on ? 'bg-accent-cta text-white' : 'bg-surface-alt text-accent')}>
-                <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden />
-              </span>
-              <span className={cn('mt-3 text-sm font-bold', on ? 'text-accent' : 'text-heading')}>{t.label}</span>
-              <span className="mt-1 text-xs leading-snug text-body">{t.desc}</span>
-            </button>
-          )
-        })}
+    <div ref={wrapRef} id="enquiry" className="grid scroll-mt-24 gap-7 lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-4">
+        <h2 className="text-h2 text-heading">{longForm.heading}</h2>
+        <p className="mt-3 text-copy text-body">{longForm.body}</p>
       </div>
 
-      <div className="mt-6 border-t border-line pt-6">
-        <motion.form key={active} onSubmit={onSubmit} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }} noValidate aria-busy={submitting}>
-          <p className="mb-5 rounded-xl bg-surface-alt px-4 py-3 text-sm leading-relaxed text-body">{form.note}</p>
+      <div className="min-w-0 lg:col-span-8">
+        {/* form type selector */}
+        <div role="radiogroup" aria-label="What would you like to do?" className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {types.map((t) => {
+            const on = open && active === t.key
+            return (
+              <button
+                key={t.key}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => switchType(t.key)}
+                className={cn(
+                  'flex min-h-[64px] w-full items-start gap-3 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent sm:p-5',
+                  on ? 'bg-heading text-white' : 'hover:bg-surface-alt',
+                )}
+              >
+                <span aria-hidden className={cn('mt-1 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border', on ? 'border-white' : 'border-[#8A93A3]')}>
+                  {on && <span className="h-2.5 w-2.5 rounded-full bg-accent" />}
+                </span>
+                <span>
+                  <span className={cn('block text-copy font-semibold leading-snug', on ? 'text-white' : 'text-heading')}>{t.label}</span>
+                  <span className={cn('mt-1 block text-base leading-snug', on ? 'text-white/75' : 'text-body')}>{t.desc}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <form key={active} hidden={!open} onSubmit={onSubmit} noValidate aria-busy={submitting} className="relative mt-8">
+          <p className="mb-6 max-w-[60ch] text-copy text-body">{form.note}</p>
 
           {/* error summary (validation or server) */}
           <div ref={summaryRef} tabIndex={-1} role="alert" aria-live="assertive" className="outline-none">
             {(failure || errorList.length > 1) && (
-              <div className="mb-5 rounded-xl border border-danger/30 bg-red-50 px-4 py-3 text-sm text-danger">
+              <div className="mb-5 rounded-[10px] border border-danger/30 bg-red-50 px-4 py-3 text-sm text-danger">
                 <p className="flex items-start gap-2 font-semibold">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                   {failure || `Please fix ${errorList.length} fields below.`}
                 </p>
                 {failure && (
                   <div className="mt-3 flex flex-wrap gap-2 pl-6">
-                    <button type="submit" disabled={submitting} className="inline-flex items-center gap-1.5 rounded-lg bg-danger px-3 py-1.5 text-xs font-semibold text-white">
+                    <button type="submit" disabled={submitting} className="inline-flex items-center gap-1.5 min-h-[44px] rounded-lg bg-danger px-3.5 text-sm font-semibold text-white">
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Try again
                     </button>
-                    <a href={details.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-danger/30 bg-white px-3 py-1.5 text-xs font-semibold text-danger">
+                    <a href={details.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-danger/30 bg-white min-h-[44px] px-3.5 text-sm font-semibold text-danger">
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden /> WhatsApp us
                     </a>
-                    <a href={`mailto:${details.email}`} className="inline-flex items-center gap-1.5 rounded-lg border border-danger/30 bg-white px-3 py-1.5 text-xs font-semibold text-danger">
+                    <a href={`mailto:${details.email}`} className="inline-flex items-center gap-1.5 rounded-lg border border-danger/30 bg-white min-h-[44px] px-3.5 text-sm font-semibold text-danger">
                       <Mail className="h-3.5 w-3.5" aria-hidden /> Email us
                     </a>
                   </div>
@@ -248,7 +257,7 @@ export default function ContactForms() {
             )}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2">
             {form.fields.map((f) => (
               <Field key={f.key} f={f} value={data[f.key]} error={errors[f.key]} onChange={(v) => setField(f.key, v)} />
             ))}
@@ -260,7 +269,7 @@ export default function ContactForms() {
             <input ref={hpRef} id="f-hp-company-site" name="agx_hp_x7" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <div className="mt-6 space-y-3 rounded-xl border border-line bg-surface-alt/60 p-4">
+          <div className="mt-7 space-y-4 border-t border-line pt-6">
             <ConsentCheckbox
               id="consent-enquiry"
               checked={agree}
@@ -272,13 +281,13 @@ export default function ContactForms() {
             <ConsentCheckbox id="consent-marketing" checked={marketing} onChange={setMarketing} label={consentText.marketing} small />
           </div>
 
-          <button type="submit" disabled={submitting} aria-disabled={submitting} className="btn-primary mt-6 w-full justify-center disabled:opacity-80 sm:w-auto">
-            {submitting ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> {form.loading}</> : <>{form.submit} <ArrowRight className="h-4 w-4" aria-hidden /></>}
+          <button type="submit" disabled={submitting} aria-disabled={submitting} className="btn-primary mt-6 w-full justify-center disabled:opacity-80 sm:w-auto sm:px-7">
+            {submitting ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> {form.loading}</> : form.submit}
           </button>
-          <p className="mt-3 text-xs leading-relaxed text-body-soft">
+          <p className="mt-3 text-sm text-body">
             We use your details only for this enquiry (and updates, if you opted in). We never sell your data.
           </p>
-        </motion.form>
+        </form>
       </div>
     </div>
   )

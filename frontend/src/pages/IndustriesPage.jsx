@@ -1,97 +1,82 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/common/Seo'
-import { m as motion } from 'framer-motion'
-import { ArrowUpRight, Stethoscope, GraduationCap, Hotel, Building2, ShoppingBag, Factory, Truck } from 'lucide-react'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
-import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 import Section from '../components/common/Section'
 import IndustryCta from '../components/industry-detail/IndustryCta'
+import { INDUSTRY_SCENES } from '../components/industry-detail/industryScenes'
 import { meta, hero, items, cta } from '../data/industries'
-import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
+import { cn } from '../lib/cn'
 
-const ICONS = {
-  health: Stethoscope,
-  education: GraduationCap,
-  hospitality: Hotel,
-  realestate: Building2,
-  retail: ShoppingBag,
-  factory: Factory,
-  truck: Truck,
+/** "I run a ..." : the visitor finishes the sentence and the picture becomes their working day. */
+function Hero() {
+  const [active, setActive] = useState(0)
+  const it = items[active]
+  return (
+    <section data-tone="dark" className="bg-ink pb-14 pt-[122px] md:pb-24 md:pt-[136px]">
+      <div className="container-x grid gap-x-14 gap-y-7 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
+        <div className="lg:col-span-6 lg:self-end">
+          <h1 className="text-h3 text-white/85">{hero.heading}</h1>
+          <p className="mt-6 font-display text-display text-white">I run a</p>
+          <ul className="mt-2 flex flex-wrap gap-x-7 lg:mt-3">
+            {items.map((x, i) => {
+              const on = i === active
+              return (
+                <li key={x.slug}>
+                  <Link
+                    to={`/industries/${x.slug}`} aria-label={`${x.run}: ${x.name}`}
+                    onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setActive(i)}
+                    onFocus={(e) => e.currentTarget.matches(':focus-visible') && setActive(i)}
+                    onClick={(e) => { if (!on) { e.preventDefault(); setActive(i) } }}
+                    className={cn('inline-flex min-h-[48px] items-center rounded font-display text-h2 underline decoration-2 underline-offset-[7px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent', on ? 'text-white decoration-accent' : 'text-white/50 decoration-white/20 hover:text-white')}
+                  >
+                    {x.run}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <div key={active} className="grid lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:min-h-[530px] lg:items-center">{INDUSTRY_SCENES[it.slug].hero}</div>
+          <div className="flex lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start flex-wrap items-center gap-x-5 gap-y-3">
+            <Link to={`/industries/${it.slug}`} className="btn border border-white/25 text-white hover:border-white/60 hover:bg-white/5">See {it.name.toLowerCase()}</Link>
+            <p className="min-w-0 flex-1 basis-56 text-copy text-white/75">{it.desc}</p>
+          </div>
+      </div>
+    </section>
+  )
 }
 
 export default function IndustriesPage() {
   return (
     <>
       <Seo title={meta.title} description={meta.description} />
-      <ScrollProgress />
       <ScrollToHash />
       <SiteNav />
       <main id="main" tabIndex={-1} className="relative outline-none">
         <HeroBreadcrumb title={meta.title} />
-        {/* hero */}
-        <section className="relative flex min-h-[560px] items-center overflow-hidden bg-ink pt-28 pb-16 text-white">
-          <div className="absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url(/images/hero-industries.webp)' }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/35" />
-            <div className="absolute inset-0 opacity-70" style={{ backgroundImage: 'radial-gradient(45% 50% at 80% 20%, rgba(242,101,34,0.22) 0%, transparent 60%)' }} />
-            <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
-          </div>
-          <div className="container-x relative z-10">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-pill border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                {hero.eyebrow}
-              </span>
-              <h1 className="mt-6 font-display text-[clamp(2.3rem,5vw,4.2rem)] font-bold leading-[1.05] text-white">{hero.heading}</h1>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">{hero.sub}</p>
-              <div className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-white/12 bg-white/[0.05] px-5 py-3 backdrop-blur-sm">
-                <span className="font-display text-3xl font-extrabold text-accent">{hero.stat.value}</span>
-                <span className="text-sm text-white/80">{hero.stat.label}</span>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* industry grid */}
-        <Section tone="alt">
-          <h2 className="sr-only">Industries we serve</h2>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((it, i) => {
-              const Icon = ICONS[it.icon] || Building2
-              return (
-                <motion.div
-                  key={it.slug}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.4, delay: (i % 3) * 0.07 }}
-                >
-                  <Link
-                    to={`/industries/${it.slug}`}
-                    className="group flex h-full flex-col rounded-card border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/40 hover:shadow-card-hover"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-soft text-accent transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
-                        <Icon className="h-6 w-6" strokeWidth={1.8} />
-                      </span>
-                      <ArrowUpRight className="h-5 w-5 text-line transition-colors duration-300 group-hover:text-accent" />
-                    </div>
-                    <h3 className="mt-5 text-xl font-bold text-heading">{it.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-body">{it.desc}</p>
-                    <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-heading transition-colors group-hover:text-accent">
-                      Explore {it.name}
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+        <Hero />
+        <Section tone="white">
+          <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="text-h2">Industries we serve</h2>
+              <p className="mt-4 text-copy text-body">{hero.sub}</p>
+            </div>
+            <ul className="border-t border-line lg:col-span-7">
+              {items.map((x) => (
+                <li key={x.slug}>
+                  <Link to={`/industries/${x.slug}`} className="group grid gap-x-8 gap-y-0.5 border-b border-line py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline">
+                    <h3 className="text-h3 transition-colors group-hover:text-accent">{x.name}</h3>
+                    <span className="text-copy text-body">{x.desc}</span>
                   </Link>
-                </motion.div>
-              )
-            })}
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
-
         <IndustryCta cta={cta} />
       </main>
       <SiteFooter />

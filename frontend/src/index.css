@@ -12,12 +12,12 @@
   }
   body {
     @apply bg-surface text-body font-body antialiased;
-    font-feature-settings: 'ss01';
   }
   h1, h2, h3, h4, h5, h6 {
     @apply text-heading font-display;
     text-wrap: balance;
   }
+  p, li { text-wrap: pretty; }
   ::selection {
     background: #F26522;
     color: #fff;
@@ -30,14 +30,14 @@
     @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-10 2xl:max-w-wide 3xl:max-w-ultra;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-eyebrow uppercase text-accent;
+    @apply inline-flex items-center gap-2 text-eyebrow text-accent;
   }
   /* Primary orange pill button (ADDEPTO "Let's talk" style) */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] rounded-[10px] px-5 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
   }
   .btn-primary {
-    @apply btn bg-accent-cta text-white hover:bg-accent-cta-hover hover:shadow-orange disabled:cursor-not-allowed;
+    @apply btn bg-accent-cta text-white hover:bg-accent-cta-hover  disabled:cursor-not-allowed;
   }
   .btn-dark {
     @apply btn bg-ink text-white hover:bg-ink-800;
@@ -64,11 +64,14 @@
 /* filled orange chips/badges with white text */
 .bg-accent.text-white { background-color: #CC4A12; }
 
-/* Floating buttons stay out of the way while the mobile menu is open (AGX-023) */
+/* The contact dock and the lead form stay out of the way of the phone menu (AGX-023) and the
+   cookie banner; the phone bar gives way to the menu's own buttons. */
 body.agx-drawer-open .agx-float,
-body.agx-drawer-open .lw-widget { display: none !important; }
+body.agx-drawer-open .agx-sticky-bar,
+body.agx-drawer-open .lw-widget,
+body.agx-consent-open .agx-float { display: none !important; }
 
-/* The open lead form sits above the "Ask AI" button stacked over its icon */
+/* The open lead form covers the contact dock it was opened from */
 .lw-widget.is-open { z-index: 75 !important; }
 
 /* Skip link (AGX-036) */
@@ -91,15 +94,11 @@ body.agx-drawer-open .lw-widget { display: none !important; }
 /* Landing page (/book-a-demo) helpers */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
-.lp-dots {
-  background-image: radial-gradient(rgba(18, 20, 26, 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
 /* the ads landing page has its own CTAs and mobile action bar: hide the site-wide floats */
 body.agx-lp .lw-widget { display: none !important; }
 
-/* Mobile sticky action bar (StickyActionBar) publishes --agx-sticky-h; floats sit above it. */
+/* Mobile sticky action bar (StickyActionBar) publishes --agx-sticky-h; panels open above it. */
 :root { --agx-sticky-h: 0px; }
-@media (max-width: 767px) {
-  .lw-widget { bottom: calc(var(--lw-bottom, 25px) + var(--agx-sticky-h, 0px) + env(safe-area-inset-bottom)) !important; }
+@media (max-width: 1023px) {
+  .lw-widget { bottom: calc(var(--lw-bottom, 20px) + var(--agx-sticky-h, 0px) + env(safe-area-inset-bottom)) !important; }
 }

@@ -2,8 +2,6 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import ScrollReset from './components/common/ScrollReset.jsx'
-import ScrollToTop from './components/common/ScrollToTop.jsx'
-import WhatsAppFloat from './components/common/WhatsAppFloat.jsx'
 import AssistantWidget from './components/assistant/AssistantWidget.jsx'
 import CookieConsent from './components/common/CookieConsent.jsx'
 import StickyActionBar from './components/layout/StickyActionBar.jsx'
@@ -91,8 +89,6 @@ export default function App() {
       {/* Floating actions: WhatsApp + back-to-top bottom-left; lead form (index.html) bottom-right with the AI assistant above it. */}
       {!isLanding && (
         <>
-          <WhatsAppFloat />
-          <ScrollToTop />
           <AssistantWidget />
         </>
       )}

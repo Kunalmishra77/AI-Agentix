@@ -1,40 +1,22 @@
-import { Link } from 'react-router-dom'
-import { m as motion } from 'framer-motion'
-import { ArrowRight, Play } from 'lucide-react'
+import { FlowScene, SceneStage } from '../scenes'
+import { Actions } from './parts'
 
-export default function SolutionHero({ hero, image }) {
+/** The department's own flow, drawn across the page under one headline. flow = FlowScene props. */
+export default function SolutionHero({ hero, flow }) {
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-ink pt-28 pb-14 text-white">
-      {/* full-bleed background image + dark overlays */}
-      <div className="absolute inset-0" aria-hidden data-asset="solution-hero-image">
-        {image && <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${image})` }} />}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/92 to-ink/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/60" />
-        <div className="absolute inset-0 opacity-70" style={{ backgroundImage: 'radial-gradient(50% 50% at 82% 30%, rgba(242,101,34,0.20) 0%, transparent 60%)' }} />
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px)', backgroundSize: '60px 60px' }}
-        />
-      </div>
-
-      <div className="container-x relative z-10">
-        <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-pill border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            {hero.eyebrow}
-          </span>
-          <h1 className="mt-6 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-bold leading-[1.05] text-white">{hero.heading}</h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">{hero.body}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {hero.ctas.map((c) => (
-              <Link key={c.label} to={c.to} className={c.primary ? 'btn-primary' : 'btn border border-white/25 text-white hover:bg-white/10'}>
-                {c.primary ? <ArrowRight className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                {c.label}
-              </Link>
-            ))}
+    <section data-tone="dark" className="bg-night">
+      <SceneStage rounded={false} className="!px-0 !pb-12 !pt-[122px] md:!pb-20 md:!pt-[136px] lg:!pb-24 [@media(min-width:1024px)_and_(max-height:820px)]:!pt-[112px]">
+        <div className="container-x">
+          <div className="grid gap-x-10 gap-y-5 lg:grid-cols-12 lg:items-end">
+            <h1 className="text-display text-white lg:col-span-7 [@media(min-width:1024px)_and_(max-height:820px)]:!text-[2.625rem] [@media(min-width:1024px)_and_(max-height:820px)]:!leading-[1.08]">{hero.heading}</h1>
+            <div className="lg:col-span-5">
+              <p className="text-copy text-white/80">{hero.body}</p>
+              <Actions ctas={hero.ctas} dark className="mt-5" />
+            </div>
           </div>
-        </motion.div>
-      </div>
+          <div className="mt-9 lg:mt-8 2xl:mt-14 [@media(min-width:1024px)_and_(max-height:820px)]:!mt-6"><FlowScene {...flow} /></div>
+        </div>
+      </SceneStage>
     </section>
   )
 }

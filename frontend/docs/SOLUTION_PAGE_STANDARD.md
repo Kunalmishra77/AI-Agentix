@@ -1,117 +1,56 @@
-# Solution Page Design Standard
+# Solution and industry page standard
 
-The locked design logic every `/solutions/:slug` page MUST follow.
-This exists so pages are consistent and correct BEFORE the user reviews them.
-I self-check against this in the browser on every page — the user is not my QA.
+Fonts, sizes, colours and motion for the whole site are set in `tailwind.config.js` and `src/index.css`, and they win over this file. This file only says how the two page families are built.
 
----
+## Two families, two questions
 
-## 1. Section rhythm (tone) — the #1 rule
+| | Solutions (`/solutions/:slug`) | Industries (`/industries/:slug`) |
+|---|---|---|
+| Visitor asks | How does my department's work change? | Does this fit my kind of business? |
+| Hero | Headline over a `FlowScene` across the page | Headline beside one `RecordScene`, the list that trade works from |
+| Spine | A list of tasks with a picture that follows it, one comparison, one tool | One customer's request followed through real clock times |
+| Must not | Use the clock timeline | Use the calculator or the before/after table |
 
-- **Only ONE dark block per page: the hero.** (Footer is separate.)
-- Everything below the hero is **light**, alternating `white` and `alt` (surface-alt).
-- **Never** place two same-tone sections adjacent (no white→white, no alt→alt).
-- **Never** stack 2+ dark sections. Dark is a rare accent, not a default.
+## Solution page, in order
 
-Canonical order + tone:
-| # | Section | Tone |
-|---|---------|------|
-| 1 | Hero (bg image, 100vh) | dark |
-| 2 | Quick answer (40–60 words, no figures without a source) | white |
-| 3 | Capabilities (tabbed + image) | alt |
-| 4 | **Signature block (unique per page)** | accent-soft |
-| 5 | Process (numbered) | white |
-| 6 | Integrations (logo grid) | alt |
-| 7 | Compare (table) | white |
-| 8 | Scope and related work (links to case studies) | alt |
-| 9 | FAQ (accordion) | white |
-| 10 | CTA (dark card *inside* light section) | white |
+1. `SolutionHero`: H1 of three lines or fewer at 1440, one or two sentences, two buttons, the flow.
+2. `QuickAnswer`: question heading, bold first sentence that answers it, then who it suits.
+3. `SolutionCapabilities`: four to six tasks. One is open at a time. Each has its own scene. The process sits under it, folded, or as a line when `process.line` is true.
+4. `SolutionCompare`: old way, orange connector, new way. A row that does not change says so in one sentence.
+5. `SolutionSignature`: exactly one of `calculator`, `chat`, `monitor`, `dashboard`. Chat, monitor and dashboard are the page's second and last dark band.
+6. `SolutionNotes`: what it needs, what stays with a person, where it stops; connections as one line of names; related work with its true status.
+7. `SolutionFaq`, then `SolutionCta`.
 
-### Signature block — every page gets exactly ONE (decided with user)
+## Industry page, in order
 
-Same skeleton on every page, but each page carries ONE distinctive, interactive
-block tuned to its topic — so pages feel crafted, not copy-pasted, without breaking
-cohesion. It sits at slot #4 on an **accent-soft** band (distinct from white/alt, so
-it reads as "special" and never clashes with neighbours).
+1. `IndustryHero`
+2. `QuickAnswer` in the wide layout
+3. `IndustryDay`: three beats, each with a time and a scene that shares names and numbers with the others
+4. `IndustryModules`: four pictures with captions, a swipe row on a phone
+5. `IndustryTrust`: data handling, limits, related work
+6. `IndustryQuestions`: longer detail folded on the left, FAQ on the right
+7. `IndustryCta`
 
-Data-driven via `data.signature`, dispatched by `SolutionSignature.jsx` on `type`.
-All four types share the accent-soft band + dark-panel motif for cohesion:
-- `calculator` → `SignatureCalculator.jsx` — interactive sliders + live formulas.
-  Each page defines `inputs` (sliders) and `outputs` (`compute` functions — data
-  files are JS modules, so real functions live in the data). Used by Sales (ROI),
-  Marketing (content output), HRMS (time-to-hire), Operations (automation savings),
-  Supply Chain (stockout/logistics savings), Finance (finance-ops savings).
-- `chat` → `SignatureChat.jsx` — animated conversation demo (typing + staggered
-  bubbles) that then checks off `outcomes`; Replay button. Used by AI Voice & Chat.
-- `monitor` → `SignatureMonitor.jsx` — live control-room panel of status cards with
-  color-coded statuses + animated bars (`lines`). Used by Manufacturing (factory floor).
-- `dashboard` → `SignatureDashboard.jsx` — count-up KPI tiles (`metrics`). Used by
-  Hospital Management (today's hospital dashboard).
+## Where content lives
 
-All signature components must respect reduced-motion and be remount-safe (the
-dispatcher keys by `signature.eyebrow`) so client-side navigation between pages —
-including between different signature TYPES — never reuses stale state.
+- Words: `src/data/solutionPages/<slug>.js` and `src/data/industryPages/<slug>.js`. The page `meta` and FAQ feed the prerendered HTML and JSON-LD, so visible FAQ text and data must stay the same text.
+- Pictures: `solutionScenes.jsx` and `industryScenes.jsx`, one entry per slug. Scenes come from `src/components/scenes`. Never build a one-off mock-up in a page.
+- Screenshots: `scope.shot` with a file from `public/images/work/`, only when it shows the project named in the text. The caption says live, in development or prototype.
 
-Every page MUST have a signature block; pick the type that best fits the topic.
+## Rules
 
-### Status: all 9 solution pages COMPLETE
-sales-automation, marketing-automation, hrms-hiring, operations, supply-chain,
-finance-accounts, ai-voice-chat, manufacturing, hospital-management — each a data
-file in `src/data/solutionPages/`, registered in `index.js`.
+- Calculators do arithmetic on the visitor's numbers and show the working. No assumed improvement, no saving claimed.
+- Scene data is sample data and says so. Names, amounts and dates agree across one page, and totals add up.
+- No result figures, client names or quotes without a source we can show.
+- Facts that are too long for the page are folded in `details`, not deleted.
+- Neighbouring sections change tone (white, mist), apart from two white sections joined by a hairline.
+- Keep the bottom right corner of the first screen free. The contact dock sits there.
 
-## 2. Content placement logic
+## Before a page ships
 
-- **Hero:** eyebrow pill → H1 (clamp 2.2–4rem) → body → 2 CTAs. Left-aligned over a
-  full-bleed **background image** with dark gradient overlay. 100vh (`h-screen min-h-[600px]`).
-  **No dummy widgets / fake chips / mock UI.** Ever.
-- **Quick answer:** a question heading and a 40–60 word answer directly under the hero. No stats band: result figures need a source we can show.
-- **Capabilities:** pill tabs (single row) + 2-col detail; each tab has a **real image**.
-- **Process:** numbered step cards, orange fill-on-hover.
-- **Integrations:** light monogram-tile grid (real logos when available).
-- **Compare:** light table, AI column highlighted (orange-tint + RECOMMENDED badge).
-- **Scope and related work:** what is included, and a link to the matching case study with its true status (live, in development or prototype). No invented results.
-- **FAQ:** 2-col — sticky heading + help card left, accordion right.
-- **CTA:** one dark glowing card centered in a light section.
-
-## 3. Images
-
-- Hero = **background** image (never a framed right-side image).
-- Capabilities = one real product/relevant image per tab.
-- Use real assets from `public/AGENTIX-MEDIAS/`. Mark intended-but-missing assets with
-  `data-asset="..."` so they're easy to find. **No placeholder-looking mock widgets.**
-
-## 4. Hover effects — must be OBVIOUS, never subtle
-
-Every interactive card/tile/button gets ALL of:
-- lift `hover:-translate-y-1.5` (cards `-2`)
-- border → `hover:border-accent`
-- orange-tinted shadow e.g. `hover:shadow-[0_18px_40px_-16px_rgba(242,101,34,0.4)]`
-- an internal motion: icon/monogram `group-hover:scale-110`, color shift to accent,
-  or a wiping accent bar
-- transition `duration-300`
-
-If a reviewer can't instantly see the hover, it's wrong.
-
-## 5. Animation
-
-- Scroll reveal: fade-up, stagger 50–100ms, `viewport={{ once: true }}`.
-- `transform`/`opacity` only. Respect `prefers-reduced-motion` (already in index.css).
-
-## 6. Accessibility baseline
-
-- Contrast ≥ 4.5:1, alt text on images, focus states, touch targets ≥ 44px.
-
----
-
-## Self-QA checklist (run in browser BEFORE showing the user)
-
-1. [ ] Tones: only hero dark; no adjacent same-tone; no 2 darks.
-2. [ ] Hero is 100vh, background image, no dummy widget.
-3. [ ] Quick answer sits directly under the hero, and every figure on the page has a source.
-4. [ ] Every card/tile has a clearly visible hover (verified by hovering in-browser).
-5. [ ] Real images present where specified; no mock/placeholder UI.
-6. [ ] Scroll each section into view — confirm it renders (not blank).
-7. [ ] Contrast/alt/focus OK.
-8. [ ] `vite build` clean.
-
-Only after all 8 pass do I present the page.
+1. Look at it at 360, 390, 768, 1024, 1366x768, 1440, 1920 and 2560. No sideways scroll, no clipped scene text.
+2. At 1366x768 the headline, buttons and the main part of the scene are in the first screen.
+3. One H1, all FAQ entries present, links open.
+4. Use the tool, the task list and the folds with the keyboard and by touch.
+5. Check with reduced motion on.
+6. `npm run build` finishes, including prerender.

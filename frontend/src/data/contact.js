@@ -7,26 +7,19 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'Free 30-Min Strategy Call',
-  heading: "Let's Talk About Your Biggest Workflow Problem",
-  body: "No pitch decks. No pressure. Just an honest conversation about what you're dealing with — and whether we can automate it.",
-  trust: [
-    { value: 'Free', label: 'AI Audit' },
-    { value: 'Mon–Sat', label: '10 AM – 7 PM' },
-    { value: 'Dwarka', label: 'Office, by appointment' },
-    { value: 'All India', label: 'Phone, WhatsApp, video' },
-  ],
+  heading: 'Contact AGENTiX',
+  body: 'Tell us what takes too much time in your business. Call us, message us on WhatsApp or send the short form.',
 }
 
 export const types = [
-  { key: 'audit', icon: 'audit', label: 'Free AI Audit', desc: 'Get a free analysis of your top 3 automation opportunities' },
-  { key: 'demo', icon: 'demo', label: 'Book a Demo', desc: 'See a live demo of our AI agents in action' },
-  { key: 'partner', icon: 'partner', label: 'Partnership', desc: 'Agencies, consultants, and tech partners' },
+  { key: 'audit', icon: 'audit', label: 'Free AI Audit', desc: 'We look at your top 3 automation opportunities' },
+  { key: 'demo', icon: 'demo', label: 'Book a Demo', desc: 'Pick a date and see the AI agents working' },
+  { key: 'partner', icon: 'partner', label: 'Partnership', desc: 'For agencies, consultants and tech partners' },
 ]
 
 export const forms = {
   audit: {
-    note: "We'll analyse your top 3 automation opportunities and send you a custom AI Audit Report — free, no pitch, no pressure.",
+    note: "We'll analyse your top 3 automation opportunities and send you a custom AI Audit Report. It is free, with no pitch and no pressure.",
     submit: 'Request My Free Audit',
     loading: 'Sending...',
     fields: [
@@ -43,7 +36,7 @@ export const forms = {
     ],
   },
   demo: {
-    note: "Pick a date and we'll set up a live 45-minute demo tailored to your industry — you'll see real agents running real workflows.",
+    note: "Pick a date and we'll set up a live 45-minute demo tailored to your industry, with real agents running real workflows.",
     submit: 'Book My Demo Slot',
     loading: 'Booking...',
     fields: [
@@ -61,7 +54,7 @@ export const forms = {
     ],
   },
   partner: {
-    note: 'Join our partner network — offer AI automation to your clients under your brand, earn recurring commissions, and get dedicated partner support.',
+    note: 'Join our partner network: offer AI automation to your clients under your brand, earn recurring commissions, and get dedicated partner support.',
     submit: 'Apply for Partnership',
     loading: 'Applying...',
     fields: [
@@ -96,11 +89,15 @@ export const details = {
 }
 
 export const nextSteps = [
-  'We review your message during office hours (Mon–Sat, 10 AM–7 PM)',
-  'Our team calls to understand your workflow',
-  'You get a written scope and quote after we understand the requirement',
-  'Free — no commitment required',
+  'We review your message during office hours.',
+  'Our team calls you to understand your workflow.',
+  'You get a written scope and quote. Free, no commitment required.',
 ]
+
+export const longForm = {
+  heading: 'Want to tell us more first?',
+  body: 'Choose one and a longer form opens.',
+}
 
 export const faq = {
   heading: 'Common questions',
@@ -112,10 +109,4 @@ export const faq = {
     { q: 'Is our data safe?', a: 'Yes. Your data is encrypted in transit and at rest, access is limited to the people working on your project, and it is used only for your project. We work in line with the DPDP Act, 2023, can host in India on request, and sign NDAs and data processing agreements.' },
     { q: 'Can we start with one automation and scale later?', a: 'Yes. We suggest starting with one workflow, such as lead follow-up or appointment booking. When it works well for your team, we can add the next one.' },
   ],
-}
-
-export const finalCta = {
-  heading: 'Still Have Questions?',
-  body: 'WhatsApp us directly. Our team replies during office hours, Monday to Saturday, 10 AM to 7 PM.',
-  whatsapp: whatsappLink(),
 }

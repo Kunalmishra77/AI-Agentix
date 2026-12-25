@@ -5,7 +5,7 @@
 //     so never add percentages, revenue or time-saved figures without the client's written proof;
 //   - a Prototype must say so in the first sentence of quickAnswer;
 //   - fictional concept brands never go here.
-// Keyed by slug. Rendered by pages/CaseStudyPage.jsx and listed on /case-studies.
+// Keyed by slug. Rendered by pages/CaseStudyPage.jsx and listed on /case-studies (order, one-line text and picture crops: VIEW, near the end).
 
 const PUBLISHED = '2026-12-25'
 const crumbs = (name, slug) => [
@@ -13,7 +13,13 @@ const crumbs = (name, slug) => [
   { name: 'Case Studies', path: '/case-studies' },
   { name, path: `/case-studies/${slug}` },
 ]
-const img = (file, width, height, alt, caption) => ({ src: `/images/work/${file}.webp`, width, height, alt, caption: `${caption} The screen uses demo data.` })
+// width/height are the natural size of the large file (`<file>-lg.webp`). `<file>.webp` is the smaller copy for phones; `sw` is its width.
+const img = (file, width, height, alt, caption, sw = 800) => ({
+  src: `/images/work/${file}-lg.webp`, srcSet: `/images/work/${file}.webp ${sw}w, /images/work/${file}-lg.webp ${width}w`,
+  width, height, alt, caption: `${caption} The screen uses demo data.`,
+})
+// Phone screens exist in one size only (435 x 777, phone body included).
+const phone = (file, alt, caption) => ({ src: `/images/work/${file}.webp`, width: 435, height: 777, phone: true, alt, caption: `${caption} The screen uses demo data.` })
 
 export const STATUS_NOTES = {
   Live: 'Live means the website or software has been deployed.',
@@ -27,18 +33,14 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'Our work',
-  heading: 'Case Studies: Software AGENTiX Has Built',
-  body: 'AGENTiX builds CRMs, AI agents, booking systems, hospital software and websites for businesses in India. This page lists client projects and our own products separately, and marks each one as live, in development or a prototype. Client names are kept private. We describe what each system does, and we do not publish result figures.',
+  heading: 'Case studies: software AGENTiX has built',
+  body: 'CRMs, AI agents, booking systems, hospital software and websites, shown on their own screens. Client names stay private, and we do not publish result figures.',
+  status: 'Live means deployed. In development means we are still building it. Prototype means a working demonstration, not a system in daily use.',
 }
 
 export const closingCta = {
   heading: 'Have a similar project in mind?',
-  body: 'Tell us how your business works today. We will discuss the scope in a free consultation and share a quote based on your requirement.',
-  ctas: [
-    { label: 'Book a free consultation', to: '/book-a-demo', primary: true },
-    { label: 'See our software', to: '/software', primary: false },
-  ],
+  body: 'Tell us how your business works today. We discuss the scope in a free consultation and share a quote based on your requirement.',
 }
 
 export const CASE_STUDIES = {
@@ -83,7 +85,10 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Manufacturer CRM', 'manufacturer-crm'),
     datePublished: PUBLISHED,
-    images: [img('manufacturer-crm-dashboard', 800, 578, 'Manufacturer CRM dashboard with open leads, orders, a sales against target chart and service tickets', 'The CRM dashboard shows leads, orders, sales against target and open service tickets.')],
+    images: [
+      img('manufacturer-crm-dashboard', 1168, 844, 'Manufacturer CRM dashboard with open leads, orders, a sales against target chart and service tickets', 'The CRM dashboard shows leads, orders, sales against target and open service tickets.'),
+      img('manufacturer-crm-quotation', 1168, 650, 'Quotation builder with customer, product, finish and quantity fields beside a quotation preview with GST', 'The quotation builder: pick a product and finish, and the quotation fills in beside it.'),
+    ],
   },
 
   'restoration-services-platform': {
@@ -127,7 +132,7 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Restoration Services Platform', 'restoration-services-platform'),
     datePublished: PUBLISHED,
-    images: [img('restoration-platform-survey-app', 610, 450, 'Surveyor mobile app in offline mode, listing bathroom fittings with condition and a restore or replace choice', 'The surveyor app records each fitting, its condition and a restore or replace choice, even when offline.')],
+    images: [img('restoration-platform-survey-app', 891, 657, 'Surveyor mobile app in offline mode, listing bathroom fittings with condition and a restore or replace choice', 'The surveyor app records each fitting, its condition and a restore or replace choice, even when offline.', 610)],
   },
 
   'gym-crm': {
@@ -171,8 +176,8 @@ export const CASE_STUDIES = {
     breadcrumb: crumbs('Gym CRM', 'gym-crm'),
     datePublished: PUBLISHED,
     images: [
-      img('gym-crm-today', 435, 777, 'Today screen of the gym CRM on a phone in Hindi, showing members, check-ins, fees due and calls', 'The Today screen in Hindi shows check-ins, fees due and calls to make.'),
-      img('gym-crm-members', 435, 777, 'Gym member list in Hindi with green, amber and red fee colour bands', 'The member list uses colour bands to show how many days are left on each plan.'),
+      phone('gym-crm-today', 'Today screen of the gym CRM on a phone in Hindi, showing members, check-ins, fees due and calls', 'The Today screen in Hindi shows check-ins, fees due and calls to make.'),
+      phone('gym-crm-members', 'Gym member list in Hindi with green, amber and red fee colour bands', 'The member list uses colour bands to show how many days are left on each plan.'),
     ],
   },
 
@@ -216,7 +221,11 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Serviced-Apartment PMS', 'serviced-apartment-pms'),
     datePublished: PUBLISHED,
-    images: [],
+    // Cropped on purpose: the full screens name the neighbourhoods of the properties, which could hint at the client.
+    images: [
+      img('serviced-apartment-bookings', 835, 620, 'Room calendar with one row for each apartment and a coloured bar for each guest stay', 'The room calendar: one row for each apartment, one bar for each stay.'),
+      img('serviced-apartment-folio', 834, 338, 'Guest folio with room nights, GST, advance payment, balance due and a button to generate the GST invoice', 'The guest folio adds GST and leads to the invoice.'),
+    ],
   },
 
   'eco-resort-booking': {
@@ -258,7 +267,7 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Eco-Resort Booking Platform', 'eco-resort-booking'),
     datePublished: PUBLISHED,
-    images: [img('resort-booking-book', 800, 395, 'Resort booking form with check-in date, check-out date, adults, children and a search rooms button', 'The booking form checks dates first and leaves out blocked dates and existing bookings.')],
+    images: [img('resort-booking-book', 1168, 577, 'Resort booking form with check-in date, check-out date, adults, children and a search rooms button', 'The booking form checks dates first and leaves out blocked dates and existing bookings.')],
   },
 
   'hospital-website-cms': {
@@ -300,8 +309,8 @@ export const CASE_STUDIES = {
     breadcrumb: crumbs('Hospital Website and CMS', 'hospital-website-cms'),
     datePublished: PUBLISHED,
     images: [
-      img('hospital-website-doctors', 800, 578, 'Find a doctor page with speciality filters and doctor cards showing OPD timings', 'Patients filter doctors by speciality and see OPD timings. The doctors shown are fictional.'),
-      img('hospital-website-appointment', 800, 455, 'Hospital appointment form with name, mobile number, doctor, preferred date and concern', 'The appointment form asks for the doctor, preferred date and concern.'),
+      img('hospital-website-doctors', 1168, 844, 'Find a doctor page with speciality filters and doctor cards showing OPD timings', 'Patients filter doctors by speciality and see OPD timings. The doctors shown are fictional.'),
+      img('hospital-website-appointment', 1168, 664, 'Hospital appointment form with name, mobile number, doctor, preferred date and concern', 'The appointment form asks for the doctor, preferred date and concern.'),
     ],
   },
 
@@ -345,8 +354,8 @@ export const CASE_STUDIES = {
     breadcrumb: crumbs('Hair Clinic Platform', 'hair-clinic-platform'),
     datePublished: PUBLISHED,
     images: [
-      img('hair-clinic-platform-scan', 800, 330, 'First question of the hair assessment, asking where the visitor notices hair loss most', 'The scan funnel starts with a short hair assessment.'),
-      img('hair-clinic-platform-doctor-calendar', 800, 578, 'Doctor portal calendar with video consultation bookings across a month', 'New bookings appear in the doctor’s calendar.'),
+      img('hair-clinic-platform-doctor-calendar', 1168, 844, 'Doctor portal calendar with video consultation bookings across a month', 'New bookings appear in the doctor’s calendar.'),
+      img('hair-clinic-platform-scan', 1168, 482, 'First question of the hair assessment, asking where the visitor notices hair loss most', 'The scan funnel starts with a short hair assessment.'),
     ],
   },
 
@@ -388,7 +397,7 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Skincare Brand Platform', 'skincare-brand-platform'),
     datePublished: PUBLISHED,
-    images: [img('skincare-platform-quiz', 608, 350, 'First question of the skin quiz with options such as acne, pigmentation, dark circles and dryness', 'The quiz begins with the shopper’s main skin concern.')],
+    images: [img('skincare-platform-quiz', 888, 511, 'First question of the skin quiz with options such as acne, pigmentation, dark circles and dryness', 'The quiz begins with the shopper’s main skin concern.', 608)],
   },
 
   'nri-advisory-platform': {
@@ -430,8 +439,8 @@ export const CASE_STUDIES = {
     breadcrumb: crumbs('NRI Advisory Platform', 'nri-advisory-platform'),
     datePublished: PUBLISHED,
     images: [
-      img('nri-advisory-assessment', 800, 240, 'Risk assessment question about the age of a parent or elder relative in India', 'The assessment asks one simple question at a time.'),
-      img('nri-advisory-portal', 800, 545, 'Client portal with an action plan, document vault and advisor messages', 'The client portal holds the action plan, documents and messages.'),
+      img('nri-advisory-portal', 1168, 795, 'Client portal with an action plan, document vault and advisor messages', 'The client portal holds the action plan, documents and messages.'),
+      img('nri-advisory-assessment', 1168, 350, 'Risk assessment question about the age of a parent or elder relative in India', 'The assessment asks one simple question at a time.'),
     ],
   },
 
@@ -470,7 +479,10 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Premium Gym Website', 'premium-gym-website'),
     datePublished: PUBLISHED,
-    images: [img('premium-gym-website-trial', 800, 293, 'Free trial form of the gym website asking for name, mobile number, goal and preferred time', 'The free-trial form asks for the visitor’s goal and preferred time.')],
+    images: [
+      img('premium-gym-website-tour', 837, 749, 'Dark gym website home page with a free trial button and six group programs', 'The home page leads with the free trial, then the group programs.'),
+      img('premium-gym-website-trial', 1168, 428, 'Free trial form of the gym website asking for name, mobile number, goal and preferred time', 'The free-trial form asks for the visitor’s goal and preferred time.'),
+    ],
   },
 
   'gym-whatsapp-crm': {
@@ -510,7 +522,10 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Gym WhatsApp CRM', 'gym-whatsapp-crm'),
     datePublished: PUBLISHED,
-    images: [img('gym-whatsapp-crm-inbox', 800, 521, 'Prototype inbox with WhatsApp enquiries handled by the Riya bot and a lead panel on the right', 'The prototype inbox lists the bot’s WhatsApp chats.')],
+    images: [
+      img('gym-whatsapp-crm-dashboard', 1168, 844, 'Prototype gym dashboard with leads, trials booked, a 14-day chart, outcomes and an enquiry funnel', 'The prototype dashboard counts leads and trials. The figures are samples.'),
+      img('gym-whatsapp-crm-inbox', 1168, 760, 'Prototype inbox with WhatsApp enquiries handled by the Riya bot and a lead panel on the right', 'The prototype inbox lists the bot’s WhatsApp chats.'),
+    ],
   },
 
   'hospital-opd-system': {
@@ -596,8 +611,8 @@ export const CASE_STUDIES = {
     breadcrumb: crumbs('AGENTiX Platform', 'agentix-whatsapp-crm'),
     datePublished: PUBLISHED,
     images: [
-      img('agentix-conversations', 800, 578, 'AGENTiX shared inbox with a WhatsApp chat in which the AI agent books an appointment', 'The AI agent offers slots and books an appointment inside a WhatsApp chat.'),
-      img('agentix-crm', 800, 400, 'AGENTiX CRM board with new, warm and hot lead columns', 'The CRM board groups leads as new, warm and hot.'),
+      img('agentix-inbox', 1168, 770, 'AGENTiX shared inbox with a WhatsApp chat in which the AI agent books an appointment', 'The AI agent offers slots and books an appointment inside a WhatsApp chat.'),
+      img('agentix-crm', 1168, 584, 'AGENTiX CRM board with new, warm and hot lead columns', 'The CRM board groups leads as new, warm and hot.'),
     ],
   },
 
@@ -641,8 +656,8 @@ export const CASE_STUDIES = {
     breadcrumb: crumbs('SocialFlow', 'socialflow-instagram-automation'),
     datePublished: PUBLISHED,
     images: [
-      img('socialflow-inbox', 800, 578, 'SocialFlow unified inbox with an AI reply that cites its source document', 'The AI reply names the document it used.'),
-      img('socialflow-comment-dm', 800, 578, 'SocialFlow comment-to-DM rule for a post that asks people to comment PRICE', 'A comment-to-DM rule for the keyword PRICE, with a follow check.'),
+      img('socialflow-inbox', 1168, 844, 'SocialFlow unified inbox with an AI reply that cites its source document', 'The AI reply names the document it used.'),
+      img('socialflow-comment-dm', 1168, 844, 'SocialFlow comment-to-DM rule for a post that asks people to comment PRICE', 'A comment-to-DM rule for the keyword PRICE, with a follow check.'),
     ],
   },
 
@@ -684,7 +699,10 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('VoiceCRM', 'voicecrm-ai-calls'),
     datePublished: PUBLISHED,
-    images: [img('voicecrm-dashboard', 800, 578, 'VoiceCRM prototype dashboard with calls per day, call outcomes and an enquiry funnel', 'The prototype dashboard shows calls per day, outcomes and the enquiry funnel. The figures are samples.')],
+    images: [
+      img('voicecrm-dashboard', 1168, 844, 'VoiceCRM prototype dashboard with calls per day, call outcomes and an enquiry funnel', 'The prototype dashboard shows calls per day, outcomes and the enquiry funnel. The figures are samples.'),
+      img('voicecrm-live-calls', 1168, 532, 'VoiceCRM prototype board with two calls in progress, each with a live transcript, sentiment and lead score', 'Calls in progress, with a live transcript and a lead score.'),
+    ],
   },
 
   'agentix-hims': {
@@ -727,7 +745,7 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('Agentix HIMS', 'agentix-hims'),
     datePublished: PUBLISHED,
-    images: [img('agentix-hims-doctor', 800, 578, 'Agentix HIMS prototype doctor workspace with a patient summary and a drug interaction alert', 'The doctor workspace shows a drug interaction alert for a fictional patient. It is not medical advice.')],
+    images: [img('agentix-hims-doctor', 1168, 844, 'Agentix HIMS prototype doctor workspace with a patient summary and a drug interaction alert', 'The doctor workspace shows a drug interaction alert for a fictional patient. It is not medical advice.')],
   },
 
   'socialpush-publishing': {
@@ -768,7 +786,7 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('SocialPush', 'socialpush-publishing'),
     datePublished: PUBLISHED,
-    images: [img('socialpush-calendar', 800, 530, 'SocialPush content calendar with scheduled posts across a month', 'The calendar shows scheduled posts by day.')],
+    images: [img('socialpush-calendar', 1168, 774, 'SocialPush content calendar with scheduled posts across a month', 'The calendar shows scheduled posts by day.')],
   },
 
   'youtube-video-automation': {
@@ -809,11 +827,41 @@ export const CASE_STUDIES = {
     ],
     breadcrumb: crumbs('YT-Automation', 'youtube-video-automation'),
     datePublished: PUBLISHED,
-    images: [img('yt-automation-pipeline', 800, 578, 'YT-Automation pipeline listing research, script, voice, keyframes, motion clips, captions and human review', 'The pipeline lists each production step, with human review before publishing.')],
+    images: [
+      img('yt-automation-scenes', 1168, 574, 'YT-Automation scenes screen with three cartoon keyframes of a village in a storm', 'Keyframes made by the pipeline, before they become motion clips.'),
+      img('yt-automation-pipeline', 1168, 844, 'YT-Automation pipeline listing research, script, voice, keyframes, motion clips, captions and human review', 'The pipeline lists each production step, with human review before publishing.'),
+    ],
   },
 }
 
-export const CASE_STUDY_LIST = Object.values(CASE_STUDIES)
+/**
+ * How each project is presented on /case-studies, in order of importance.
+ * line: one plain sentence. mat: background behind the picture.
+ * crop: which part of the first picture a small tile shows (x, y = share of the picture skipped, z = zoom).
+ */
+const SIDEBAR = { x: 0.237, y: 0, z: 1.95 }
+const VIEW = {
+  'serviced-apartment-pms': { line: 'Bookings, GST invoices, housekeeping and owner payouts for several properties.', mat: '#E9E1D3', crop: { x: 0, y: 0, z: 1.5 } },
+  'gym-crm': { line: 'Fees, renewals and reminders on the owner’s phone, in Hindi first.', mat: '#F0DCD8' },
+  'hospital-website-cms': { line: 'Patients find a doctor, and staff see which advertisement brought each enquiry.', mat: '#EFDDDE', crop: SIDEBAR },
+  'manufacturer-crm': { line: 'From the product catalogue to a PDF quotation to a dealer’s order.', mat: '#E4DFD6', crop: SIDEBAR },
+  'premium-gym-website': { line: 'Classes, plans and a free-trial form that alerts the sales desk.', mat: '#DDDCDF', crop: { x: 0, y: 0, z: 1.35 } },
+  'skincare-brand-platform': { line: 'A skin quiz with safety rules, then an order on WhatsApp.', mat: '#F2E0D6', crop: { x: 0, y: 0, z: 1.4 } },
+  'nri-advisory-platform': { line: 'Guided questions, a three-colour verdict and a client portal.', mat: '#EDE5CF', crop: SIDEBAR },
+  'eco-resort-booking': { line: 'Guests check dates, book a room and pay on the resort’s own website.', mat: '#DBE5DB', crop: SIDEBAR },
+  'restoration-services-platform': { line: 'One job, from enquiry and site survey to invoice and warranty.', mat: '#D6E6E3', crop: { x: 0.24, y: 0, z: 1.6 } },
+  'hair-clinic-platform': { line: 'Scalp scan, video consult and refills for a doctor-led brand.', mat: '#DAE1EB', crop: { x: 0.237, y: 0.1, z: 1.95 } },
+  'gym-whatsapp-crm': { line: 'A WhatsApp bot talks to gym leads, and a dashboard scores them.', mat: '#D8E8DD', crop: SIDEBAR },
+  'hospital-opd-system': { line: 'One visit followed from registration to pharmacy, in English and Hindi.', mat: '#12141A', words: ['Registration', 'Queue', 'Vitals', 'Consultation', 'Billing', 'Pharmacy'], at: 3 },
+  'agentix-whatsapp-crm': { line: 'An AI agent for WhatsApp and Instagram, with a CRM behind it.', mat: '#F6E3D8', crop: SIDEBAR },
+  'socialflow-instagram-automation': { line: 'Comment a keyword on a post, and the link arrives by direct message.', mat: '#EEDCEA', crop: SIDEBAR },
+  'voicecrm-ai-calls': { line: 'Each AI call becomes a transcript, a score and a follow-up task.', mat: '#DFDFF2', crop: SIDEBAR },
+  'agentix-hims': { line: '24 role portals around one patient record.', mat: '#D5E6E7', crop: SIDEBAR },
+  'youtube-video-automation': { line: 'From an idea to a finished video, with a person approving each one.', mat: '#E3DDE0', crop: { x: 0.25, y: 0.3, z: 1.7 } },
+  'socialpush-publishing': { line: 'Write one post and publish it to six platforms.', mat: '#D8E8F1', crop: SIDEBAR },
+}
+
+export const CASE_STUDY_LIST = Object.entries(VIEW).map(([slug, view]) => Object.assign(CASE_STUDIES[slug], view))
 export const getCaseStudy = (slug) => (Object.prototype.hasOwnProperty.call(CASE_STUDIES, slug) ? CASE_STUDIES[slug] : undefined)
 
 /** The two groups on /case-studies, always shown apart. `more` = smaller projects without a page of their own. */
@@ -821,7 +869,6 @@ export const CASE_STUDY_GROUPS = [
   {
     id: 'client-projects',
     heading: 'What has AGENTiX built for clients?',
-    intro: 'AGENTiX has worked on projects in manufacturing, fitness, healthcare, hospitality, retail and advisory services. The projects below were made for clients, whose names we keep private. A project marked Prototype is a demonstration only, and we do not claim that the client uses it.',
     items: CASE_STUDY_LIST.filter((c) => c.group === 'client'),
     moreHeading: 'Smaller client projects',
     more: [
@@ -836,7 +883,7 @@ export const CASE_STUDY_GROUPS = [
   {
     id: 'agentix-products',
     heading: 'Which products has AGENTiX built for itself?',
-    intro: 'AGENTiX also designs and builds its own software. These are AGENTiX products, not client projects. They cover WhatsApp and Instagram automation, voice calls, hospital software and content publishing. Some are live, and others are still in development or are prototypes.',
+    intro: 'These are AGENTiX products, not client projects. Some are live, and others are still in development or are prototypes.',
     items: CASE_STUDY_LIST.filter((c) => c.group === 'product'),
     moreHeading: 'Smaller AGENTiX tools',
     more: [

@@ -6,12 +6,11 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'Business Automation Solutions',
-  heading: 'Business Automation Solutions, Department by Department',
+  heading: 'Business automation solutions, department by department',
   body: 'Find the solution for the problem you have: missed calls, late follow-ups, manual invoices, scattered HR records or slow approvals. AGENTiX builds each one around your workflow.',
   ctas: [
-    { label: 'Book a Free Demo', to: '/book-a-demo', primary: true },
-    { label: 'Find Your Solution', to: '/solutions#which-solution', primary: false },
+    { label: 'Book a free demo', to: '/book-a-demo', primary: true },
+    { label: 'Find your solution', to: '/solutions#which-solution', primary: false },
   ],
 }
 
@@ -22,7 +21,8 @@ export const fit = {
     text: 'AGENTiX builds business automation for sales, marketing, HR, finance, operations, supply chain, manufacturing and hospitals. Each solution combines software, such as a CRM or a workflow, with AI agents that reply, read or remind. The solutions suit Indian businesses whose work is spread over WhatsApp, calls, Excel and Tally. Most start with one problem in one department, and add more only after the first part is used every day.',
   },
   heading: 'Which solution fits which problem?',
-  intro: 'Pick the row that sounds most like your business. The last column shows what you should have ready before you start.',
+  intro: 'Pick the row that sounds most like your business. ',
+  introNeed: 'The last column shows what you should have ready before you start.',
   cols: ['Your problem', 'Solution that fits', 'What it does', 'What you need first'],
   rows: [
     { problem: 'Leads are lost because follow-up is late', solution: 'Sales automation', to: '/solutions/sales-automation', does: 'Puts every enquiry in one CRM, qualifies it and reminds the owner', need: 'Your sales stages and qualifying questions' },
@@ -39,74 +39,78 @@ export const fit = {
   ],
 }
 
-export const categories = ['All', 'Sales & Revenue', 'Customer Support', 'Marketing', 'Operations', 'Analytics']
-
-// icon keys map to lucide icons in the component
 export const items = [
-  { name: 'Multi-Channel Outreach', category: 'Marketing', icon: 'outreach', tagline: 'Campaigns with replies in one CRM',
+  { name: 'Multi-channel outreach', to: '/solutions/marketing-automation', tagline: 'Campaigns with replies in one CRM',
     desc: 'Send approved campaigns on WhatsApp and email, and collect replies from chat, Instagram and calls in one CRM. Messages go only to people who agreed to receive them.',
     features: ['WhatsApp templates approved by Meta', 'Customer groups', 'Replies saved in the CRM', 'Follow-up by the lead owner'] },
-  { name: 'AI Lead Qualification', category: 'Sales & Revenue', icon: 'qualify', tagline: 'Know which lead to call first',
+  { name: 'AI lead qualification', to: '/solutions/sales-automation', tagline: 'Know which lead to call first',
     desc: 'The system asks each new enquirer your qualifying questions and tags the lead hot, warm or cold by your rules. A salesperson gets the lead with the answers.',
     features: ['Your own questions', 'Hot, warm and cold tags', 'Assignment by area or product', 'Reminders for open leads'] },
-  { name: 'AI Sales Agent', category: 'Sales & Revenue', icon: 'sales', tagline: 'First reply and follow-up',
+  { name: 'AI sales agent', to: '/technology/sales-agent', tagline: 'First reply and follow-up',
     desc: 'An AI sales agent replies to new enquiries on WhatsApp, collects details, books a meeting slot and hands interested buyers to your salesperson.',
     features: ['Replies after office hours', 'Hindi and English', 'Meeting booking', 'Chat summary for the salesperson'] },
-  { name: 'AI Support Agent', category: 'Customer Support', icon: 'support', tagline: 'Answers from your own content',
+  { name: 'AI support agent', to: '/technology/support-agent', tagline: 'Answers from your own content',
     desc: 'An AI support agent answers repeated questions from content you have approved. It passes complaints and unclear questions to a person with the full conversation.',
     features: ['Approved answers only', 'Handover to a person', 'Hindi and English', 'List of unanswered questions'] },
-  { name: 'AI Content Engine', category: 'Marketing', icon: 'content', tagline: 'Drafts for your team to edit',
+  { name: 'AI content engine', to: '/ai-studio', tagline: 'Drafts for your team to edit',
     desc: 'AI prepares outlines, drafts and captions from your brief and brand notes. Your team edits and approves, and the calendar publishes on the planned date.',
     features: ['Briefs and outlines', 'Drafts and captions', 'Approval step', 'Content calendar'] },
-  { name: 'Business Intelligence', category: 'Analytics', icon: 'analytics', tagline: 'One dashboard for daily numbers',
+  { name: 'Business intelligence', to: '/technology/analytics-agent', tagline: 'One dashboard for daily numbers',
     desc: 'Bring sales, enquiry and operations numbers from your tools into one dashboard, and get an alert when a number crosses the limit you set.',
     features: ['Data from connected tools', 'Limits set by you', 'WhatsApp or email alerts', 'Weekly summary'] },
-  { name: 'HR & Ops Automation', category: 'Operations', icon: 'hr', tagline: 'Hiring, joining and leave',
+  { name: 'HR and ops automation', to: '/solutions/hrms-hiring', tagline: 'Hiring, joining and leave',
     desc: 'Sort applications by your criteria, schedule interviews, collect joining documents and manage leave in one HR system. HR takes the decisions.',
     features: ['Resume comparison with reasons', 'Interview scheduling', 'Joining checklist', 'Leave requests'] },
-  { name: 'E-commerce Automation', category: 'Sales & Revenue', icon: 'ecom', tagline: 'Product questions to order updates',
+  { name: 'E-commerce automation', to: '/industries/retail-ecommerce', tagline: 'Product questions to order updates',
     desc: 'Answer product questions on WhatsApp and Instagram, share catalogue and payment links, and send order updates from your store data.',
     features: ['Product answers in chat', 'Catalogue and payment links', 'Order status messages', 'Follow-up reminders'] },
-  { name: 'Workflow Automation', category: 'Operations', icon: 'workflow', tagline: 'Tasks that move by themselves',
+  { name: 'Workflow automation', to: '/solutions/operations', tagline: 'Tasks that move by themselves',
     desc: 'Give each task an owner, a due date and a next step. Approvals follow your rules, and late items appear on a daily list.',
     features: ['Approval rules', 'Document reading', 'Late task list', 'Connections through APIs or files'] },
-  { name: 'AI Voice Agent', category: 'Customer Support', icon: 'voice', tagline: 'Answers business calls',
+  { name: 'AI voice agent', to: '/software/ai-voice-agent', tagline: 'Answers business calls',
     desc: 'An AI voice agent answers and makes calls in Hindi and English, asks set questions, books appointments and sends your team a summary.',
     features: ['Hindi and English calls', 'Appointment booking', 'Transfer to a person', 'Call summary in the CRM'] },
 ]
 
+// The nine departments on the hero, in the order of the menu. `line` is the problem in the visitor's words.
+export const departments = [
+  { name: 'Sales', slug: 'sales-automation', page: 'sales automation', line: 'Leads are lost because follow-up is late.' },
+  { name: 'Marketing', slug: 'marketing-automation', page: 'marketing automation', line: 'Content and campaigns are planned and posted by hand.' },
+  { name: 'HR and hiring', slug: 'hrms-hiring', page: 'HRMS and hiring', line: 'Hiring, leave and staff queries run on Excel and chat.' },
+  { name: 'Accounts', slug: 'finance-accounts', page: 'finance automation', line: 'Staff type invoices and chase payments.' },
+  { name: 'Operations', slug: 'operations', page: 'operations automation', line: 'Approvals and tasks get stuck in chat groups.' },
+  { name: 'Supply chain', slug: 'supply-chain', page: 'supply chain automation', line: 'Stock runs out, or vendors deliver late.' },
+  { name: 'Calls and chat', slug: 'ai-voice-chat', page: 'voice and chat agents', line: 'Calls, WhatsApp and Instagram sit with different teams.' },
+  { name: 'Factory floor', slug: 'manufacturing', page: 'manufacturing automation', line: 'The plant runs on registers and next-day reports.' },
+  { name: 'Hospital', slug: 'hospital-management', page: 'hospital workflow', line: 'Departments pass paper slips.' },
+]
+
 export const process = {
-  eyebrow: 'How It Works',
   heading: 'How does a project with AGENTiX run?',
   body: 'Four steps. Scope, timeline and quote are agreed before the build starts.',
   steps: [
-    { no: '01', title: 'Free consultation', text: 'You show us how the work is done today. We tell you what is worth automating and what is not.' },
-    { no: '02', title: 'Scope and quote', text: 'We write down the workflow, screens, integrations and timeline, and share a quote for that scope.' },
-    { no: '03', title: 'Build and test', text: 'We build in stages, and your team tests with real examples before anything goes live.' },
-    { no: '04', title: 'Go live and support', text: 'We train your team, watch the first weeks closely and support the system as agreed in the contract.' },
+    { title: 'Free consultation', text: 'You show us how the work is done today. We tell you what is worth automating and what is not.' },
+    { title: 'Scope and quote', text: 'We write down the workflow, screens, integrations and timeline, and share a quote for that scope.' },
+    { title: 'Build and test', text: 'We build in stages, and your team tests with real examples before anything goes live.' },
+    { title: 'Go live and support', text: 'We train your team, watch the first weeks closely and support the system as agreed in the contract.' },
   ],
 }
 
-// Product demonstration showcase. `flows` document the customer journeys; the video block
-// stays hidden until videoSrc is set (AGX-016).
+// The steps inside each workflow.
 export const demo = {
-  eyebrow: 'Step by Step',
   heading: 'What happens inside each workflow?',
   body: 'Choose a workflow to see its steps, from the first customer message to the report.',
-  videoSrc: '',
-  videoBadge: 'Product Demo',
-  videoNote: 'Product walkthrough',
   flows: [
-    { key: 'whatsapp', name: 'WhatsApp Automation',
+    { key: 'whatsapp', name: 'WhatsApp automation',
       summary: 'From an approved campaign to a lead in the CRM.',
       steps: ['Meta approves the template', 'Campaign goes to opted-in customers', 'Customer replies', 'AI agent answers common questions', 'Agent asks qualifying questions', 'Chat is saved in the CRM', 'Lead is assigned to a salesperson', 'Salesperson follows up'] },
-    { key: 'voice', name: 'AI Voice Agent',
+    { key: 'voice', name: 'AI voice agent',
       summary: 'From a ringing phone to a summary for your team.',
       steps: ['Customer calls your number', 'Agent greets the caller', 'Caller explains the need', 'Agent asks set questions', 'Agent books or takes a message', 'Call is transferred if needed', 'Summary is saved in the CRM'] },
-    { key: 'crm', name: 'CRM Flow',
+    { key: 'crm', name: 'CRM flow',
       summary: 'From a new lead to won or lost.',
       steps: ['Lead is created', 'Owner is assigned', 'Stage is updated', 'Follow-up date is set', 'Reminder is sent', 'Notes and chats are added', 'Lead is won or lost', 'Report is updated'] },
-    { key: 'omnichannel', name: 'Multi-Channel',
+    { key: 'omnichannel', name: 'Multi-channel',
       summary: 'Different channels, one customer record.',
       steps: ['WhatsApp messages', 'Phone calls', 'Instagram comments and DMs', 'Website forms and chat', 'Email', 'One CRM record for the customer'] },
     { key: 'analytics', name: 'Reports',
@@ -116,7 +120,6 @@ export const demo = {
 }
 
 export const compare = {
-  eyebrow: 'The Difference',
   heading: 'What changes when a manual process is automated?',
   cols: ['Task', 'Manual', 'Automated'],
   rows: [
@@ -129,7 +132,7 @@ export const compare = {
 }
 
 export const faq = {
-  heading: 'Business Automation: Common Questions',
+  heading: 'Business automation: common questions',
   items: [
     { q: 'What is business automation?', a: 'Business automation is software that carries out repeated steps, such as replying to enquiries, sending reminders, reading invoices or moving approvals, by rules you set. People handle decisions, exceptions and customer relationships.' },
     { q: 'Where should a small business start with automation?', a: 'Start with one problem that happens every day and costs you customers or time. For many small businesses that is missed enquiries, so a WhatsApp CRM or an AI agent for first replies is a sensible first step.' },
@@ -141,11 +144,10 @@ export const faq = {
 }
 
 export const finalCta = {
-  eyebrow: 'Free Consultation',
-  heading: 'Not Sure Which Solution You Need?',
+  heading: 'Not sure which solution you need?',
   body: 'Tell us where work gets stuck. We will suggest one place to start, or tell you if you do not need new software yet.',
   ctas: [
-    { label: 'Book a Free Demo', to: '/book-a-demo', primary: true },
+    { label: 'Book a free demo', to: '/book-a-demo', primary: true },
     { label: 'Contact AGENTiX', to: '/contact', primary: false },
   ],
 }

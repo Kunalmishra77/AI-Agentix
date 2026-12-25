@@ -1,108 +1,59 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, m as motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Section from '../common/Section'
-import SectionHeading from '../common/SectionHeading'
-import Placeholder from '../common/Placeholder'
+import { RecordScene } from '../scenes'
 import { industries } from '../../data/home'
-import { cn } from '../../lib/cn'
 import { tabKeyHandler } from '../../lib/tabKeys'
+import { cn } from '../../lib/cn'
 
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+
+/** (d) Choose a business, the same screen refills with its records. Every panel and link is in the HTML. */
 export default function Industries() {
-  const [active, setActive] = useState(0)
-  const it = industries.items[active]
-
+  const [on, setOn] = useState(0)
+  const { items, all } = industries
+  const onKeyDown = tabKeyHandler(items.length, on, setOn, 'ind')
+  const pick = (i) => (e) => {
+    setOn(i)
+    const row = e.currentTarget.parentElement
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: e.currentTarget.offsetLeft - 20, behavior: 'smooth' })
+  }
   return (
-    <Section tone="alt">
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <SectionHeading variant="stacked" eyebrow={industries.eyebrow} heading={industries.heading} max="max-w-xl" />
-        <Link to={industries.link.to} className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-heading hover:text-accent">
-          {industries.link.label}
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </Link>
-      </div>
-
-      <div className="mt-12 overflow-hidden rounded-2xl border border-line bg-white">
-        {/* panel: image left, content right */}
-        <div id="ind-panel" role="tabpanel" aria-labelledby={`ind-tab-${active}`} className="grid md:grid-cols-2">
-          <div className="p-4 md:p-5">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.35 }}
-                className="group h-full overflow-hidden rounded-xl"
-              >
-                {it.image ? (
-                  <img
-                    src={it.image}
-                    alt={`AI for ${it.name}`}
-                    loading="lazy"
-                    decoding="async"
-                    width="1600"
-                    height="900"
-                    className="h-full min-h-[240px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <Placeholder
-                    label={`industry-visual: ${it.name}`}
-                    className="h-full min-h-[240px] transition-transform duration-500 group-hover:scale-105"
-                  />
+    <Section className="overflow-hidden py-12 md:py-24">
+      <div className="grid gap-x-16 lg:grid-cols-12 lg:gap-x-20">
+        <div className="min-w-0 lg:col-span-5">
+          <h2 className="text-h2">{industries.heading}</h2>
+          <div
+            role="tablist" aria-label="Industries" onKeyDown={onKeyDown}
+            className="no-scrollbar relative -mx-5 mt-5 flex gap-6 overflow-x-auto px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-8 lg:block lg:px-0"
+          >
+            {items.map((it, i) => (
+              <button
+                key={it.to} type="button" role="tab" id={`ind-tab-${i}`} aria-controls={`ind-panel-${i}`} aria-selected={on === i} tabIndex={on === i ? 0 : -1}
+                onClick={pick(i)}
+                className={cn(
+                  'shrink-0 whitespace-nowrap border-b-2 py-3 text-left font-display text-h4 transition-colors lg:block lg:w-full lg:border-b lg:border-line lg:py-3 lg:text-h3', FOCUS,
+                  on === i ? 'border-accent text-heading lg:!border-accent' : 'border-transparent text-body-soft hover:text-heading',
                 )}
-              </motion.div>
-            </AnimatePresence>
+              >
+                {it.name}
+              </button>
+            ))}
           </div>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, x: 14 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -14 }}
-              transition={{ duration: 0.35 }}
-              className="flex flex-col justify-center p-8 md:p-12"
-            >
-              <h3 className="text-3xl font-bold text-heading">AI for {it.name}</h3>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-body">{it.desc}</p>
-              <div className="mt-6 max-w-md border-l-2 border-accent pl-4">
-                <p className="text-sm font-bold text-heading">{it.note.k}</p>
-                <p className="mt-1 text-sm leading-relaxed text-body">{it.note.v}</p>
-              </div>
-              <Link to={it.to} className="group mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent">
-                Explore {it.name}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </motion.div>
-          </AnimatePresence>
         </div>
 
-        {/* tab row */}
-        <div
-          role="tablist"
-          aria-label="Industries"
-          onKeyDown={tabKeyHandler(industries.items.length, active, setActive, 'ind')}
-          className="grid grid-cols-2 border-t border-line sm:grid-cols-4 lg:grid-cols-7"
-        >
-          {industries.items.map((x, i) => (
-            <button
-              key={x.name}
-              id={`ind-tab-${i}`}
-              role="tab"
-              aria-selected={i === active}
-              aria-controls="ind-panel"
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={cn(
-                'border-line px-3 py-4 text-xs font-semibold transition-colors sm:text-sm [&:not(:last-child)]:border-r [&:nth-child(-n+5)]:border-b sm:[&:nth-child(-n+4)]:border-b lg:[&]:border-b-0',
-                i === active ? 'bg-ink text-accent' : 'bg-white text-body hover:bg-surface-alt hover:text-heading',
-              )}
-            >
-              {x.name}
-            </button>
+        <div className="mt-6 min-w-0 lg:col-span-7 lg:mt-0">
+          {items.map((it, i) => (
+            <div key={it.to} role="tabpanel" id={`ind-panel-${i}`} aria-labelledby={`ind-tab-${i}`} hidden={on !== i}>
+              {on === i && <RecordScene tone="light" {...it.scene} />}
+              <p className="mt-6 text-lead text-heading">{it.desc}</p>
+              <Link to={it.to} className={cn('mt-2 inline-flex items-center gap-2 rounded py-2 text-base font-semibold text-heading underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-accent', FOCUS)}>
+                {it.link} <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </div>
           ))}
+          <Link to={all.to} className={cn('inline-block rounded py-2 text-base text-body underline decoration-line decoration-2 underline-offset-[6px] hover:decoration-accent', FOCUS)}>{all.label}</Link>
         </div>
       </div>
     </Section>

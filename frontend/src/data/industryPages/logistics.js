@@ -2,20 +2,17 @@
 
 export default {
   slug: 'logistics',
-  heroImage: '/images/hero-ind-logistics.webp',
   meta: {
     title: 'AI & Software for Logistics in India | AGENTiX',
     description: 'Shipment updates, driver and customer messages and dispatch follow-ups on WhatsApp with AI agents. By AGENTiX, Dwarka, Delhi. Book a free demo.',
   },
   hero: {
-    eyebrow: 'Logistics',
-    heading: 'Shipment Updates and Quote Follow-Ups Without the Phone Calls',
+    heading: 'Shipment updates and quotes without the phone calls',
     subheading: 'WhatsApp agents and a CRM for transporters, couriers and delivery companies, so customers get a status and new quote requests get a reply.',
     ctas: [
-      { label: 'Book a Free Demo', to: '/book-a-demo', primary: true },
-      { label: 'Supply Chain Solution', to: '/solutions/supply-chain', primary: false },
+      { label: 'Book a free demo', to: '/book-a-demo', primary: true },
+      { label: 'Supply chain solution', to: '/solutions/supply-chain', primary: false },
     ],
-    tags: ['Order status', 'Quote requests', 'Driver updates', 'Proof of delivery', 'Payment reminders'],
   },
   quickAnswer: {
     heading: 'What does AGENTiX build for logistics companies?',
@@ -23,47 +20,39 @@ export default {
     more: 'If your main problem is stock and purchasing, see [supply chain automation for stock and vendors](/solutions/supply-chain).',
   },
   solutions: {
-    eyebrow: 'What We Set Up',
     heading: 'Which logistics tasks can be automated?',
     items: [
-      { name: 'Status Replies', image: '/images/chat-support.webp',
-        desc: 'A customer sends the order or docket number on WhatsApp and gets the last status your team or software recorded. Unclear or delayed orders go to a person.',
+      { name: 'Status replies', desc: 'A customer sends the order or docket number on WhatsApp and gets the last status your team or software recorded. Unclear or delayed orders go to a person.',
         points: ['Search by docket number', 'Last recorded status', 'Delay passed to the office', 'Hindi and English'] },
-      { name: 'Quote Requests', image: '/images/lead-scoring.webp',
-        desc: 'The agent collects pickup, drop, load type, weight and date. The CRM gives the request to a salesperson, who prices it and follows up.',
+      { name: 'Quote requests', desc: 'The agent collects pickup, drop, load type, weight and date. The CRM gives the request to a salesperson, who prices it and follows up.',
         points: ['Route and load details', 'Assigned salesperson', 'Follow-up reminder', 'Won and lost quotes'] },
-      { name: 'Driver Updates', image: '/images/logistics-fleet.webp',
-        desc: 'Drivers send pickup, delay and delivery updates in a simple WhatsApp format, with a photo of the delivery proof. The office sees them against the order.',
+      { name: 'Driver updates', desc: 'Drivers send pickup, delay and delivery updates in a simple WhatsApp format, with a photo of the delivery proof. The office sees them against the order.',
         points: ['No new app for the basic setup', 'Photo of delivery proof', 'Delay reason', 'Update linked to the order'] },
-      { name: 'Dispatch and Billing Tools', image: '/images/workflow-automation.webp',
-        desc: 'When the basics run well, AGENTiX can build custom software for trip sheets, vehicle allocation, vendor bills and customer statements.',
+      { name: 'Dispatch and billing tools', desc: 'When the basics run well, AGENTiX can build custom software for trip sheets, vehicle allocation, vendor bills and customer statements.',
         points: ['Trip sheets', 'Vehicle and driver list', 'Customer statements', 'Payment due list'] },
     ],
   },
   segments: {
-    eyebrow: 'Who It Suits',
     heading: 'Which logistics businesses is this for?',
     items: [
       { name: 'Transporters', desc: 'Full-load and part-load enquiries, trip updates and payment follow-up.' },
-      { name: 'Courier & Last-Mile', desc: 'Many small deliveries and many status questions.' },
-      { name: 'Packers & Movers', desc: 'Quote requests from ads, with survey visits and follow-up.' },
+      { name: 'Courier & last-mile', desc: 'Many small deliveries and many status questions.' },
+      { name: 'Packers & movers', desc: 'Quote requests from ads, with survey visits and follow-up.' },
       { name: 'Warehouse & 3PL', desc: 'Client-wise requests, dispatch notices and reports.' },
     ],
   },
   process: {
-    eyebrow: 'The Workflow',
     heading: 'How does an order move through the system?',
     steps: [
-      { no: '01', title: 'Request', text: 'The customer sends a quote or booking request on WhatsApp.' },
-      { no: '02', title: 'Quote', text: 'A salesperson prices it, and the CRM sets a follow-up.' },
-      { no: '03', title: 'Dispatch', text: 'The office assigns a vehicle and records the trip.' },
-      { no: '04', title: 'Updates', text: 'The driver sends status messages, and the customer can ask any time.' },
-      { no: '05', title: 'Delivery proof', text: 'The photo is saved against the order.' },
-      { no: '06', title: 'Payment', text: 'The invoice goes out, and dues are followed up.' },
+      { title: 'Request', text: 'The customer sends a quote or booking request on WhatsApp.' },
+      { title: 'Quote', text: 'A salesperson prices it, and the CRM sets a follow-up.' },
+      { title: 'Dispatch', text: 'The office assigns a vehicle and records the trip.' },
+      { title: 'Updates', text: 'The driver sends status messages, and the customer can ask any time.' },
+      { title: 'Delivery proof', text: 'The photo is saved against the order.' },
+      { title: 'Payment', text: 'The invoice goes out, and dues are followed up.' },
     ],
   },
   scope: {
-    eyebrow: 'Before You Start',
     heading: 'What a logistics firm needs, and what stays with dispatch',
     items: [
       { title: 'What we need from you', points: ['How you record orders today', 'Status names your team uses', 'Common customer questions', 'One person who keeps status updated'] },
@@ -82,11 +71,11 @@ export default {
         'Driver and dispatch updates in one place, so the office sees the same information the customer is asking about.',
       ] },
       { h3: 'Who it does not suit', text: 'If you need a full transport management system with live GPS tracking, fleet telematics or warehouse robotics from day one, this is not the right starting point. We focus on customer messages, enquiries and follow-ups. Larger systems can be built as [custom software](/software/custom-software-development) later, once the basics run well.' },
-      { h3: 'Talk to us', text: 'Our office is in [Sector 5, Dwarka, New Delhi](/locations/dwarka). Tell us how orders and updates move in your business today and we will show you what can be set up first. [Contact AGENTiX](/contact) or [book a free demo](/book-a-demo).' },
+      { h3: 'Where we are', text: 'Our office is in [Sector 5, Dwarka, New Delhi](/locations/dwarka). Tell us how orders and updates move in your business today and we will show you what can be set up first. [Contact AGENTiX](/contact) or [book a free demo](/book-a-demo).' },
     ],
   },
   faq: {
-    heading: 'Logistics Automation: Common Questions',
+    heading: 'Logistics automation: common questions',
     items: [
       { q: 'Can customers check their order status on WhatsApp?', a: 'Yes. The WhatsApp AI agent can answer status questions from the details your team keeps updated, and it passes unusual questions to a person.' },
       { q: 'Do drivers need to install a new app?', a: 'Not for the basic setup. Drivers can keep sending updates on WhatsApp. If you need a separate driver app, AGENTiX can discuss it as custom software.' },
@@ -97,10 +86,10 @@ export default {
     ],
   },
   cta: {
-    heading: 'How Many Status Calls Did You Get Today?',
+    heading: 'How many status calls did you get today?',
     body: 'Tell us how orders and updates move in your business. We will show what can be set up first.',
     ctas: [
-      { label: 'Book a Free Demo', to: '/book-a-demo', primary: true },
+      { label: 'Book a free demo', to: '/book-a-demo', primary: true },
       { label: 'Contact AGENTiX', to: '/contact', primary: false },
     ],
   },

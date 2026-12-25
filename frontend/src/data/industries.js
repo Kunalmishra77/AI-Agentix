@@ -6,27 +6,26 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'Industries',
   heading: 'Software and AI agents for your industry',
   sub: 'AGENTiX builds WhatsApp CRM, AI agents and custom software for seven industries. A clinic books appointments, a hotel manages rooms and a manufacturer sends quotations, so each page shows the workflows that matter in that business.',
-  stat: { value: '7', label: 'industry pages with example workflows' },
 }
 
+// `run` finishes the sentence "I run a ..." on the hero.
 export const items = [
-  { slug: 'healthcare', name: 'Healthcare', icon: 'health', desc: 'Appointment bots, patient follow-up & billing AI' },
-  { slug: 'education', name: 'Education', icon: 'education', desc: 'Admissions automation & student engagement' },
-  { slug: 'hospitality', name: 'Hospitality', icon: 'hospitality', desc: 'Booking management & guest experience AI' },
-  { slug: 'real-estate', name: 'Real Estate', icon: 'realestate', desc: 'Lead nurturing & property recommendation AI' },
-  { slug: 'retail-ecommerce', name: 'Retail & E-commerce', icon: 'retail', desc: 'Personalisation, returns & inventory automation' },
-  { slug: 'manufacturing', name: 'Manufacturing', icon: 'factory', desc: 'Enquiries, dealers, quotations and service' },
-  { slug: 'logistics', name: 'Logistics', icon: 'truck', desc: 'Route optimisation & delivery status automation' },
+  { slug: 'healthcare', name: 'Healthcare', run: 'clinic or hospital', desc: 'Patient calls, appointments, reminders and hospital software' },
+  { slug: 'education', name: 'Education', run: 'school or coaching centre', desc: 'Admission enquiries, counsellor follow-up and fee reminders' },
+  { slug: 'hospitality', name: 'Hospitality', run: 'hotel or guest house', desc: 'Booking enquiries, guest messages, rooms and billing' },
+  { slug: 'real-estate', name: 'Real estate', run: 'property business', desc: 'Property leads, site visits and buyer follow-up' },
+  { slug: 'retail-ecommerce', name: 'Retail and e-commerce', run: 'shop or online store', desc: 'Product questions, payment links and order updates' },
+  { slug: 'manufacturing', name: 'Manufacturing', run: 'factory', desc: 'Enquiries, quotations, dealers and service requests' },
+  { slug: 'logistics', name: 'Logistics', run: 'transport company', desc: 'Order status, quote requests and driver updates' },
 ]
 
 export const cta = {
   heading: 'Don’t see your industry?',
-  body: 'If your team repeats the same steps every day, software can probably help. Book a free audit and we will look at your process with you.',
+  body: 'If your team repeats the same steps every day, software can probably help. Book a free demo and we will look at your process with you.',
   ctas: [
-    { label: 'Book a Free Audit', to: '/contact', primary: true },
-    { label: 'Explore Solutions', to: '/solutions', primary: false },
+    { label: 'Book a free demo', to: '/book-a-demo', primary: true },
+    { label: 'See solutions by department', to: '/solutions', primary: false },
   ],
 }

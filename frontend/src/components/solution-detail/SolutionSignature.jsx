@@ -12,12 +12,12 @@ const SIGNATURES = {
   dashboard: SignatureDashboard,
 }
 
-export default function SolutionSignature({ signature }) {
+export default function SolutionSignature({ signature, tone }) {
   if (!signature) return null
   const Cmp = SIGNATURES[signature.type]
   if (!Cmp) return null
   // Key by the signature's identity so switching solution pages client-side
   // remounts with fresh state instead of reusing the previous page's instance.
-  const key = signature.eyebrow || (signature.inputs || []).map((i) => i.key).join('|')
-  return <Cmp key={key} signature={signature} />
+  const key = signature.heading
+  return <Cmp key={key} signature={signature} tone={tone} />
 }

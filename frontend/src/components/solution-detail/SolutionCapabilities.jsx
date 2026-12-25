@@ -1,84 +1,62 @@
 import { useState } from 'react'
-import { m as motion } from 'framer-motion'
-import { Check } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import Section from '../common/Section'
-import SectionHeading from '../common/SectionHeading'
-import Placeholder from '../common/Placeholder'
-import { CAP_ICONS } from './icons'
+import { SceneStage } from '../scenes'
+import { Fold, StepLine, sentence, useHold } from './parts'
 import { cn } from '../../lib/cn'
 
-export default function SolutionCapabilities({ capabilities }) {
+/** A list you can read down, with a product picture that follows the open row. scenes[i] belongs to items[i]. */
+export default function SolutionCapabilities({ capabilities, scenes, process }) {
   const [active, setActive] = useState(0)
+  const hold = useHold(active)
 
   return (
-    <Section tone="alt">
-      <SectionHeading eyebrow={capabilities.eyebrow} heading={capabilities.heading} max="max-w-2xl" />
-
-      {/* pill tabs — single row, scrollable on small screens */}
-      <div className="mt-9 flex justify-start gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:justify-center lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {capabilities.items.map((it, i) => {
-          const Icon = CAP_ICONS[it.icon]
-          return (
-            <button
-              key={it.name}
-              type="button"
-              aria-pressed={i === active}
-              onClick={() => setActive(i)}
-              className={cn(
-                'inline-flex shrink-0 items-center gap-1.5 rounded-pill px-3.5 py-2 text-[13px] font-semibold transition-all',
-                i === active ? 'bg-accent text-white shadow-orange' : 'border border-line bg-white text-body hover:border-accent/50 hover:text-heading',
-              )}
-            >
-              {Icon && <Icon className="h-3.5 w-3.5" strokeWidth={2} />}
-              {it.name}
-            </button>
-          )
-        })}
-      </div>
-
-      {/* detail: content + image. All panels stay in the HTML; only the active one is shown. */}
-      {capabilities.items.map((c, i) => {
-        const Icon = CAP_ICONS[c.icon]
-        return (
-          <div key={c.name} hidden={i !== active}>
-            <motion.div
-              initial={false}
-              animate={i === active ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.35 }}
-              className="mt-12 grid items-center gap-8 lg:grid-cols-2 lg:gap-14"
-            >
-              <div>
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-                  {Icon && <Icon className="h-7 w-7" strokeWidth={1.7} />}
-                </span>
-                <h3 className="mt-5 text-2xl font-bold text-heading md:text-3xl">{c.title || c.name}</h3>
-                <p className="mt-3 text-base leading-relaxed text-body">{c.desc}</p>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {c.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium text-heading">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="group relative overflow-hidden rounded-3xl border border-line shadow-float">
-                {c.image ? (
-                  <div className="relative aspect-[4/3]">
-                    <img src={c.image} alt={c.name} loading="lazy" decoding="async" width="960" height="720" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-                    <span className="absolute bottom-5 left-5 rounded-pill bg-white/95 px-3.5 py-1.5 text-xs font-bold text-heading shadow">
-                      {c.name}
-                    </span>
+    <Section tone="white" className="!pt-0">
+      <div className="grid gap-x-12 gap-y-8 border-t border-line pt-14 md:pt-20 lg:grid-cols-12 xl:gap-x-16">
+        <div className="lg:col-span-5">
+          <h2 className="text-h2">{capabilities.heading}</h2>
+          <div className="mt-6 lg:mt-8">
+            {capabilities.items.map((c, i) => {
+              const on = i === active
+              return (
+                <details key={c.name} open={on} className="border-b border-line">
+                  <summary
+                    onClick={(e) => {
+                      e.preventDefault()
+                      if (on) return
+                      hold(e.currentTarget)
+                      setActive(i)
+                    }}
+                    className="flex min-h-[56px] cursor-pointer list-none items-center gap-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden"
+                  >
+                    <h3 className={cn('flex-1 text-h3 transition-colors', on ? 'text-heading' : 'text-body hover:text-heading')}>{c.name}</h3>
+                    <Plus className={cn('h-5 w-5 shrink-0 text-body', on && 'hidden')} aria-hidden />
+                  </summary>
+                  <div className="pb-6">
+                    <p className="text-copy text-body">{c.desc}</p>
+                    <p className="mt-3 text-caption text-body-soft">{sentence(c.points)}</p>
+                    {on && <SceneStage tone="light" className="mt-5 !p-3.5 sm:!p-8 lg:hidden"><div className="mx-auto max-w-[600px]">{scenes?.[i]}</div></SceneStage>}
                   </div>
-                ) : (
-                  <Placeholder label={`capability-visual: ${c.name}`} ratio="4/3" />
-                )}
-              </div>
-            </motion.div>
+                </details>
+              )
+            })}
           </div>
-        )
-      })}
+        </div>
+        <div className="hidden lg:col-span-7 lg:block">
+          <SceneStage tone="light" className="sticky top-28 grid min-h-[560px] place-items-center !p-8 xl:!p-12 2xl:min-h-[640px]">
+            <div key={active} className="w-full max-w-[640px] 2xl:max-w-[720px]">{scenes?.[active]}</div>
+          </SceneStage>
+        </div>
+      </div>
+      {process && !process.line && (
+        <div className="mt-10 border-t border-line lg:mt-14"><Fold title={process.heading} open={false} className="[&>div]:max-w-none"><div className="pt-4"><StepLine steps={process.steps} /></div></Fold></div>
+      )}
+      {process?.line && (
+        <div className="mt-16 md:mt-20">
+          <h2 className="mb-8 text-h2 md:mb-10">{process.heading}</h2>
+          <StepLine steps={process.steps} />
+        </div>
+      )}
     </Section>
   )
 }

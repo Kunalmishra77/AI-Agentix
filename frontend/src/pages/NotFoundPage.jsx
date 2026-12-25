@@ -1,13 +1,20 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { ArrowRight, Home, MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import { whatsappLink } from '../data/site'
 
+const REPLIES = [
+  { label: 'See all software', to: '/software' },
+  { label: 'See our work', to: '/case-studies' },
+  { label: 'Contact the team', to: '/contact' },
+]
+
 // Unknown URLs and invalid slugs: a real "not found" page (the server answers 404 for the
-// same URLs), marked noindex.
+// same URLs), marked noindex. The chat is the page's menu: every reply is a link.
 export default function NotFoundPage() {
+  const reply = 'flex min-h-[52px] items-center justify-between gap-3 px-4 text-base font-semibold text-heading transition-colors hover:bg-surface-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent'
   return (
     <>
       <Helmet>
@@ -16,17 +23,27 @@ export default function NotFoundPage() {
       </Helmet>
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
-        <section className="relative overflow-hidden bg-ink pt-36 pb-24 text-white md:pt-44 md:pb-32">
-          <div className="container-x relative z-10 text-center">
-            <p className="font-display text-[clamp(4rem,12vw,8rem)] font-extrabold leading-none text-accent" aria-hidden>404</p>
-            <h1 className="mt-4 font-display text-[clamp(1.8rem,3.6vw,2.6rem)] font-bold text-white">Page not found</h1>
-            <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-white/75">The page you are looking for may have moved. Go to the home page, explore our software, or message us on WhatsApp.</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link to="/" className="btn-primary"><Home className="h-4 w-4" aria-hidden /> Home</Link>
-              <Link to="/software/custom-software-development" className="btn border border-white/20 text-white hover:border-white/50">Software <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-              <a href={whatsappLink('Hi AGENTiX, I would like to know about your software services.')} target="_blank" rel="noopener noreferrer" className="btn border border-white/20 text-white hover:border-white/50">
-                <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
-              </a>
+        <section data-tone="dark" className="bg-night pb-20 pt-28 text-white md:pb-28 md:pt-40">
+          <div className="container-x grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <h1 className="text-display text-white">Page not found</h1>
+              <p className="mt-5 max-w-md text-lead text-ink-muted">The page may have moved, or the link has a typing mistake.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to="/" className="btn-primary">Go to the home page</Link>
+                <a href={whatsappLink('Hi AGENTiX, I would like to know about your software services.')} target="_blank" rel="noopener noreferrer" className="btn border border-white/25 text-white hover:border-white/60">Message on WhatsApp</a>
+              </div>
+            </div>
+
+            <div className="flex w-full max-w-md flex-col gap-3 lg:col-span-5 lg:col-start-8 lg:max-w-none">
+              <p className="ml-auto w-fit rounded-card rounded-br-[4px] bg-[#D9FDD3] px-4 py-2.5 text-base text-heading">Is this page here?</p>
+              <div className="w-[88%] overflow-hidden rounded-card rounded-bl-[4px] bg-white">
+                <p className="px-4 py-3 text-base text-heading">Not this one (404). Where would you like to go?</p>
+                <ul className="divide-y divide-line border-t border-line">
+                  {REPLIES.map((r) => (
+                    <li key={r.to}><Link to={r.to} className={reply}>{r.label} <ArrowRight className="h-4 w-4 text-accent" aria-hidden /></Link></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>

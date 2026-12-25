@@ -7,13 +7,8 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'Technology',
-  heading: 'The AI Agents and Technology Behind AGENTiX Projects',
-  body: 'What each agent does, what it is built from, and where a person stays in control. Written for owners and technical teams who want to know how it works.',
-  cta: { label: 'Talk to an Engineer', to: '/contact' },
-  trust: ['Works in Hindi and English', 'Person can take over', 'Access by role', 'Data terms in writing'],
-  fleetTitle: 'AI agent types',
-  fleetNote: 'Eight agents, each built for one kind of work',
+  heading: 'AI agents, and the technology behind them',
+  body: 'A message comes in, the agent checks your rules, and the work is done in the tools you already use.',
 }
 
 export const quickAnswer = {
@@ -23,38 +18,37 @@ export const quickAnswer = {
 }
 
 export const agents = {
-  eyebrow: 'Agent Types',
   heading: 'Which AI agents does AGENTiX build?',
   items: [
-    { key: 'sales', icon: 'target', name: 'Sales Agent', role: 'Lead Qualification & Follow-Up',
+    { key: 'sales', name: 'Sales Agent', role: 'Lead Qualification & Follow-Up',
       desc: 'The sales agent replies to new enquiries, asks your qualifying questions, updates the CRM and hands interested buyers to a salesperson.',
       flow: ['Enquiry arrives from WhatsApp, a form or an ad', 'Agent replies and asks your questions', 'Answers are matched with your rules', 'CRM is updated with a hot, warm or cold tag', 'Salesperson is told, or a follow-up is set'],
       tech: ['Language model for reading and writing messages', 'Your product facts and qualifying rules', 'WhatsApp Business API for messaging', 'CRM connection to save the lead'] },
-    { key: 'support', icon: 'support', name: 'Support Agent', role: 'Answers & Escalation',
+    { key: 'support', name: 'Support Agent', role: 'Answers & Escalation',
       desc: 'The support agent answers repeated customer questions from your approved content and sends complaints or unclear questions to your team.',
       flow: ['Customer asks a question on chat or email', 'Agent searches your approved content', 'Agent answers if it finds a match', 'Agent asks for details if something is missing', 'Person gets the conversation if there is no match'],
       tech: ['Search over your approved documents', 'Language model that answers from what is found', 'Rules for complaints and sensitive topics', 'Helpdesk, CRM or inbox connection'] },
-    { key: 'analytics', icon: 'analytics', name: 'Analytics Agent', role: 'Monitoring & Summaries',
+    { key: 'analytics', name: 'Analytics Agent', role: 'Monitoring & Summaries',
       desc: 'The analytics agent reads numbers from your connected tools, checks them against limits you set and sends a short summary in plain language.',
       flow: ['Data is read from connected tools', 'Numbers are checked for gaps', 'Each number is compared with its limit or past range', 'Summary is written in plain language', 'Alert goes out on WhatsApp or email'],
       tech: ['Scheduled data collection', 'Fixed calculations for the numbers', 'Language model only for the written summary', 'Dashboard and alert messages'] },
-    { key: 'content', icon: 'content', name: 'Content Agent', role: 'Research & Drafts',
+    { key: 'content', name: 'Content Agent', role: 'Research & Drafts',
       desc: 'The content agent prepares outlines, drafts and captions from your brief and brand notes. A person edits and approves before anything is published.',
       flow: ['Brief is submitted with facts and audience', 'Agent prepares an outline', 'Agent writes a draft in your tone', 'Person checks facts and edits', 'Approved content is scheduled'],
       tech: ['Language model guided by your brand notes', 'Source and fact fields in the brief', 'Approval step before publishing', 'Website or social account connection'] },
-    { key: 'voice', icon: 'voice', name: 'Voice Agent', role: 'How AI Calls Work',
+    { key: 'voice', name: 'Voice Agent', role: 'How AI Calls Work',
       desc: 'The voice agent turns a caller’s speech into text, decides the reply from your information and speaks it back in Hindi or English.',
       flow: ['Phone line connects the call to the agent', 'Speech is converted to text', 'Language model chooses the reply or action', 'Reply is converted to speech', 'Call is transferred or summarised in the CRM'],
       tech: ['Phone line or number from a telephony provider', 'Speech-to-text for Hindi and English', 'Language model with your call script and limits', 'Text-to-speech voice', 'Calendar and CRM connection'] },
-    { key: 'hr', icon: 'hr', name: 'HR Agent', role: 'Hiring & Onboarding',
+    { key: 'hr', name: 'HR Agent', role: 'Hiring & Onboarding',
       desc: 'The HR agent compares resumes with your job criteria, schedules interviews and collects joining documents. HR takes every hiring decision.',
       flow: ['HR writes the criteria for the job', 'Agent reads each resume', 'Agent shows matches with reasons', 'HR selects candidates to interview', 'Agent fixes slots and collects documents'],
       tech: ['Document reading for resumes', 'Comparison with criteria written by HR', 'Calendar connection for interviews', 'WhatsApp or email for candidate messages'] },
-    { key: 'finance', icon: 'finance', name: 'Finance Agent', role: 'Invoices & Reminders',
+    { key: 'finance', name: 'Finance Agent', role: 'Invoices & Reminders',
       desc: 'The finance agent reads invoices, compares them with purchase orders, suggests entries and sends payment reminders. Your accountant confirms and files.',
       flow: ['Invoice arrives by email, WhatsApp or upload', 'Agent reads vendor, items, tax and total', 'Agent compares it with the purchase order', 'Accountant checks marked fields and confirms', 'Entry is exported to your accounting software'],
       tech: ['OCR to read PDFs, scans and photos', 'Fixed checks for totals and tax', 'Purchase order matching rules', 'Export or API for accounting software'] },
-    { key: 'document', icon: 'document', name: 'Document Agent', role: 'Reading & Review Support',
+    { key: 'document', name: 'Document Agent', role: 'Reading & Review Support',
       desc: 'The document agent reads contracts and business documents, pulls out key details and marks points for a person to review.',
       flow: ['Document is uploaded as PDF, Word or scan', 'Text and tables are read', 'Key details and clauses are pulled out', 'Points on your checklist are marked', 'Reviewer checks the source page and decides'],
       tech: ['OCR for scanned pages', 'Language model for long documents', 'Your own review checklist', 'Link from each point to the source page'] },
@@ -62,24 +56,22 @@ export const agents = {
 }
 
 export const stack = {
-  eyebrow: 'The Stack',
   heading: 'What technology does AGENTiX use?',
   layers: [
-    { name: 'AI', icon: 'bot', tools: ['Large language models', 'Gemini API', 'Vector search', 'Computer vision', 'OCR'] },
-    { name: 'Voice', icon: 'voice', tools: ['Speech-to-text', 'Text-to-speech', 'Call transcripts', 'Call summaries'] },
-    { name: 'Messaging', icon: 'integration', tools: ['WhatsApp Cloud API', 'Meta Graph API', 'Telegram Bot API', 'Email'] },
-    { name: 'Data', icon: 'database', tools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Supabase'] },
-    { name: 'Backend', icon: 'workflow', tools: ['Node.js', 'Express', 'Python', 'BullMQ job queues', 'Prisma'] },
-    { name: 'Screens', icon: 'code', tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Android'] },
-    { name: 'Hosting', icon: 'server', tools: ['Docker', 'Coolify', 'Vercel', 'Kubernetes', 'Apache / cPanel'] },
+    { name: 'AI', tools: ['Large language models', 'Gemini API', 'Vector search', 'Computer vision', 'OCR'] },
+    { name: 'Voice', tools: ['Speech-to-text', 'Text-to-speech', 'Call transcripts', 'Call summaries'] },
+    { name: 'Messaging', tools: ['WhatsApp Cloud API', 'Meta Graph API', 'Telegram Bot API', 'Email'] },
+    { name: 'Data', tools: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Supabase'] },
+    { name: 'Backend', tools: ['Node.js', 'Express', 'Python', 'BullMQ job queues', 'Prisma'] },
+    { name: 'Screens', tools: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Android'] },
+    { name: 'Hosting', tools: ['Docker', 'Coolify', 'Vercel', 'Kubernetes', 'Apache / cPanel'] },
   ],
 }
 
 export const integrations = {
-  eyebrow: 'Integrations',
   heading: 'What can AGENTiX software connect to?',
-  body: 'AGENTiX connects software through APIs, webhooks or file import and export. The names below are examples of systems to scope, not partnerships. We check your plan and access before giving a quote.',
-  more: '+ More on request',
+  body: 'AGENTiX connects software through APIs, webhooks or file import and export. These names are examples of systems to scope, not partnerships. We check your plan and access before giving a quote.',
+  more: 'More on request.',
   categories: [
     { name: 'Messaging', tools: ['WhatsApp Business API', 'Instagram', 'Facebook', 'Email'] },
     { name: 'Lead sources', tools: ['Meta lead ads', 'Google', 'Shopify', 'Website forms', 'Excel sheets'] },
@@ -91,21 +83,20 @@ export const integrations = {
 }
 
 export const security = {
-  eyebrow: 'Data & Control',
   heading: 'How is data handled in an AGENTiX project?',
-  body: 'Security needs differ between a shop and a hospital. These points are discussed and written into the scope before the build.',
+  body: 'A shop and a hospital need different security, so these points are written into the scope before the build.',
   items: [
-    { icon: 'key', title: 'Access by role', desc: 'Each user gets a login, and the role decides which records and actions are open to that user.' },
-    { icon: 'server', title: 'Hosting location', desc: 'AGENTiX tells you where the system and its data will be hosted, and agrees it with you before the build.' },
-    { icon: 'eyeoff', title: 'AI providers', desc: 'If an outside AI service processes your data, AGENTiX tells you which one, what is sent and what the provider’s terms say.' },
-    { icon: 'shield', title: 'DPDP Act, 2023', desc: 'Consent, purpose and retention of personal data are planned with India’s Digital Personal Data Protection Act, 2023 in mind.' },
-    { icon: 'scroll', title: 'Activity records', desc: 'Important actions, such as approvals and changes, can be recorded with the user and time when the scope includes it.' },
-    { icon: 'lock', title: 'Person in control', desc: 'You decide which steps an agent may complete alone and which need approval from a person.' },
+    { title: 'Access by role', desc: 'Each user gets a login. The role decides which records and actions are open.' },
+    { title: 'Hosting location', desc: 'We tell you where the system and data will be hosted, and agree it with you before the build.' },
+    { title: 'AI providers', desc: 'If an outside AI service processes your data, we tell you which one, what is sent and what its terms say.' },
+    { title: 'DPDP Act, 2023', desc: 'Consent, purpose and retention of personal data are planned with India’s Digital Personal Data Protection Act, 2023 in mind.' },
+    { title: 'Activity records', desc: 'Approvals and changes can be recorded with user and time, when the scope includes it.' },
+    { title: 'Person in control', desc: 'You decide which steps an agent may complete alone and which need approval from a person.' },
   ],
 }
 
 export const faq = {
-  heading: 'AI Agent Technology: Common Questions',
+  heading: 'Common questions about AI agent technology',
   items: [
     { q: 'What is the difference between an AI agent and a chatbot?', a: 'A basic chatbot follows fixed buttons and menus. An AI agent understands free text or speech, answers from your information and can take a step, such as booking a slot or updating a CRM.' },
     { q: 'How do you stop an AI agent from giving wrong answers?', a: 'No AI agent is always right. AGENTiX reduces mistakes by limiting the agent to approved content, using fixed rules for prices and calculations, testing with real questions and passing unclear cases to a person.' },
@@ -117,7 +108,6 @@ export const faq = {
 }
 
 export const finalCta = {
-  heading: 'Want to Go Through the Technical Details?',
+  heading: 'Bring us the technical questions',
   body: 'Bring your use case and the systems you use. We will explain how the agent would work, what it would connect to and where it could fail.',
-  cta: { label: 'Talk to an Engineer', to: '/contact' },
 }

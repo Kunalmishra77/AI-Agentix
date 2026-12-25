@@ -19,13 +19,14 @@
     -->
     <title>AGENTiX — AI Automation Experts for Indian Businesses</title>
     <meta data-rh="true" name="description" content="AGENTiX builds AI agents and end-to-end automation for sales, marketing, HR, operations, finance and customer support — for growing businesses in India and worldwide." />
-    <!-- Brand fonts, self-hosted (latin subset, woff2): Poppins 400 + 600 (display + body), JetBrains Mono 400 (technical labels, loaded only where used). font-display: swap. -->
-    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Brand fonts, self-hosted (latin, variable, woff2, SIL OFL): Anek Latin (headlines) + Hanken Grotesk (text). -->
+    <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/fonts/poppins-400.woff2') format('woff2'); }
-      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600 800; font-display: swap; src: url('/fonts/poppins-600.woff2') format('woff2'); }
-      @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/fonts/jetbrains-mono-400.woff2') format('woff2'); }
+      @font-face { font-family: 'Anek Latin'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('/fonts/anek-latin.woff2') format('woff2'); }
+      @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/hanken-grotesk.woff2') format('woff2'); }
+      /* Hanken has no rupee sign: take that one glyph from Anek */
+      @font-face { font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/anek-latin.woff2') format('woff2'); unicode-range: U+20B9; }
     </style>
 
     <!-- Preloader: shown only while the app bundle downloads; removed on first render (AGX-026). -->
@@ -33,18 +34,17 @@
       #agx-preloader {
         position: fixed; inset: 0; z-index: 9999;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        background: linear-gradient(155deg, #FFE9DC 0%, #FFF6F1 55%, #FFFFFF 100%);
-        font-family: 'Poppins', system-ui, sans-serif;
+        background: #12141A;
+        font-family: 'Hanken Grotesk', system-ui, sans-serif;
         transition: opacity .25s ease;
       }
       #agx-preloader.agx-hide { opacity: 0; pointer-events: none; }
       .agx-logo { height: 58px; width: auto; }
-      .agx-tag { margin-top: 18px; font-size: 11px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: #8A4B2E; }
     </style>
 
     <!-- Floating lead form (lead-widget skill kit) — bottom-right; posts to our own /api/leads -->
     <!-- Loaded after the page itself is interactive (window load + idle) so it never competes with LCP. -->
-    <script src="/lead-widget/loader.js?v=3" defer></script>
+    <script src="/lead-widget/loader.js?v=4" defer></script>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -52,8 +52,7 @@
     <!-- End Google Tag Manager (noscript) -->
     <a class="skip-link" href="#main">Skip to content</a>
     <div id="agx-preloader" role="status" aria-label="Loading AGENTiX">
-      <img class="agx-logo" src="/agentix-logo-dark.png" alt="AGENTiX" width="139" height="58" />
-      <div class="agx-tag">Intelligent Automation</div>
+      <img class="agx-logo" src="/agentix-logo-white.png" alt="AGENTiX" width="139" height="58" />
     </div>
 
     <div id="root"></div>

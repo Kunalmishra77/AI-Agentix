@@ -7,10 +7,9 @@ import { analyticsEnabled, getConsent, setConsent, CONSENT_EVENT } from '../../l
  * Shown when localStorage.agx_consent is empty, or when reopened from the footer ("Cookie settings")
  * via the window event CONSENT_EVENT. "Reject" is as easy as "Accept all".
  *
- * Layout: a small card pinned to the bottom, never a full-screen overlay, so forms and /book-a-demo
- * stay usable. It sits above the mobile sticky bar: set the CSS variable --agx-sticky-h (e.g. 64px)
- * on :root (or the bar's wrapper) to the sticky bar's height; the banner offsets itself by it.
- * Default 0px when no bar exists.
+ * Layout: never an overlay. On phones it takes the place of the bottom bar (it covers it, so the page
+ * loses no more height than needed); from 768px it is one slim strip along the bottom edge. While it
+ * is open body.agx-consent-open hides the contact dock and holds back the lead form.
  */
 export default function CookieConsent() {
   const [open, setOpen] = useState(false) // false on the server and on first client render (hydration-safe); opened in the effect below
@@ -31,44 +30,57 @@ export default function CookieConsent() {
     return () => window.removeEventListener(CONSENT_EVENT, reopen)
   }, [])
 
+  useEffect(() => {
+    document.body.classList.toggle('agx-consent-open', open)
+    return () => document.body.classList.remove('agx-consent-open')
+  }, [open])
+
   if (!analyticsEnabled() || !open) return null
   const choose = (c) => { setConsent(c); setOpen(false); setCustom(false) }
 
   const toggle = ({ id, label, desc, checked, onChange }) => (
-    <label htmlFor={id} className="flex cursor-pointer items-start gap-3 rounded-xl border border-line p-3">
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-4 w-4 accent-[#CC4A12]" />
-      <span className="text-sm leading-snug text-body"><strong className="block text-ink">{label}</strong>{desc}</span>
+    <label htmlFor={id} className="flex min-h-[44px] cursor-pointer items-center gap-3">
+      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-5 w-5 shrink-0 accent-[#CC4A12]" />
+      <span className="text-sm leading-snug text-body"><strong className="font-semibold text-heading">{label}.</strong> {desc}</span>
     </label>
   )
+  // Accept and Reject look the same on purpose: neither is pushed.
+  const btn = 'inline-flex min-h-[44px] flex-1 items-center justify-center whitespace-nowrap rounded-[10px] border border-heading/80 bg-white px-4 text-sm font-semibold text-heading transition-colors hover:bg-heading hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 md:flex-none'
+  const quiet = 'min-h-[44px] rounded px-2 text-sm font-semibold text-body underline underline-offset-4 hover:text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
   return (
     <div
       role="region"
       aria-label="Your privacy choices"
-      style={{ bottom: 'calc(var(--agx-sticky-h, 0px) + 0.75rem + env(safe-area-inset-bottom))' }}
-      className="fixed inset-x-3 z-[90] mx-auto max-h-[60vh] max-w-xl overflow-y-auto rounded-2xl border border-line bg-white p-3 shadow-float sm:max-h-[80vh] sm:p-5"
+      data-tone="light"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="fixed inset-x-0 bottom-0 z-[90] max-h-[60vh] overflow-y-auto border-t border-line bg-white"
     >
-      <h2 className="text-sm font-semibold text-ink sm:text-base">Your privacy choices</h2>
-      <p className="mt-1 text-xs leading-snug text-body sm:text-sm sm:leading-relaxed">
-        We use necessary storage to run this website. With your permission, we also use analytics cookies to understand how the site is used, and advertising cookies to measure our ads (Google). You can change your choice any time from &ldquo;Cookie settings&rdquo;. See our{' '}
-        <Link to="/privacy" className="font-semibold text-accent-strong underline underline-offset-2">Privacy Policy</Link>.
-      </p>
-      {custom && (
-        <div className="mt-3 space-y-2">
-          {toggle({ id: "agx-c-an", label: "Analytics", desc: "Helps us improve the website", checked: analytics, onChange: setAnalytics })}
-          {toggle({ id: "agx-c-ad", label: "Advertising", desc: "Helps us measure and show relevant ads", checked: ads, onChange: setAds })}
+      <div className="container-x flex flex-col gap-3 py-3 md:flex-row md:items-center md:gap-8">
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] leading-snug text-body">
+            <strong className="font-semibold text-heading">Your privacy choices.</strong>{' '}
+            We use necessary storage to run this website. With your permission, we also use analytics cookies to understand how the site is used, and advertising cookies to measure our ads (Google). You can change your choice any time from &ldquo;Cookie settings&rdquo;. See our{' '}
+            <Link to="/privacy" className="font-semibold text-accent-strong underline underline-offset-2">Privacy Policy</Link>.
+          </p>
+          {custom && (
+            <div className="mt-2 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
+              {toggle({ id: 'agx-c-an', label: 'Analytics', desc: 'Helps us improve the website', checked: analytics, onChange: setAnalytics })}
+              {toggle({ id: 'agx-c-ad', label: 'Advertising', desc: 'Helps us measure and show relevant ads', checked: ads, onChange: setAds })}
+            </div>
+          )}
         </div>
-      )}
-      <div className="mt-2 flex flex-wrap gap-2 sm:mt-3">
-        {custom ? (
-          <button type="button" onClick={() => choose({ analytics, ads })} className="btn-primary px-3 py-2 text-sm sm:px-4">Save choices</button>
-        ) : (
-          <>
-            <button type="button" onClick={() => choose({ analytics: true, ads: true })} className="btn-primary px-3 py-2 text-sm sm:px-4">Accept all</button>
-            <button type="button" onClick={() => choose({ analytics: false, ads: false })} className="btn-outline px-3 py-2 text-sm sm:px-4">Reject</button>
-            <button type="button" onClick={() => setCustom(true)} className="btn-outline px-3 py-2 text-sm sm:px-4">Customize</button>
-          </>
-        )}
+        <div className="flex shrink-0 items-center gap-2">
+          {custom ? (
+            <button type="button" onClick={() => choose({ analytics, ads })} className={btn}>Save choices</button>
+          ) : (
+            <>
+              <button type="button" onClick={() => choose({ analytics: true, ads: true })} className={btn}>Accept all</button>
+              <button type="button" onClick={() => choose({ analytics: false, ads: false })} className={btn}>Reject</button>
+              <button type="button" onClick={() => setCustom(true)} className={quiet}>Customize</button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   )

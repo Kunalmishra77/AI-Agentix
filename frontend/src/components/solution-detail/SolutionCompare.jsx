@@ -1,77 +1,54 @@
-import { m as motion } from 'framer-motion'
-import { X, Check, Star } from 'lucide-react'
 import Section from '../common/Section'
-import SectionHeading from '../common/SectionHeading'
 
-export default function SolutionCompare({ compare }) {
+/**
+ * Before and after as one typeset table. The orange line joins what changes; a row where both
+ * sides are the same is set as one plain statement, because nothing changes there.
+ * compare = { heading, cols: [task, after, before], rows: [{ cap, ai, traditional }] }
+ */
+export default function SolutionCompare({ compare, tone = 'alt' }) {
+  const [task, after, before] = compare.cols
+  const grid = 'lg:grid lg:grid-cols-[minmax(0,2.2fr)_minmax(0,3.4fr)_5rem_minmax(0,5fr)] lg:items-center lg:gap-x-6'
   return (
-    <Section tone="white" className="relative overflow-hidden">
-      <SectionHeading eyebrow={compare.eyebrow} heading={compare.heading} max="max-w-2xl" />
-
-      {/* DESKTOP (md+): highlighted 3-column table */}
-      <div className="relative mt-16 hidden md:block">
-        {/* elevated highlight behind the AI column */}
-        <div className="absolute -top-5 bottom-0 left-1/3 w-1/3 rounded-3xl bg-gradient-to-b from-accent-soft to-white ring-1 ring-accent/30 shadow-[0_20px_50px_-24px_rgba(242,101,34,0.45)]" aria-hidden />
-        {/* recommended badge */}
-        <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-accent px-4 py-1.5 text-xs font-bold text-white shadow-orange">
-            <Star className="h-3.5 w-3.5 fill-current" /> RECOMMENDED
-          </span>
-        </div>
-
-        <div className="relative z-10 overflow-hidden rounded-2xl border border-line bg-white shadow-card">
-          {/* header */}
-          <div className="grid grid-cols-3 text-xs font-bold uppercase tracking-wide sm:text-sm">
-            <div className="flex items-center p-4 text-ink-muted md:p-5">{compare.cols[0]}</div>
-            <div className="flex items-center justify-center gap-2 p-4 text-center text-accent md:p-5">{compare.cols[1]}</div>
-            <div className="flex items-center justify-center p-4 text-center text-ink-muted md:p-5">{compare.cols[2]}</div>
-          </div>
-
-          {compare.rows.map((r, i) => (
-            <motion.div
-              key={r.cap}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="grid grid-cols-3 border-t border-line transition-colors hover:bg-surface-alt/60"
-            >
-              <div className="flex items-center p-4 text-sm font-semibold text-heading md:p-5">{r.cap}</div>
-              <div className="flex items-center justify-center gap-2 p-4 text-center text-sm font-bold text-heading md:p-5">
-                <Check className="h-4 w-4 shrink-0 text-accent" /> {r.ai}
-              </div>
-              <div className="flex items-center justify-center gap-2 p-4 text-center text-sm text-body-soft md:p-5">
-                <X className="h-4 w-4 shrink-0 text-red-600" /> {r.traditional}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-
-      {/* MOBILE (<md): one stacked card per row */}
-      <div className="mt-10 space-y-3 md:hidden">
-        {compare.rows.map((r) => (
-          <div key={r.cap} className="rounded-2xl border border-line bg-white p-4 shadow-card">
-            <h3 className="text-sm font-bold text-heading">{r.cap}</h3>
-            <div className="mt-3 space-y-2">
-              <div className="flex items-start gap-2.5 rounded-lg bg-accent-soft px-3 py-2.5">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold uppercase tracking-wide text-accent">{compare.cols[1]}</div>
-                  <div className="mt-0.5 text-sm font-semibold text-heading">{r.ai}</div>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5 px-3 py-1">
-                <X className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold uppercase tracking-wide text-ink-muted">{compare.cols[2]}</div>
-                  <div className="mt-0.5 text-sm text-body-soft">{r.traditional}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <Section tone={tone}>
+      <h2 className="max-w-4xl text-h2">{compare.heading}</h2>
+      <table role="table" className="mt-8 block w-full text-left md:mt-10">
+        <thead role="rowgroup" className="sr-only lg:not-sr-only lg:block">
+          <tr role="row" className={`${grid} border-b border-heading/15 pb-3 text-caption text-body-soft`}>
+            <th role="columnheader" scope="col" className="font-medium">{task}</th>
+            <th role="columnheader" scope="col" className="font-medium">{before}</th>
+            <td aria-hidden />
+            <th role="columnheader" scope="col" className="font-medium">{after}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block">
+          {compare.rows.map((r) => {
+            const same = r.ai === r.traditional
+            return (
+              <tr key={r.cap} role="row" className={`block border-b border-heading/10 py-5 lg:py-6 ${grid}`}>
+                <th role="rowheader" scope="row" className="block text-caption font-semibold text-heading lg:text-copy lg:font-semibold">{r.cap}</th>
+                {same ? (
+                  <td role="cell" className="mt-1 block text-copy text-body lg:col-span-3 lg:mt-0">
+                    <span className="font-display text-h3 text-heading">{r.ai}</span>, in both cases
+                  </td>
+                ) : (
+                  <>
+                    <td role="cell" className="mt-2 block text-copy text-body lg:mt-0">{r.traditional}</td>
+                    <td aria-hidden className="relative hidden h-2.5 lg:block">
+                      <span className="absolute inset-x-0 top-1 h-0.5 bg-accent" />
+                      <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-accent" />
+                    </td>
+                    <td role="cell" className="relative mt-1.5 block pl-5 font-display text-h3 text-heading lg:mt-0 lg:pl-0">
+                      <span aria-hidden className="absolute left-[4px] top-0 h-3 w-0.5 bg-accent lg:hidden" />
+                      <span aria-hidden className="absolute left-0 top-2.5 h-2.5 w-2.5 rounded-full bg-accent lg:hidden" />
+                      {r.ai}
+                    </td>
+                  </>
+                )}
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
     </Section>
   )
 }

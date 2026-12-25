@@ -54,146 +54,130 @@ export const whatsappLink = (text = 'Hi AGENTiX, I have a question about your se
 
 export const brand = {
   name: 'AGENTiX',
-  audit: { label: 'Get a Free AI Audit', to: '/contact' },
+  book: { label: 'Book a free demo', to: '/book-a-demo' },
 }
-
-export const navLinks = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about', mega: 'about' },
-  { label: 'Software', to: '/software', mega: 'software' },
-  { label: 'Solutions', to: '/solutions', mega: 'solutions' },
-  { label: 'Industries', to: '/industries', mega: 'industries' },
-  { label: 'Technology', to: '/technology', mega: 'technology' },
-  { label: 'Case Studies', to: '/case-studies' },
-  { label: 'Blog', to: '/blog' },
-  { label: 'Contact', to: '/contact' },
-]
 
 // desc fields are verbatim from content-archive (about.md, technology.md, case-studies.md).
-export const aboutMega = {
-  title: 'About AGENTiX',
-  tagline: 'We Exist to Make AI Work for Every Business',
-  cta: { label: 'About Us', to: '/about' },
-  stat: { value: '11', label: 'live client projects in our portfolio' },
-  items: [
-    { label: 'Our Mission', to: '/about#mission', desc: 'Practical AI for Indian businesses' },
-    { label: 'Our Journey', to: '/about#journey', desc: 'Founded in 2025, and what is live today' },
-    { label: 'Our Values', to: '/about#values', desc: 'How we work with clients' },
-    { label: 'Why We’re Different', to: '/about#different', desc: 'Four things you can check' },
-    { label: 'Case Studies', to: '/case-studies', desc: 'Real projects and their status' },
-    { label: 'AI Studio', to: '/ai-studio', desc: 'AI content, videos, social & email on autopilot' },
-  ],
-}
+export const aboutSections = [
+  { label: 'Our mission', to: '/about#mission' },
+  { label: 'Our journey', to: '/about#journey' },
+  { label: 'Our values', to: '/about#values' },
+  { label: 'Why we’re different', to: '/about#different' },
+]
 
-export const technologyMega = {
-  title: 'AI Technology',
-  tagline: 'The AI agents behind our software',
-  cta: { label: 'Explore Technology', to: '/technology' },
-  stat: { value: '8', label: 'AI agent types explained' },
-  items: [
-    { label: 'Sales Agent', to: '/technology/sales-agent', desc: 'Lead Qualification & Follow-Up' },
-    { label: 'Support Agent', to: '/technology/support-agent', desc: 'Ticket Resolution & Escalation' },
-    { label: 'Analytics Agent', to: '/technology/analytics-agent', desc: 'Anomaly Detection & Forecasting' },
-    { label: 'Content Agent', to: '/technology/content-agent', desc: 'Research, Write & Publish' },
-    { label: 'Voice Agent', to: '/technology/voice-agent', desc: 'Inbound Calls & Outbound Outreach' },
-    { label: 'HR Agent', to: '/technology/hr-agent', desc: 'Hiring, Onboarding & HR Ops' },
-    { label: 'Finance Agent', to: '/technology/finance-agent', desc: 'Invoicing, Reconciliation & GST' },
-    { label: 'Document Agent', to: '/technology/document-agent', desc: 'Contract Review & Document Processing' },
-  ],
-}
+export const agentTypes = [
+  { label: 'Sales agent', to: '/technology/sales-agent' },
+  { label: 'Support agent', to: '/technology/support-agent' },
+  { label: 'Analytics agent', to: '/technology/analytics-agent' },
+  { label: 'Content agent', to: '/technology/content-agent' },
+  { label: 'Voice agent', to: '/technology/voice-agent' },
+  { label: 'HR agent', to: '/technology/hr-agent' },
+  { label: 'Finance agent', to: '/technology/finance-agent' },
+  { label: 'Document agent', to: '/technology/document-agent' },
+]
 
 export const softwareMega = {
-  title: 'Software',
-  tagline: 'AI agents, CRM and custom software, as a subscription or a one-time project',
-  cta: { label: 'All Software', to: '/software' },
-  stat: { value: '9', label: 'software pages to explore' },
   items: [
     { label: 'WhatsApp CRM', to: '/software/crm', desc: 'Leads and follow-ups in one place' },
-    { label: 'WhatsApp AI Agent', to: '/software/whatsapp-ai-agent', desc: 'AI replies to enquiries' },
-    { label: 'AI Voice Agent', to: '/software/ai-voice-agent', desc: 'AI receptionist and AI calling' },
-    { label: 'Instagram Automation', to: '/software/instagram-automation', desc: 'DMs and comments into your CRM' },
-    { label: 'WhatsApp Marketing', to: '/software/whatsapp-marketing', desc: 'Approved campaigns, official API' },
-    { label: 'Custom Software', to: '/software/custom-software-development', desc: 'Software built around your workflow' },
-    { label: 'Hospital Management', to: '/software/hospital-management', desc: 'Hospital and clinic software' },
-    { label: 'Property Management', to: '/software/property-management', desc: 'Property and hotel software' },
-    { label: 'Gym Management', to: '/software/gym-management', desc: 'Memberships, renewals and leads' },
+    { label: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent', desc: 'AI replies to enquiries' },
+    { label: 'AI voice agent', to: '/software/ai-voice-agent', desc: 'AI receptionist and AI calling' },
+    { label: 'Instagram automation', to: '/software/instagram-automation', desc: 'DMs and comments into your CRM' },
+    { label: 'WhatsApp marketing', to: '/software/whatsapp-marketing', desc: 'Approved campaigns, official API' },
+    { label: 'Custom software', to: '/software/custom-software-development', desc: 'Software built around your workflow' },
+    { label: 'Hospital management', to: '/software/hospital-management', desc: 'Hospital and clinic software' },
+    { label: 'Property management', to: '/software/property-management', desc: 'Property and hotel software' },
+    { label: 'Gym management', to: '/software/gym-management', desc: 'Memberships, renewals and leads' },
   ],
 }
 
 export const solutionsMega = {
-  title: 'AI Solutions',
-  tagline: 'End-to-end automation for every business function',
-  cta: { label: 'All Solutions', to: '/solutions' },
-  stat: { value: '10', label: 'solutions to explore' },
   items: [
-    { label: 'Sales Automation', to: '/solutions/sales-automation', desc: 'AI-powered lead scoring, follow-ups & CRM sync' },
-    { label: 'Marketing Automation', to: '/solutions/marketing-automation', desc: 'Multi-channel campaigns on autopilot' },
-    { label: 'HRMS & Hiring', to: '/solutions/hrms-hiring', desc: 'Screen, schedule & onboard candidates with AI' },
-    { label: 'Operations', to: '/solutions/operations', desc: 'Eliminate bottlenecks across every workflow' },
-    { label: 'Supply Chain', to: '/solutions/supply-chain', desc: 'Real-time tracking, alerts & procurement AI' },
-    { label: 'Finance & Accounts', to: '/solutions/finance-accounts', desc: 'Auto-reconciliation, invoicing & GST filing' },
-    { label: 'AI Voice & Chat', to: '/solutions/ai-voice-chat', desc: '24/7 voice agents & WhatsApp bots' },
+    { label: 'Sales automation', to: '/solutions/sales-automation', desc: 'Lead replies and follow-ups' },
+    { label: 'Marketing automation', to: '/solutions/marketing-automation', desc: 'Campaigns and follow-up messages' },
+    { label: 'HRMS & hiring', to: '/solutions/hrms-hiring', desc: 'Screening, interviews and joining' },
+    { label: 'Operations', to: '/solutions/operations', desc: 'Daily tasks, approvals and reports' },
+    { label: 'Supply chain', to: '/solutions/supply-chain', desc: 'Stock, orders and delivery updates' },
+    { label: 'Finance & accounts', to: '/solutions/finance-accounts', desc: 'Invoices, reconciliation and GST' },
+    { label: 'AI voice & chat', to: '/solutions/ai-voice-chat', desc: 'Calls and WhatsApp replies' },
     { label: 'Manufacturing', to: '/solutions/manufacturing', desc: 'Production entry, quality checks and maintenance' },
-    { label: 'Hospital Management', to: '/solutions/hospital-management', desc: 'End-to-end HMS automation for modern hospitals' },
-    { label: 'AI Studio', to: '/ai-studio', desc: 'AI content, videos, social & email on autopilot' },
+    { label: 'Hospital management', to: '/solutions/hospital-management', desc: 'OPD, records, pharmacy and billing' },
+    { label: 'AI Studio', to: '/ai-studio', desc: 'Videos, social posts and email' },
   ],
 }
 
 export const industriesMega = {
-  title: 'Industries We Serve',
-  tagline: 'Software and AI agents for seven industries',
-  cta: { label: 'All Industries', to: '/industries' },
-  stat: { value: '7', label: 'industry pages to explore' },
   items: [
-    { label: 'Healthcare', to: '/industries/healthcare', desc: 'Appointment bots, patient follow-up & billing AI' },
-    { label: 'Education', to: '/industries/education', desc: 'Admissions automation & student engagement' },
-    { label: 'Hospitality', to: '/industries/hospitality', desc: 'Booking management & guest experience AI' },
-    { label: 'Real Estate', to: '/industries/real-estate', desc: 'Lead nurturing & property recommendation AI' },
-    { label: 'Retail & E-commerce', to: '/industries/retail-ecommerce', desc: 'Personalisation, returns & inventory automation' },
+    { label: 'Healthcare', to: '/industries/healthcare', desc: 'Appointments, patient follow-up, billing' },
+    { label: 'Education', to: '/industries/education', desc: 'Admission enquiries and fee reminders' },
+    { label: 'Hospitality', to: '/industries/hospitality', desc: 'Bookings and guest messages' },
+    { label: 'Real estate', to: '/industries/real-estate', desc: 'Property leads and site visits' },
+    { label: 'Retail & e-commerce', to: '/industries/retail-ecommerce', desc: 'Product questions and order updates' },
     { label: 'Manufacturing', to: '/industries/manufacturing', desc: 'Enquiries, dealers, quotations and service' },
-    { label: 'Logistics', to: '/industries/logistics', desc: 'Route optimisation & delivery status automation' },
+    { label: 'Logistics', to: '/industries/logistics', desc: 'Order status and driver updates' },
   ],
 }
 
+// Main menu: four groups and one direct link (SiteNav, desktop panels and phone menu).
+export const navGroups = [
+  { key: 'products', label: 'Products', title: 'Software', line: 'Ready products on a plan, or software built around your work.',
+    all: { label: 'All software', to: '/software' }, items: softwareMega.items, showDesc: true,
+    shot: { src: '/images/work/agentix-crm.webp', width: 800, height: 400, alt: 'AGENTiX CRM board with leads sorted into New, Warm and Hot columns' } },
+  { key: 'solutions', label: 'Solutions', title: 'Solutions', line: 'Automation for one part of your business at a time.',
+    all: { label: 'All solutions', to: '/solutions' }, items: solutionsMega.items },
+  { key: 'industries', label: 'Industries', title: 'Industries', line: 'What we build for your kind of business.',
+    all: { label: 'All industries', to: '/industries' }, items: industriesMega.items },
+  { key: 'work', label: 'Work', to: '/case-studies' },
+  { key: 'company', label: 'Company', title: 'Company', line: 'A software and AI company in Dwarka, New Delhi.',
+    all: { label: 'Contact us', to: '/contact' },
+    items: [
+      { label: 'About', to: '/about' },
+      { label: 'Technology', to: '/technology' },
+      { label: 'AI Studio', to: '/ai-studio' },
+      { label: 'Blog', to: '/blog' },
+      { label: 'Contact', to: '/contact' },
+    ],
+    more: [
+      { title: 'Who we are', items: aboutSections },
+      { title: 'AI agents explained', items: agentTypes, wide: true },
+    ] },
+]
+
 export const footer = {
-  partnersCaption: 'AI platforms and business tools our software can work with',
-  partners: ['OpenAI', 'Google Cloud', 'AWS', 'Meta AI', 'Twilio', 'Razorpay', 'n8n', 'Make', 'Anthropic', 'WhatsApp', 'HubSpot', 'LangChain'],
   brandBlurb: 'AGENTiX is a software and AI company in Dwarka, New Delhi. We build WhatsApp CRM, AI agents and custom software for businesses across India.',
-  socials: [...SOCIALS.map((x) => ({ label: x.name, href: x.href })), { label: 'WhatsApp', href: whatsappLink('') }],
   cols: [
     { title: 'Software', links: [
-      { label: 'WhatsApp CRM', to: '/software/crm' }, { label: 'WhatsApp AI Agent', to: '/software/whatsapp-ai-agent' },
-      { label: 'AI Voice Agent', to: '/software/ai-voice-agent' }, { label: 'Instagram Automation', to: '/software/instagram-automation' },
-      { label: 'WhatsApp Marketing', to: '/software/whatsapp-marketing' }, { label: 'Custom Software', to: '/software/custom-software-development' },
-      { label: 'Hospital Management', to: '/software/hospital-management' }, { label: 'Property Management', to: '/software/property-management' },
-      { label: 'Gym Management', to: '/software/gym-management' },
-    ]},
-    { title: 'Locations', links: [
-      { label: 'Dwarka', to: '/locations/dwarka' }, { label: 'West Delhi', to: '/locations/west-delhi' },
-      { label: 'Blog', to: '/blog' }, { label: 'Free Google Business Profile Report', to: '/free-google-business-profile-report' },
+      { label: 'WhatsApp CRM', to: '/software/crm' }, { label: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent' },
+      { label: 'AI voice agent', to: '/software/ai-voice-agent' }, { label: 'Instagram automation', to: '/software/instagram-automation' },
+      { label: 'WhatsApp marketing', to: '/software/whatsapp-marketing' }, { label: 'Custom software', to: '/software/custom-software-development' },
+      { label: 'Hospital management', to: '/software/hospital-management' }, { label: 'Property management', to: '/software/property-management' },
+      { label: 'Gym management', to: '/software/gym-management' },
     ]},
     // AGX-016: every item links to its own detail page
     { title: 'Solutions', links: [
-      { label: 'Sales Automation', to: '/solutions/sales-automation' }, { label: 'Marketing Automation', to: '/solutions/marketing-automation' },
-      { label: 'HRMS & Hiring', to: '/solutions/hrms-hiring' }, { label: 'Operations', to: '/solutions/operations' },
-      { label: 'Supply Chain', to: '/solutions/supply-chain' }, { label: 'Finance & Accounts', to: '/solutions/finance-accounts' },
-      { label: 'Voice & Chat Agents', to: '/solutions/ai-voice-chat' }, { label: 'Manufacturing', to: '/solutions/manufacturing' },
+      { label: 'Sales automation', to: '/solutions/sales-automation' }, { label: 'Marketing automation', to: '/solutions/marketing-automation' },
+      { label: 'HRMS & hiring', to: '/solutions/hrms-hiring' }, { label: 'Operations', to: '/solutions/operations' },
+      { label: 'Supply chain', to: '/solutions/supply-chain' }, { label: 'Finance & accounts', to: '/solutions/finance-accounts' },
+      { label: 'Voice & chat agents', to: '/solutions/ai-voice-chat' }, { label: 'Manufacturing', to: '/solutions/manufacturing' },
     ]},
     { title: 'Industries', links: [
       { label: 'Healthcare', to: '/industries/healthcare' }, { label: 'Education', to: '/industries/education' },
-      { label: 'Hospitality', to: '/industries/hospitality' }, { label: 'Real Estate', to: '/industries/real-estate' },
-      { label: 'Retail & E-commerce', to: '/industries/retail-ecommerce' }, { label: 'Manufacturing', to: '/industries/manufacturing' },
+      { label: 'Hospitality', to: '/industries/hospitality' }, { label: 'Real estate', to: '/industries/real-estate' },
+      { label: 'Retail & e-commerce', to: '/industries/retail-ecommerce' }, { label: 'Manufacturing', to: '/industries/manufacturing' },
       { label: 'Logistics', to: '/industries/logistics' },
     ]},
     { title: 'Company', links: [
-      { label: 'About Us', to: '/about' }, { label: 'Technology', to: '/technology' },
-      { label: 'AI Studio', to: '/ai-studio' }, { label: 'Case Studies', to: '/case-studies' },
-      { label: 'Contact', to: '/contact' },
-      { label: 'Partner With Us', to: '/contact#partnerships' },
+      { label: 'About us', to: '/about' }, { label: 'Technology', to: '/technology' },
+      { label: 'AI Studio', to: '/ai-studio' }, { label: 'Case studies', to: '/case-studies' },
+      { label: 'Blog', to: '/blog' }, { label: 'Contact', to: '/contact' },
+      { label: 'Partner with us', to: '/contact#partnerships' },
+    ]},
+    { title: 'Locations', links: [
+      { label: 'Dwarka', to: '/locations/dwarka' }, { label: 'West Delhi', to: '/locations/west-delhi' },
+      { label: 'Free Google Business Profile report', to: '/free-google-business-profile-report' },
     ]},
   ],
   newsletter: {
-    title: 'Stay Updated',
+    title: 'Stay updated',
     blurb: 'Occasional insights on AI automation for growing businesses.',
     placeholder: 'Your email', submit: 'Subscribe', submitting: 'Subscribing…',
   },
@@ -205,8 +189,8 @@ export const footer = {
   copyright: 'AGENTiX. All rights reserved.',
   entity: 'AGENTiX is the brand of Santure AI Private Limited',
   legal: [
-    { label: 'Privacy Policy', to: '/privacy' },
-    { label: 'Terms of Service', to: '/terms' },
-    { label: 'Refund Policy', to: '/refund' },
+    { label: 'Privacy policy', to: '/privacy' },
+    { label: 'Terms of service', to: '/terms' },
+    { label: 'Refund policy', to: '/refund' },
   ],
 }

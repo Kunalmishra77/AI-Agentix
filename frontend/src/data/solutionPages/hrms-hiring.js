@@ -2,18 +2,16 @@
 
 export default {
   slug: 'hrms-hiring',
-  heroImage: '/images/hero-hrms-hiring.webp',
   meta: {
     title: 'HRMS and Hiring Automation for Teams in India | AGENTiX',
     description: 'Screen candidates, schedule interviews, onboard staff and answer HR questions with AI agents and an HRMS. By AGENTiX, Dwarka, Delhi.',
   },
   hero: {
-    eyebrow: 'HRMS & Hiring',
-    heading: 'HRMS and Hiring Automation, From Application to Payslip',
-    body: 'Sort applications against your job criteria, schedule interviews, collect joining documents and answer routine staff questions. HR makes the decisions.',
+    heading: 'HRMS and hiring automation, from application to payslip',
+    body: 'Sort applications, schedule interviews, collect joining documents and answer routine staff questions. HR makes the decisions.',
     ctas: [
-      { label: 'Book a Free Demo', to: '/book-a-demo', primary: true },
-      { label: 'See the HR Agent', to: '/technology/hr-agent', primary: false },
+      { label: 'Book a free demo', to: '/book-a-demo', primary: true },
+      { label: 'See the HR agent', to: '/technology/hr-agent', primary: false },
     ],
   },
   quickAnswer: {
@@ -22,32 +20,24 @@ export default {
     more: 'To understand the AI part on its own, read [how the AI HR agent screens and schedules](/technology/hr-agent).',
   },
   capabilities: {
-    eyebrow: 'What We Build',
     heading: 'What can an HRMS handle for a small HR team?',
     items: [
-      { name: 'Candidate Screening', image: '/images/hr-recruitment.webp', icon: 'screen',
-        desc: 'The system reads each resume, compares it with the criteria you wrote for the job and shows the reasons for each match. HR reviews the list and decides who to call.',
+      { name: 'Candidate screening', desc: 'The system reads each resume, compares it with the criteria you wrote for the job and shows the reasons for each match. HR reviews the list and decides who to call.',
         points: ['Your criteria for each role', 'Reasons shown for each match', 'Missing details flagged', 'HR confirms the shortlist'] },
-      { name: 'Interview Scheduling', image: '/images/scheduling.webp', icon: 'interview',
-        desc: 'Shortlisted candidates receive open slots on WhatsApp or email and pick one. The interviewer, the candidate and HR all get the same confirmation.',
+      { name: 'Interview scheduling', desc: 'Shortlisted candidates receive open slots on WhatsApp or email and pick one. The interviewer, the candidate and HR all get the same confirmation.',
         points: ['Slots from team calendars', 'WhatsApp or email invites', 'Reminders to both sides', 'Easy rescheduling'] },
-      { name: 'Onboarding', image: '/images/document-ocr.webp', icon: 'onboard',
-        desc: 'New joiners get a checklist of documents, forms and policies. HR sees who has submitted what, and reminders go out for missing items.',
+      { name: 'Onboarding', desc: 'New joiners get a checklist of documents, forms and policies. HR sees who has submitted what, and reminders go out for missing items.',
         points: ['Document checklist', 'Policy acknowledgement', 'Tasks for IT and admin', 'Pending items list'] },
-      { name: 'Leave & Attendance', image: '/images/workflow-automation.webp', icon: 'approval',
-        desc: 'Employees apply for leave from a phone, managers approve it and the balance updates. Attendance can be entered in the system or brought in from a device that shares its data.',
+      { name: 'Leave & attendance', desc: 'Employees apply for leave from a phone, managers approve it and the balance updates. Attendance can be entered in the system or brought in from a device that shares its data.',
         points: ['Leave requests and approval', 'Balances by policy', 'Attendance records', 'Monthly summary for payroll'] },
-      { name: 'Payroll Inputs', image: '/images/finance-gst.webp', icon: 'finance',
-        desc: 'The HRMS prepares the monthly salary sheet from attendance, leave and salary structure. Your accountant checks statutory deductions and approves before payment.',
+      { name: 'Payroll inputs', desc: 'The HRMS prepares the monthly salary sheet from attendance, leave and salary structure. Your accountant checks statutory deductions and approves before payment.',
         points: ['Salary structure by employee', 'Attendance-based working', 'Payslip generation', 'Approval before payment'] },
-      { name: 'HR Questions', image: '/images/chat-support.webp', icon: 'engage',
-        desc: 'An AI assistant answers questions on leave balance, holidays and policy from the documents HR has uploaded. Personal or sensitive matters go to a person.',
+      { name: 'HR questions', desc: 'An AI assistant answers questions on leave balance, holidays and policy from the documents HR has uploaded. Personal or sensitive matters go to a person.',
         points: ['Answers from your policies', 'Hindi and English', 'Handover to HR', 'Record of common questions'] },
     ],
   },
   signature: {
     type: 'calculator',
-    eyebrow: 'Hiring Workload Calculator',
     heading: 'How much time does screening take each month?',
     body: 'Enter your own hiring numbers to see how many hours go into reading resumes and fixing interview times.',
     note: 'This is arithmetic on the numbers you enter. It is not an estimate of savings.',
@@ -57,6 +47,8 @@ export default {
       { key: 'mins', label: 'Minutes to read one application', min: 1, max: 20, step: 1, default: 5, unit: 'min' },
       { key: 'calls', label: 'Hours spent fixing interviews per role', min: 1, max: 20, step: 1, default: 3, unit: 'hrs' },
     ],
+    split: true,
+    sum: (v) => `${v.roles} roles × (${v.cvs} applications × ${v.mins} min + ${v.calls} hours)`,
     outputs: [
       { key: 'screen', label: 'Screening time / month', unit: 'hrs', compute: (v) => v.roles * v.cvs * v.mins / 60 },
       { key: 'sched', label: 'Interview scheduling time / month', unit: 'hrs', compute: (v) => v.roles * v.calls },
@@ -64,25 +56,22 @@ export default {
     ],
   },
   process: {
-    eyebrow: 'Employee Lifecycle',
     heading: 'What happens from application to payroll?',
     steps: [
-      { no: '01', title: 'Role defined', text: 'HR writes the job details and must-have criteria.' },
-      { no: '02', title: 'Applications sorted', text: 'The system compares resumes with the criteria and shows reasons.' },
-      { no: '03', title: 'Interviews fixed', text: 'Candidates chosen by HR pick a slot and get reminders.' },
-      { no: '04', title: 'Offer and joining', text: 'HR approves the offer. The joining checklist starts.' },
-      { no: '05', title: 'Daily HR', text: 'Leave, attendance and staff questions run in the same system.' },
-      { no: '06', title: 'Payroll sheet', text: 'The monthly sheet is prepared for your accountant to check.' },
+      { title: 'Role defined', text: 'HR writes the job details and must-have criteria.' },
+      { title: 'Applications sorted', text: 'The system compares resumes with the criteria and shows reasons.' },
+      { title: 'Interviews fixed', text: 'Candidates chosen by HR pick a slot and get reminders.' },
+      { title: 'Offer and joining', text: 'HR approves the offer. The joining checklist starts.' },
+      { title: 'Daily HR', text: 'Leave, attendance and staff questions run in the same system.' },
+      { title: 'Payroll sheet', text: 'The monthly sheet is prepared for your accountant to check.' },
     ],
   },
   integrations: {
-    eyebrow: 'Connections',
     heading: 'What can the HRMS connect to?',
     body: 'These are examples. Job boards, attendance devices and HR tools differ in what they allow, so we check access before giving a quote.',
     tools: ['WhatsApp Business API', 'Email', 'Google Calendar', 'Google Workspace', 'Microsoft 365', 'Attendance device export', 'Tally export', 'Excel / Google Sheets'],
   },
   compare: {
-    eyebrow: 'Side by Side',
     heading: 'HRMS or Excel and WhatsApp groups?',
     cols: ['Task', 'With an HRMS', 'Excel and WhatsApp'],
     rows: [
@@ -94,7 +83,6 @@ export default {
     ],
   },
   scope: {
-    eyebrow: 'Before You Start',
     heading: 'What an HRMS needs, and what HR keeps',
     items: [
       { title: 'What it needs from you', points: ['Employee list and salary structure', 'Written leave and attendance policy', 'Job criteria for each role', 'One HR owner for the system'] },
@@ -103,7 +91,7 @@ export default {
     ],
   },
   faq: {
-    heading: 'HRMS and Hiring: Common Questions',
+    heading: 'HRMS and hiring: common questions',
     items: [
       { q: 'Does AI decide who gets hired?', a: 'No. The AI compares resumes with the criteria HR has written and shows its reasons. HR and the hiring manager decide who is interviewed, selected or rejected.' },
       { q: 'Is AI resume screening fair?', a: 'AI screening can repeat bias present in the criteria or in the data. AGENTiX sets it to use job-related criteria, show reasons for each match and leave rejection to a person who can review the list.' },
@@ -114,10 +102,10 @@ export default {
     ],
   },
   cta: {
-    heading: 'Tell Us Which HR Task Takes the Most Time',
+    heading: 'Tell us which HR task takes the most time',
     body: 'We will go through your hiring and HR steps in a free consultation and suggest the first module to build.',
     ctas: [
-      { label: 'Book a Free Demo', to: '/book-a-demo', primary: true },
+      { label: 'Book a free demo', to: '/book-a-demo', primary: true },
       { label: 'Contact AGENTiX', to: '/contact', primary: false },
     ],
   },

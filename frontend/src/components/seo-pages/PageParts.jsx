@@ -1,10 +1,13 @@
-import { Fragment } from 'react'
+import { Fragment, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, ChevronRight, Info } from 'lucide-react'
+import { ArrowRight, ChevronRight, Plus } from 'lucide-react'
 import Section from '../common/Section'
-import { industriesMega } from '../../data/site'
-import { SOFTWARE_PAGES } from '../../data/softwarePages'
-import { LOCATION_PAGES } from '../../data/locationPages'
+import { SceneStage } from '../scenes'
+import { industriesMega, softwareMega } from '../../data/site'
+import { cn } from '../../lib/cn'
+
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
+const INTERNAL = /^\/(?!\/)/
 
 /** Inline text with **bold** and [label](url) links. Internal paths use <Link>, others <a>. */
 export function RichText({ text }) {
@@ -14,8 +17,8 @@ export function RichText({ text }) {
     if (bold) return <strong key={i} className="font-semibold text-heading">{bold[1]}</strong>
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
     if (link) {
-      const cls = 'font-semibold text-accent underline underline-offset-2 hover:text-accent-cta-hover'
-      return link[2].startsWith('/')
+      const cls = cn('rounded-sm font-medium text-heading [[data-tone=dark]_&]:text-white underline decoration-accent/50 decoration-1 underline-offset-4 transition-colors hover:decoration-accent', FOCUS)
+      return INTERNAL.test(link[2])
         ? <Link key={i} to={link[2]} className={cls}>{link[1]}</Link>
         : <a key={i} href={link[2]} className={cls} target="_blank" rel="noopener noreferrer">{link[1]}</a>
     }
@@ -23,143 +26,257 @@ export function RichText({ text }) {
   })
 }
 
-/** Dark hero with real breadcrumb nav, the single H1 and an optional intro + actions. */
-export function PageHero({ breadcrumb, h1, intro, children }) {
+/** Breadcrumb trail for dark heroes. */
+export function Crumbs({ items, className }) {
+  if (!items?.length) return null
   return (
-    <section className="relative overflow-hidden bg-ink pb-14 pt-32 text-white md:pb-20 md:pt-40">
-      <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden
-        style={{ backgroundImage: 'radial-gradient(50% 60% at 80% 0%, rgba(242,101,34,0.25) 0%, transparent 60%)' }} />
-      <div className="container-x relative z-10">
-        <div className="max-w-4xl">
-        {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">
-              {breadcrumb.map((b, i) => (
-                <li key={b.path} className="flex items-center gap-1.5">
-                  {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden />}
-                  {i === breadcrumb.length - 1
-                    ? <span aria-current="page" className="text-white">{b.name}</span>
-                    : <Link to={b.path} className="hover:text-white">{b.name}</Link>}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        <h1 className="font-display text-[clamp(1.9rem,4.4vw,3.2rem)] font-bold leading-[1.1] text-white">{h1}</h1>
-        {intro && <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 md:text-lg">{intro}</p>}
-        {children && <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>}
+    <nav aria-label="Breadcrumb" className={className}>
+      <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-white/65">
+        {items.map((b, i) => (
+          <li key={b.path} className="flex min-w-0 items-center gap-1.5">
+            {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />}
+            {i === items.length - 1
+              ? <span aria-current="page" className="text-white/90">{b.name}</span>
+              : <Link to={b.path} className="-my-1.5 inline-block rounded py-3 underline-offset-4 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">{b.name}</Link>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+/**
+ * Dark hero with breadcrumb, the single H1, an optional intro and actions (children).
+ * `visual` puts a product scene in the hero. layout: 'split' (words left, picture right), 'wide-split'
+ * (picture gets more room) or 'top' (words in one row, picture across the page below).
+ * Without a visual: heading across the page, intro and actions share the row under it.
+ */
+export function PageHero({ breadcrumb, h1, intro, children, visual, layout = 'split' }) {
+  const actions = children && <div className="flex flex-wrap items-center gap-3 lg:shrink-0">{children}</div>
+  const lead = intro && <p className="max-w-2xl text-lead text-white/80">{intro}</p>
+  let body
+  if (visual && layout === 'top') {
+    body = (
+      <>
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <h1 className="text-display text-white lg:col-span-7 xl:col-span-8">{h1}</h1>
+          <div className="space-y-6 lg:col-span-5 lg:pb-1.5 xl:col-span-4">{lead}{actions}</div>
         </div>
+        <div className="mt-9 lg:mt-10">{visual}</div>
+      </>
+    )
+  } else if (visual) {
+    body = (
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12 xl:gap-16">
+        <div className={layout === 'wide-split' ? 'lg:col-span-5' : 'lg:col-span-6'}>
+          <h1 className="text-display text-white">{h1}</h1>
+          <div className="mt-5 space-y-7 lg:mt-6">{lead}{actions}</div>
+        </div>
+        <div className={cn('min-w-0', layout === 'wide-split' ? 'lg:col-span-7' : 'lg:col-span-6')}>{visual}</div>
       </div>
+    )
+  } else {
+    body = (
+      <>
+        <h1 className="max-w-[19ch] text-display text-white sm:max-w-[26ch]">{h1}</h1>
+        {(lead || actions) && <div className="mt-6 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">{lead}{actions}</div>}
+      </>
+    )
+  }
+  return (
+    <section data-tone="dark" className="bg-night text-ink-muted">
+      <SceneStage rounded={false} className="!p-0">
+        <div className="container-x pb-12 pt-24 md:pb-16 md:pt-28 2xl:pb-28 2xl:pt-36">
+          <Crumbs items={breadcrumb} className="mb-4 md:mb-6" />
+          {body}
+        </div>
+      </SceneStage>
     </section>
   )
 }
 
-/** Content sections: [{ h2, text?, bullets?, steps?, note?, after? }]. text, bullets and after accept RichText markup. */
+/** Content sections: [{ h2, text?, bullets?, steps?, note?, after? }]. text, bullets and after accept RichText markup.
+    Heading on the left, words on the right, a hairline between them. */
 export function ContentSections({ sections }) {
-  return sections.map((sec) => (
-    <div key={sec.h2} className={sec.note ? 'rounded-2xl border border-accent/30 bg-accent-soft/40 p-6' : undefined}>
-      <h2 className="text-h2 text-heading">{sec.note && <Info className="mr-2 inline h-6 w-6 align-[-3px] text-accent" aria-hidden />}{sec.h2}</h2>
-      {sec.text && <p className="mt-4 text-base leading-relaxed text-body md:text-lg"><RichText text={sec.text} /></p>}
-      {sec.bullets && (
-        <ul className="mt-5 space-y-3">
-          {sec.bullets.map((b) => (
-            <li key={b} className="flex items-start gap-3 text-base text-body">
-              <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden /> <span><RichText text={b} /></span>
+  return (
+    <div className="divide-y divide-line">
+      {sections.map((sec) => (
+        <div key={sec.h2} className="grid gap-4 py-9 first:pt-0 last:pb-0 md:grid-cols-12 md:gap-10 md:py-12">
+          <h2 className="text-h3 text-heading md:col-span-5 lg:pr-10">{sec.h2}</h2>
+          <div className="text-copy text-body md:col-span-7">
+            {sec.text && <p><RichText text={sec.text} /></p>}
+            {sec.bullets && (
+              <ul className={cn('divide-y divide-line border-y border-line', sec.text && 'mt-5')}>
+                {sec.bullets.map((b) => <li key={b} className="py-3"><RichText text={b} /></li>)}
+              </ul>
+            )}
+            {sec.steps && (
+              <ol className={cn('list-decimal space-y-2 pl-5 marker:text-body-soft', sec.text && 'mt-5')}>
+                {sec.steps.map((st) => <li key={st} className="pl-1">{st}</li>)}
+              </ol>
+            )}
+            {sec.after && <p className="mt-5"><RichText text={sec.after} /></p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Phones only: opens the rest of a long list. The hidden rows are always in the DOM. */
+function ShowAll({ onClick, children }) {
+  return <button type="button" onClick={onClick} className={cn('btn-outline mt-5 w-full md:hidden', FOCUS)}>{children}</button>
+}
+
+/**
+ * Comparison table: { heading, text?, cols: [], rows: [[]], after?, ours? }. First cell of a row is its header; cells accept
+ * RichText markup. `ours`: index of the column (or, with oursRow, of the row) to mark. On phones each row becomes a short
+ * labelled list (two or three rows, then a button for the rest), so nothing has to be scrolled sideways.
+ */
+export function CompareTable({ compare }) {
+  const [all, setAll] = useState(false)
+  if (!compare) return null
+  const { heading, text, cols, rows, after, ours, oursRow } = compare
+  const on = (r, c) => c === ours || r === oursRow
+  return (
+    <div>
+      {heading && <h2 className="max-w-[24ch] text-h2 text-heading">{heading}</h2>}
+      {text && <p className="mt-4 max-w-3xl text-copy text-body"><RichText text={text} /></p>}
+      <table role="table" className="mt-7 w-full text-left text-base max-md:block md:mt-10 md:table-fixed">
+        <thead role="rowgroup" className="max-md:sr-only">
+          <tr role="row">
+            {cols.map((c, i) => <th role="columnheader" key={c} scope="col" className={cn('border-b border-heading px-5 pb-3 align-bottom text-sm font-semibold first:pl-0', i === ours ? 'text-accent' : 'text-heading')}>{c}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="max-md:block">
+          {rows.map((r, ri) => (
+            <tr role="row" key={r[0]} className={cn('border-b border-line max-md:block max-md:py-4 max-md:first:border-t', !all && rows.length > 3 && ri > 1 && ri !== oursRow && 'max-md:hidden')}>
+              {r.map((cell, i) => i === 0
+                ? <th role="rowheader" key={i} scope="row" className={cn('py-4 pr-5 align-top font-semibold max-md:block max-md:p-0 max-md:pb-2 max-md:text-h4', on(ri, -1) ? 'text-accent' : 'text-heading')}><RichText text={cell} /></th>
+                : (
+                  <td role="cell" key={i} className={cn('px-5 py-4 align-top max-md:grid max-md:grid-cols-[38%_1fr] max-md:gap-3 max-md:px-0 max-md:py-1', on(ri, i) ? 'font-medium text-heading md:bg-heading/[0.035]' : 'text-body')}>
+                    {cols.length > 2 && <span className="text-sm leading-6 text-body-soft md:hidden">{cols[i]}</span>}
+                    <span><RichText text={cell} /></span>
+                  </td>
+                ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!all && rows.length > 3 && <ShowAll onClick={() => setAll(true)}>Show the full comparison</ShowAll>}
+      {after && <p className="mt-6 max-w-3xl text-copy text-body"><RichText text={after} /></p>}
+    </div>
+  )
+}
+
+/** The plain text of RichText markup: what a visitor reads, for JSON-LD. */
+export const plainText = (t = '') => String(t).replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+
+/** One question. All answers stay in the DOM (native details). An entry may carry `rich`, `bullets` and `after` instead of plain `a`. */
+export function FaqRows({ faqs, className }) {
+  const [all, setAll] = useState(false)
+  const cut = faqs.length > 8 && !all
+  return (
+    <div className={className}>
+      <div className="divide-y divide-line border-y border-line">
+        {faqs.map((f, i) => (
+          <details key={f.q} className={cn('group', cut && i > 5 && 'max-md:hidden')}>
+            <summary className={cn('flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-5 rounded py-3.5 text-heading transition-colors hover:text-accent [&::-webkit-details-marker]:hidden', FOCUS)}>
+              <h3 className="font-body text-copy font-medium leading-snug text-current">{f.q}</h3>
+              <Plus className="h-5 w-5 shrink-0 text-body-soft transition-transform duration-200 group-open:rotate-45" aria-hidden />
+            </summary>
+            <div className="max-w-[68ch] pb-6 pr-8 text-copy text-body">
+              {(f.rich || !f.bullets) && <p>{f.rich ? <RichText text={f.rich} /> : f.a}</p>}
+              {f.bullets && <ul className="list-disc space-y-2 pl-5 marker:text-body-soft [&:not(:first-child)]:mt-3">{f.bullets.map((b) => <li key={b}><RichText text={b} /></li>)}</ul>}
+              {f.after && <p className="mt-3"><RichText text={f.after} /></p>}
+            </div>
+          </details>
+        ))}
+      </div>
+      {cut && <ShowAll onClick={() => setAll(true)}>Show all {faqs.length} questions</ShowAll>}
+    </div>
+  )
+}
+
+/** FAQ accordion (all answers in the DOM; the same text feeds FAQPage JSON-LD). `children` sit under the heading. */
+export function FaqList({ faqs, heading = 'Frequently asked questions', tone = 'white', children }) {
+  if (!faqs?.length) return null
+  return (
+    <Section tone={tone} id="faq" className="py-12 md:py-20 2xl:py-28">
+      <div className="grid gap-7 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <h2 className="max-w-[12ch] text-h2 text-heading max-lg:max-w-none">{heading}</h2>
+            {children}
+          </div>
+        </div>
+        <FaqRows faqs={faqs} className="lg:col-span-8" />
+      </div>
+    </Section>
+  )
+}
+
+/** A set of links as a quiet hairline list: heading on the left, the whole row is the link. `cta` on an item is still accepted, not shown. */
+export function LinkCards({ heading, intro, items, tone = 'alt', id }) {
+  if (!items?.length) return null
+  const many = items.length > 3
+  return (
+    <Section tone={tone} id={id}>
+      <div className={many ? undefined : 'grid gap-6 lg:grid-cols-12 lg:gap-10'}>
+        <div className={many ? undefined : 'lg:col-span-4'}>
+          <h2 className="text-h2 text-heading">{heading}</h2>
+          {intro && <p className="mt-3 max-w-2xl text-copy text-body">{intro}</p>}
+        </div>
+        <ul className={many ? 'mt-7 grid gap-x-12 border-t border-line md:mt-10 md:grid-cols-2' : 'border-t border-line lg:col-span-8'}>
+          {items.map((it) => (
+            <li key={it.to} className="border-b border-line">
+              <Link to={it.to} className={cn('group flex h-full min-h-[64px] items-center justify-between gap-6 rounded py-4', FOCUS)}>
+                <span className="min-w-0">
+                  <span className="block text-h4 text-heading transition-colors group-hover:text-accent">{it.label}</span>
+                  {it.desc && <span className="mt-1 block text-base text-body">{it.desc}</span>}
+                </span>
+                <ArrowRight className="h-5 w-5 shrink-0 text-body-soft transition-colors group-hover:text-accent" aria-hidden />
+              </Link>
             </li>
           ))}
         </ul>
-      )}
-      {sec.steps && (
-        <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-          {sec.steps.map((st, i) => (
-            <li key={st} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-sm font-bold text-accent">{i + 1}</span>
-              <span className="text-sm font-semibold text-heading md:text-base">{st}</span>
-            </li>
-          ))}
-        </ol>
-      )}
-      {sec.after && <p className="mt-5 text-base leading-relaxed text-body"><RichText text={sec.after} /></p>}
-    </div>
-  ))
-}
-
-/** Comparison table: { heading, text?, cols: [], rows: [[]], after? }. First cell of a row is its header; cells accept RichText markup. */
-export function CompareTable({ compare }) {
-  if (!compare) return null
-  return (
-    <div>
-      <h2 className="text-h2 text-heading">{compare.heading}</h2>
-      {compare.text && <p className="mt-4 text-base leading-relaxed text-body md:text-lg"><RichText text={compare.text} /></p>}
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
-        <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-surface-2 text-heading">
-            <tr>{compare.cols.map((c) => <th key={c} scope="col" className="px-4 py-3 font-semibold">{c}</th>)}</tr>
-          </thead>
-          <tbody>
-            {compare.rows.map((r) => (
-              <tr key={r[0]} className="border-t border-line">
-                {r.map((cell, i) => i === 0
-                  ? <th key={i} scope="row" className="px-4 py-3 font-semibold text-heading"><RichText text={cell} /></th>
-                  : <td key={i} className="px-4 py-3 text-body"><RichText text={cell} /></td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {compare.after && <p className="mt-5 text-base leading-relaxed text-body"><RichText text={compare.after} /></p>}
-    </div>
-  )
-}
-
-/** Visible FAQ list (all answers in the DOM; same text feeds FAQPage JSON-LD). */
-export function FaqList({ faqs, heading = 'Frequently asked questions', tone = 'white' }) {
-  if (!faqs?.length) return null
-  return (
-    <Section tone={tone} id="faq">
-      <div className="max-w-3xl">
-        <h2 className="text-h2 text-heading">{heading}</h2>
-        <dl className="mt-8 space-y-4">
-          {faqs.map((f) => (
-            <div key={f.q} className="rounded-2xl border border-line bg-white p-5">
-              <dt className="text-base font-semibold text-heading"><h3 className="text-base font-semibold">{f.q}</h3></dt>
-              <dd className="mt-2 text-sm leading-relaxed text-body md:text-base">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </Section>
   )
 }
 
-/** Grid of link cards (real <a>) used for cross-linking between hub and spokes. */
-export function LinkCards({ heading, intro, items, tone = 'alt', id }) {
-  if (!items?.length) return null
+/** All related links of a page in one block of plain text columns: groups [{ title, items: [{ label, to }], wide? = full width on phones }]. */
+export function RelatedLinks({ groups, heading = 'Related pages', tone = 'alt', id = 'related' }) {
+  const uid = useId()
+  const list = groups.filter((g) => g.items?.length)
+  if (!list.length) return null
   return (
-    <Section tone={tone} id={id}>
-      <h2 className="text-h2 text-heading">{heading}</h2>
-      {intro && <p className="mt-3 max-w-2xl text-base text-body">{intro}</p>}
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((it) => (
-          <li key={it.to}>
-            <Link to={it.to} className="group flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-card">
-              <span className="text-base font-bold text-heading group-hover:text-accent">{it.label}</span>
-              {it.desc && <span className="mt-1.5 text-sm leading-relaxed text-body-soft">{it.desc}</span>}
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-accent">
-                {it.cta || `Explore ${it.label}`} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </span>
-            </Link>
-          </li>
+    <Section tone={tone} id={id} className="py-12 md:py-16 2xl:py-20">
+      <h2 className="sr-only">{heading}</h2>
+      <div className={cn('grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:grid-cols-[repeat(var(--n),auto)]', list.length > 2 ? 'lg:justify-between' : 'lg:justify-start lg:gap-x-28')} style={{ '--n': list.length }}>
+        {list.map((g, i) => (
+          <div key={g.title} className={cn('min-w-0 lg:max-w-[21rem]', g.wide && 'max-md:order-last max-md:col-span-2')}>
+            <h3 id={`${uid}${i}`} className="font-body text-base font-semibold text-heading">{g.title}</h3>
+            <ul aria-labelledby={`${uid}${i}`} className="mt-2">
+              {g.items.map((it) => (
+                <li key={it.to}><Link to={it.to} className={cn('inline-flex min-h-[44px] items-center rounded py-1.5 text-base leading-snug text-body underline-offset-4 hover:text-accent hover:underline md:min-h-[36px]', FOCUS)}>{it.label}</Link></li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </Section>
   )
 }
 
-// Link-card item builders for cross-links.
-export const softwareItems = (slugs) => slugs.map((s) => SOFTWARE_PAGES[s]).filter(Boolean)
-  .map((p) => ({ label: p.name, to: p.path, desc: p.meta.description }))
-export const industryItems = (slugs) => slugs.map((s) => industriesMega.items.find((i) => i.to === `/industries/${s}`)).filter(Boolean)
+// Link item builders for cross-links. Names and one-line descriptions come from the menu data (data/site.js),
+// so these helpers do not pull the full page texts into other pages' bundles.
+const pick = (items, base) => (slugs) => slugs.map((s) => items.find((i) => i.to === `${base}/${s}`)).filter(Boolean)
   .map((i) => ({ label: i.label, to: i.to, desc: i.desc }))
-export const locationItems = (slugs) => slugs.map((s) => LOCATION_PAGES[s]).filter((p) => p && !p.noindex)
-  .map((p) => ({ label: p.name, to: p.path, desc: p.meta.description }))
+export const softwareItems = pick(softwareMega.items, '/software')
+export const industryItems = pick(industriesMega.items, '/industries')
+// Only the two indexable location pages; the noindex ones (Gurugram, Noida) stay out of link lists.
+export const locationItems = pick([
+  { label: 'Dwarka', to: '/locations/dwarka', desc: 'Our office in Sector 5. Visit by appointment.' },
+  { label: 'West Delhi', to: '/locations/west-delhi', desc: 'Janakpuri, Vikaspuri, Uttam Nagar, Palam and Tilak Nagar.' },
+], '/locations')

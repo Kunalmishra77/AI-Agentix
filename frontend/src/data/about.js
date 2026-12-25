@@ -10,29 +10,63 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'About AGENTiX',
-  heading: 'We Exist to Make AI Work for Every Business',
-  body:
-    'AGENTiX is the brand of Santure AI Private Limited, a software and AI company in Sector 5, Dwarka, New Delhi. AGENTiX builds WhatsApp CRM, WhatsApp AI agents, AI voice agents, Instagram automation and custom software for businesses across India.',
-  nodes: [
-    { value: 'CRM', label: 'WhatsApp leads' },
-    { value: 'Chat', label: 'WhatsApp AI agent' },
-    { value: 'Voice', label: 'AI voice agent' },
-    { value: 'Custom', label: 'Business software' },
-  ],
-  ctas: [
-    { label: 'Work With Us', to: '/contact', primary: true },
-    { label: 'Our Work', to: '/case-studies', primary: false },
+  heading: 'The people behind AGENTiX',
+  body: 'Three founders run this software and AI company from Dwarka, New Delhi. They lead strategy, engineering and delivery.',
+}
+
+// One line under each photo, taken from the confirmed bios in data/leadership.js (same order).
+// `crop`: zoom and focus point, so the three faces read at a similar size.
+export const people = [
+  { line: 'Leads the company’s direction, partnerships and healthcare work.', crop: { transform: 'scale(1.32)', transformOrigin: '50% 22%' } },
+  { line: 'Leads the technical build: AI and voice models, integrations and data.' },
+  { line: 'Leads go-to-market and the rollout of each project.' },
+]
+
+export const mission = {
+  heading: 'Make useful AI practical for Indian businesses',
+  lead: 'AGENTiX is the brand of Santure AI Private Limited. We build WhatsApp CRM, WhatsApp AI agents, AI voice agents, Instagram automation and custom software for businesses across India.',
+  bodies: [
+    'For most teams, daily work is WhatsApp chats, phone calls, follow-ups, bills and Excel sheets. That is where our software starts.',
+    'We build for customers who write in Hindi or English, owners who check everything on a phone, and staff who need simple screens.',
   ],
 }
 
-// Fact band at the bottom of the hero.
-export const stats = [
-  { value: 'Jan 2025', label: 'Founded in New Delhi' },
-  { value: 'Dwarka', label: 'Office in Sector 5, New Delhi' },
-  { value: 'Hindi + English', label: 'Chat and voice agents' },
-  { value: 'All India', label: 'Service area' },
-]
+export const beliefs = {
+  heading: 'What we believe about building software',
+  items: [
+    { title: 'If a screen needs a long manual, we have designed it badly.', text: 'Staff should be able to use it on a phone. Training is part of go-live.' },
+    { title: 'A person decides anything sensitive, unusual or costly.', text: 'AI handles simple, repeated questions. Your team can take over any chat, at any time.' },
+    { title: 'We say what is live, and what is not.', text: 'Every project is labelled live, in development or prototype. No result figures without proof, and no promised rankings or returns.' },
+  ],
+}
+
+export const today = {
+  heading: 'Where the work is today',
+  figures: [
+    { value: '11', label: 'client projects live', text: 'Including a serviced-apartment management system, an eco-resort booking platform, a gym CRM and a hospital website.' },
+    { value: '3', label: 'more in development', text: 'A manufacturer CRM, a restoration services platform and a hair clinic platform.' },
+  ],
+  cta: { label: 'See the case studies', to: '/case-studies' },
+  shots: [
+    { name: 'hospital-website-doctors', to: '/case-studies/hospital-website-cms', alt: 'Hospital website page that lists doctors with a button to book an appointment', caption: 'Hospital website, live' },
+    { name: 'gym-crm-today', to: '/case-studies/gym-crm', alt: 'Today screen of the gym CRM on a phone in Hindi, showing members, check-ins, fees due and calls', caption: 'Gym CRM in Hindi, live' },
+  ],
+}
+
+export const different = {
+  heading: 'What you can check before you choose us',
+  body: 'Ask any software company about these points, including us.',
+  items: [
+    { title: 'Built around WhatsApp', text: 'Most enquiries to Indian businesses start as a chat or a call. Our CRM keeps the chat next to the lead, so nobody has to search a personal phone. Ask for a demo with your own questions.' },
+    { title: 'Ready product or custom build', text: 'Start with a ready product such as the WhatsApp CRM, or ask for software built around your process. We tell you when a ready product is enough. You pay by subscription or as a one-time project.' },
+    { title: 'The right model for the task', text: 'We choose the AI model for each task and test it on your sample questions before go-live. Where a fixed rule works better than AI, we use the rule.' },
+    { title: 'Clear ownership', text: 'After full payment you own the custom code, workflows and AI configurations built for your project. AGENTiX keeps its own frameworks and reusable components. This is written in our Terms of Service.' },
+    { title: 'Clear scope first', text: 'We agree in writing what will be built, what will not, and how you will check it before the work starts. Integrations are checked first and the design is shown before the build. The quote and support depend on that scope.' },
+    { title: 'Your team in the room', text: 'We work with the people who will use the software, not only with the person who signs the order. We learn your current process, your team tests before go-live, and we review the first chats together.' },
+    { title: 'Careful with data', text: 'Your data is used only for your project. It is encrypted in transit and at rest, and access is by role. Hosting in India, an NDA and a data processing agreement are available on request. We design with the DPDP Act, 2023 in mind.' },
+    { title: 'GST and client privacy', text: 'We add GST invoices where a project needs them. You approve scripts and answers, content is approved before it is published, and client names stay private.' },
+  ],
+}
 
 // "AGENTiX at a glance" fact block. `notRelated`: [OWNER TO CONFIRM] before relying on it elsewhere.
 export const glance = {
@@ -40,8 +74,9 @@ export const glance = {
   facts: [
     { k: 'Brand', v: 'AGENTiX (website: ai-agentix.com)' },
     { k: 'Legal name', v: 'Santure AI Private Limited' },
-    { k: 'Office', v: contactInfo.address },
+    { k: 'Founded', v: 'January 2025, New Delhi' },
     { k: 'Founders', v: 'Anant Sanadhya (CEO & Founder), Vimlendra Tiwari (Co-Founder & CTO) and Vitalsai Gorella (Co-Founder & CMO)' },
+    { k: 'Office', v: contactInfo.address },
     { k: 'Products', links: [
       { label: 'WhatsApp CRM', to: '/software/crm' },
       { label: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent' },
@@ -55,71 +90,7 @@ export const glance = {
   notRelated: '', // owner to confirm (DEV-PENDING B6): 'AGENTiX (ai-agentix.com) is not related to other companies with similar names, such as Agentix.'
 }
 
-export const mission = {
-  eyebrow: 'Our Mission',
-  heading: 'Make useful AI practical for Indian businesses',
-  bodies: [
-    'The mission of AGENTiX is to make AI useful in the daily work of Indian businesses, not only in large companies. For most teams that daily work is WhatsApp chats, phone calls, follow-ups, bills and Excel sheets, so that is where our software starts.',
-    'We build for how teams here already work: customers who write in Hindi or English, owners who check everything on a phone, and staff who need simple screens.',
-  ],
-  bullets: [
-    'WhatsApp first',
-    'Hindi and English agents',
-    'GST invoices where a project needs them',
-    'Designed with the DPDP Act in mind',
-  ],
-}
-
-export const journey = {
-  eyebrow: 'Our Journey',
-  heading: 'Where AGENTiX is today',
-  milestones: [
-    { date: 'Jan 2025', title: 'Founded in New Delhi', text: 'AGENTiX started with a small founding team and one idea: make AI automation practical and affordable for Indian businesses of every size.' },
-    { date: '2026', title: '11 client projects live', text: 'The AGENTiX portfolio lists 11 live client projects, including a serviced-apartment management system, an eco-resort booking platform, a gym CRM and a hospital website.' },
-    { date: 'Now', title: 'More in development', text: 'Three more client projects are in development: a manufacturer CRM, a restoration services platform and a hair clinic platform. We label work that is not live yet as in development or prototype.' },
-  ],
-  cta: { label: 'Read the case studies', to: '/case-studies' },
-}
-
-export const values = {
-  eyebrow: 'Our Values',
-  heading: 'How we work with clients',
-  // `stat` is a short summary line, never a result figure.
-  items: [
-    { title: 'Clear Scope First', text: 'We agree what will be built, what will not, and how you will check it before the work starts.', bullets: ['Written scope and quote', 'Integrations checked first', 'Design shown before the build', 'Support scope agreed in writing'], stat: 'Quote depends on scope' },
-    { title: 'Partnership Mindset', text: 'We work with the people who will use the software, not only with the person who signs the order.', bullets: ['We learn your current process', 'Your team tests before go-live', 'First chats reviewed together', 'Reachable by phone and WhatsApp'], stat: 'Monday to Saturday, 10 AM to 7 PM' },
-    { title: 'Radical Simplicity', text: 'If a screen needs a long manual, we have designed it badly. Staff should be able to use it on a phone.', bullets: ['Simple screens for non-technical teams', 'Phone-friendly design', 'Training for your users', 'Plain-language help'], stat: 'Training is part of go-live' },
-    { title: 'Careful With Data', text: 'Security is planned from the start, and your data is used only for your project.', bullets: ['India hosting available on request', 'Encryption in transit and at rest', 'Role-based access controls', 'Designed with the DPDP Act, 2023 in mind'], stat: 'NDA & data processing agreement on request' },
-    { title: 'People Stay in Charge', text: 'AI handles simple, repeated questions. A person decides on anything sensitive, unusual or costly.', bullets: ['Handover to a person at any time', 'You approve scripts and answers', 'Full chat history for your team', 'Approval before content is published'], stat: 'Your team can take over any chat' },
-    { title: 'Honest About Status', text: 'We say which projects are live, which are in development and which are only prototypes or design concepts.', bullets: ['Real projects only as client work', 'Client names kept private', 'No result figures without proof', 'No promised rankings or returns'], stat: 'Status shown on our case studies' },
-  ],
-}
-
-export const different = {
-  eyebrow: 'What makes AGENTiX different?',
-  heading: 'Four things you can check before you choose us',
-  body: 'Ask any software company about these four points, including us.',
-  items: [
-    { title: 'Built Around WhatsApp', text: 'Most enquiries to Indian businesses start as a chat or a call. Our CRM keeps the chat next to the lead, so nobody has to search a personal phone.', metric: 'Ask for a demo with your own questions' },
-    { title: 'Ready Product or Custom Build', text: 'Start with a ready product such as the WhatsApp CRM, or ask for software built around your process. We tell you when a ready product is enough.', metric: 'Subscription or one-time project' },
-    { title: 'The Right Model for the Task', text: 'We choose the AI model for each task and test it on your sample questions. Where a fixed rule works better than AI, we use the rule.', metric: 'Tested on your questions before go-live' },
-    { title: 'Clear Ownership', text: 'After full payment you own the custom code, workflows and AI configurations built for your project. AGENTiX keeps its own frameworks and reusable components.', metric: 'Written in our Terms of Service' },
-  ],
-}
-
-// Leadership team — names, titles and qualifications as confirmed by the company.
-// image: put the photo in /public/images/team/ (square, ≥ 400×400) and set the path
-//        here, e.g. '/images/team/anant-sanadhya.webp'; null shows initials.
-// qualification: short line under the title (degree / certification); '' hides it.
-// bio: opens the "View profile" modal; '' means no modal. Do NOT invent bios.
-export { leadership } from './leadership'
-
 export const finalCta = {
-  eyebrow: 'Ready to Start?',
-  heading: "Let's Look at Your Process Together",
-  body: 'Book a free 30-minute call with AGENTiX. Tell us which work takes the most time, and we will tell you what we would build first.',
-  ctas: [
-    { label: 'Book a Free Call', to: '/contact', primary: true },
-    { label: 'See Case Studies', to: '/case-studies', primary: false },
-  ],
+  heading: 'Let’s look at your process together',
+  body: 'Book a free 30-minute call. Tell us which work takes the most time, and we will tell you what we would build first.',
 }

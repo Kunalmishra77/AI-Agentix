@@ -4,19 +4,17 @@ import Seo from '../components/common/Seo'
 import { getSolutionPage } from '../data/solutionPages'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
-import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
+import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 import SolutionHero from '../components/solution-detail/SolutionHero'
 import QuickAnswer from '../components/solution-detail/QuickAnswer'
 import SolutionCapabilities from '../components/solution-detail/SolutionCapabilities'
 import SolutionSignature from '../components/solution-detail/SolutionSignature'
-import SolutionProcess from '../components/solution-detail/SolutionProcess'
-import SolutionIntegrations from '../components/solution-detail/SolutionIntegrations'
 import SolutionCompare from '../components/solution-detail/SolutionCompare'
-import SolutionScope from '../components/solution-detail/SolutionScope'
+import SolutionNotes from '../components/solution-detail/SolutionNotes'
 import SolutionFaq from '../components/solution-detail/SolutionFaq'
 import SolutionCta from '../components/solution-detail/SolutionCta'
-import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
+import { SOLUTION_SCENES } from '../components/solution-detail/solutionScenes'
 
 export default function SolutionDetailPage() {
   const { slug } = useParams()
@@ -24,25 +22,25 @@ export default function SolutionDetailPage() {
 
   // Unknown slugs show the 404 page (AGX-005).
   if (!data) return <NotFoundPage />
+  const scenes = SOLUTION_SCENES[slug]
+  // Calculators sit on white; the chat, plant board and hospital day are the page's one dark band.
+  const light = data.signature.type === 'calculator'
 
   return (
     <>
-      <Seo title={data.meta.title} description={data.meta.description} service faqs={data.faq?.items} />
-      <ScrollProgress />
+      <Seo title={data.meta.title} description={data.meta.description} service faqs={data.faq.items} />
       <ScrollToHash />
       <SiteNav />
-      <main id="main" tabIndex={-1} className="relative outline-none">
+      <main id="main" tabIndex={-1} className="relative outline-none" key={slug}>
         <HeroBreadcrumb title={data.meta.title} />
-        <SolutionHero hero={data.hero} image={data.heroImage} />
+        <SolutionHero hero={data.hero} flow={scenes.hero} />
         <QuickAnswer quickAnswer={data.quickAnswer} />
-        {data.capabilities && <SolutionCapabilities key={slug} capabilities={data.capabilities} />}
-        {data.signature && <SolutionSignature signature={data.signature} />}
-        {data.process && <SolutionProcess process={data.process} />}
-        {data.integrations && <SolutionIntegrations integrations={data.integrations} />}
-        {data.compare && <SolutionCompare compare={data.compare} />}
-        <SolutionScope scope={data.scope} />
-        {data.faq && <SolutionFaq faq={data.faq} />}
-        {data.cta && <SolutionCta cta={data.cta} />}
+        <SolutionCapabilities capabilities={data.capabilities} scenes={scenes.items} process={data.process} />
+        <SolutionCompare compare={data.compare} />
+        <SolutionSignature signature={data.signature} />
+        <SolutionNotes scope={data.scope} integrations={data.integrations} tone={light ? 'alt' : 'white'} />
+        <SolutionFaq faq={data.faq} tone={light ? 'white' : 'alt'} />
+        <SolutionCta cta={data.cta} tone={light ? 'alt' : 'white'} />
       </main>
       <SiteFooter />
     </>

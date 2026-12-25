@@ -30,18 +30,6 @@ const META = {
   document: ['AI Document Agent for Contracts | AGENTiX', 'An AI document agent that reads contracts and business documents, pulls out key details and flags items for your review. By AGENTiX.'],
 }
 
-// key -> hero background image (from the latest Agentix designer set)
-const IMAGE = {
-  sales: '/images/sales-agent.webp',
-  support: '/images/chat-support.webp',
-  analytics: '/images/analytics-bi.webp',
-  content: '/images/content-engine.webp',
-  voice: '/images/voice-agent.webp',
-  hr: '/images/hr-recruitment.webp',
-  finance: '/images/finance-billing.webp',
-  document: '/images/document-ocr.webp',
-}
-
 // Page-only content, keyed by agent key.
 const EXTRAS = {
   sales: {
@@ -51,7 +39,6 @@ const EXTRAS = {
       text: 'An AI sales agent is software that replies to new enquiries, asks qualifying questions and records the answers in a CRM. It suits sales teams that receive more WhatsApp and website enquiries than they can answer quickly. AGENTiX builds the agent with your product facts, questions and handover rules. The agent does not negotiate price, and a salesperson can take over the chat at any time.',
       more: 'See where the agent sits in the full process on the [sales automation page](/solutions/sales-automation), or look at the [WhatsApp CRM](/software/crm) that stores the leads.',
     },
-    chips: ['First reply', 'Qualifying questions', 'CRM update', 'Follow-up'],
     spec: [
       { label: 'Input', value: 'New enquiries' },
       { label: 'Channels', value: 'WhatsApp · Web · Email' },
@@ -81,7 +68,6 @@ const EXTRAS = {
       text: 'An AI support agent is software that finds the answer to a customer’s question in your approved documents and replies in plain language. It suits businesses that answer the same order, policy or how-to questions every day. AGENTiX builds the agent, prepares the content it searches and sets the rules for escalation. Complaints, refunds and unclear questions go to a person with the full conversation.',
       more: 'If customers mostly write on WhatsApp, start with the [WhatsApp AI agent](/software/whatsapp-ai-agent). To plan several channels, see [voice and chat for front desk, sales and support](/solutions/ai-voice-chat).',
     },
-    chips: ['Approved answers', 'Detail collection', 'Escalation', 'Content gaps'],
     spec: [
       { label: 'Input', value: 'Customer questions' },
       { label: 'Channels', value: 'WhatsApp · Chat · Email' },
@@ -111,7 +97,6 @@ const EXTRAS = {
       text: 'An AI analytics agent is software that reads business numbers from connected tools, compares them with limits you set and writes a short summary. It suits owners who receive many reports but want to know only what changed. AGENTiX builds the data connections, the calculations and the alerts. The agent points to a change in the numbers, and your team finds the reason and decides what to do.',
       more: 'For tracking internal tasks and approvals as well, see [operations automation](/solutions/operations).',
     },
-    chips: ['Daily numbers', 'Your limits', 'Plain summaries', 'Alerts'],
     spec: [
       { label: 'Input', value: 'Data from your tools' },
       { label: 'Delivery', value: 'WhatsApp · Email' },
@@ -141,7 +126,6 @@ const EXTRAS = {
       text: 'An AI content agent is software that turns a brief into an outline, a draft and captions for each platform. It suits small marketing teams and founders who know their subject but have little time to write. AGENTiX builds the agent with your brand notes, product facts and an approval step. A person must check facts, prices and claims, because AI drafts can contain mistakes.',
       more: 'To connect drafts with campaigns and lead tracking, see [marketing automation](/solutions/marketing-automation).',
     },
-    chips: ['Briefs', 'Outlines', 'Drafts', 'Approval step'],
     spec: [
       { label: 'Input', value: 'Brief and product facts' },
       { label: 'Formats', value: 'Blog · Social · Email' },
@@ -171,7 +155,6 @@ const EXTRAS = {
       text: 'An AI voice agent works in a loop: it converts the caller’s speech to text, a language model chooses the reply or action, and a text-to-speech voice speaks it. The loop repeats until the need is met or the call is transferred. AGENTiX builds this chain for Hindi and English calls and connects it to a phone line, calendar and CRM. This page suits readers who want the technical picture.',
       more: 'For uses, setup and buying questions, go to the main page on the [AI voice agent and AI receptionist](/software/ai-voice-agent). To plan calls and chat across teams, see the [voice and chat workflow](/solutions/ai-voice-chat).',
     },
-    chips: ['Speech-to-text', 'Language model', 'Text-to-speech', 'Call transfer'],
     spec: [
       { label: 'Input', value: 'Live phone call' },
       { label: 'Languages', value: 'Hindi · English' },
@@ -196,13 +179,12 @@ const EXTRAS = {
     ],
   },
   hr: {
-    headline: 'An AI HR agent that handles the steps, while HR takes the decisions.',
+    headline: 'An AI HR agent that handles the steps while HR decides.',
     quickAnswer: {
       heading: 'What is an AI HR agent?',
       text: 'An AI HR agent is software that compares resumes with job criteria, schedules interviews and collects joining documents. It suits companies where a small HR team handles many applications on email and WhatsApp. AGENTiX builds the agent around the criteria HR writes for each role, and it shows the reason for every match. HR decides who is interviewed, selected or rejected.',
       more: 'If you also need leave, attendance and payroll inputs, see the [HRMS and hiring solution](/solutions/hrms-hiring).',
     },
-    chips: ['Resume reading', 'Reasons shown', 'Interview slots', 'Joining documents'],
     spec: [
       { label: 'Input', value: 'Resumes and job criteria' },
       { label: 'Channels', value: 'WhatsApp · Email' },
@@ -232,7 +214,6 @@ const EXTRAS = {
       text: 'An AI finance agent is software that reads invoices, checks totals and tax, compares them with purchase orders and prepares entries for approval. It suits accounts teams in India that type many purchase bills into Tally or Excel. AGENTiX builds the reading, checking and export steps around your ledgers. The accountant confirms each entry, approves payments and files GST returns.',
       more: 'For reminders, expenses, bank matching and reports, see [finance automation for businesses](/solutions/finance-accounts).',
     },
-    chips: ['Invoice reading', 'Order matching', 'Due reminders', 'GST data'],
     spec: [
       { label: 'Input', value: 'PDF · Scan · Photo' },
       { label: 'Checks', value: 'Totals, tax, purchase order' },
@@ -262,7 +243,6 @@ const EXTRAS = {
       text: 'An AI document agent is software that reads contracts, forms and reports, pulls out key details and marks the points on your checklist. It suits teams that review many similar documents, such as vendor contracts, agreements or applications. AGENTiX builds the agent around your document types and checklist, with a link to the source page. It does not give legal advice, and a qualified person makes the final decision.',
       more: 'To send documents through approval steps after reading, see [operations automation](/solutions/operations).',
     },
-    chips: ['Key details', 'Your checklist', 'Source page link', 'Summary'],
     spec: [
       { label: 'Input', value: 'PDF · Word · Scan' },
       { label: 'Checks', value: 'Your own checklist' },
@@ -287,7 +267,7 @@ const EXTRAS = {
   },
 }
 
-// Build the registry: merge fleet roster (name/role/desc/flow/tech/icon) with page extras.
+// Build the registry: merge fleet roster (name/role/desc/flow/tech) with page extras.
 const REGISTRY = fleet.items.reduce((acc, base) => {
   const extra = EXTRAS[base.key]
   if (!extra) return acc
@@ -295,8 +275,6 @@ const REGISTRY = fleet.items.reduce((acc, base) => {
   acc[slug] = {
     slug,
     key: base.key,
-    icon: base.icon,
-    image: IMAGE[base.key],
     name: base.name,
     role: base.role,
     desc: base.desc,
@@ -314,7 +292,7 @@ const REGISTRY = fleet.items.reduce((acc, base) => {
 // Ordered list for the "rest of the fleet" navigation.
 export const agentIndex = fleet.items
   .filter((b) => SLUG[b.key])
-  .map((b) => ({ slug: SLUG[b.key], key: b.key, icon: b.icon, name: b.name, role: b.role }))
+  .map((b) => ({ slug: SLUG[b.key], key: b.key, name: b.name, role: b.role }))
 
 export function getAgentPage(slug) {
   return REGISTRY[slug] || null

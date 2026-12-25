@@ -1,0 +1,10 @@
+/* Range input used by the calculators: a ruler line, ink up to the value, a 44px grab area. */
+.agx-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.agx-range::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #12141A var(--p), #D9DEE7 var(--p)); }
+.agx-range::-moz-range-track { height: 4px; border-radius: 4px; background: #D9DEE7; }
+.agx-range::-moz-range-progress { height: 4px; border-radius: 4px; background: #12141A; }
+.agx-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 50%; background: #fff; border: 7px solid #12141A; }
+.agx-range::-moz-range-thumb { width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; background: #fff; border: 7px solid #12141A; }
+.agx-range:focus-visible { outline: 2px solid #F26522; outline-offset: 0; border-radius: 8px; }
+.agx-num { -moz-appearance: textfield; appearance: textfield; }
+.agx-num::-webkit-inner-spin-button, .agx-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

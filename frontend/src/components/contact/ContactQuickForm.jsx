@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Loader2, ArrowRight, AlertCircle } from 'lucide-react'
+import { Loader2, AlertCircle } from 'lucide-react'
 import { consent as consentText } from '../../data/consent'
 import { submitLead, trackLead, isPhone, LeadError } from '../../lib/leads'
 import ConsentCheckbox from '../common/ConsentCheckbox'
@@ -18,7 +18,8 @@ const SERVICES = [
   'Something else',
 ]
 
-const input = 'w-full rounded-xl border bg-white px-4 py-3 text-base text-heading transition-colors placeholder:text-body-soft focus:outline-none focus:ring-2 focus:ring-accent/20 sm:text-sm'
+const input = 'h-[52px] w-full rounded-[10px] border bg-white px-4 text-base text-heading transition-colors placeholder:text-body-soft focus:outline-none focus:ring-2 focus:ring-accent/40'
+const label = 'mb-1.5 block text-base font-medium text-heading'
 
 /** Short enquiry form: Name, Phone, Service requirement + consent. Posts as the "popup" lead type. */
 export default function ContactQuickForm() {
@@ -64,32 +65,34 @@ export default function ContactQuickForm() {
 
   const field = (k) => ({
     id: `q-${k}`, name: k, 'aria-invalid': errors[k] ? true : undefined, 'aria-describedby': errors[k] ? `q-${k}-error` : undefined,
-    className: cn(input, errors[k] ? 'border-danger' : 'border-line focus:border-accent'),
+    className: cn(input, errors[k] ? 'border-danger' : 'border-[#8A93A3] hover:border-heading focus:border-accent'),
   })
-  const err = (k) => errors[k] && <p id={`q-${k}-error`} className="mt-1 text-xs font-medium text-danger">{errors[k]}</p>
+  const err = (k) => errors[k] && <p id={`q-${k}-error`} className="mt-1.5 text-sm font-medium text-danger">{errors[k]}</p>
 
   return (
-    <div id="quick-enquiry" className="scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-card md:p-8">
-      <h2 className="text-xl font-bold text-heading">Tell us what you need</h2>
-      <p className="mt-1 text-sm text-body">Share your name, phone number and requirement. We will call you during office hours (Monday to Saturday, 10 AM to 7 PM).</p>
-      <form onSubmit={onSubmit} noValidate aria-busy={busy} className="mt-5 space-y-4">
+    <div id="quick-enquiry" className="relative scroll-mt-24 rounded-card bg-white p-5 shadow-card ring-1 ring-line sm:p-8">
+      <h2 className="text-h3 text-heading">Tell us what you need</h2>
+      <p className="mt-1.5 text-base text-body">We will call you during office hours, Monday to Saturday, 10 AM to 7 PM.</p>
+      <form onSubmit={onSubmit} noValidate aria-busy={busy} className="mt-6 space-y-5">
         {failure && (
-          <p role="alert" className="flex items-start gap-2 rounded-xl border border-danger/30 bg-red-50 px-4 py-3 text-sm font-semibold text-danger">
+          <p role="alert" className="flex items-start gap-2 rounded-[10px] border border-danger/30 bg-red-50 px-4 py-3 text-sm font-semibold text-danger">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {failure}
           </p>
         )}
+        <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="q-name" className="mb-1.5 block text-sm font-semibold text-heading">Name <span className="text-accent" aria-hidden>*</span></label>
+          <label htmlFor="q-name" className={label}>Name <span className="text-accent" aria-hidden>*</span></label>
           <input {...field('name')} type="text" autoComplete="name" maxLength={100} value={data.name} onChange={(e) => set('name', e.target.value)} />
           {err('name')}
         </div>
         <div>
-          <label htmlFor="q-phone" className="mb-1.5 block text-sm font-semibold text-heading">Phone <span className="text-accent" aria-hidden>*</span></label>
+          <label htmlFor="q-phone" className={label}>Phone <span className="text-accent" aria-hidden>*</span></label>
           <input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" maxLength={20} placeholder="+91 98XXX XXXXX" value={data.phone} onChange={(e) => set('phone', e.target.value)} />
           {err('phone')}
         </div>
+        </div>
         <div>
-          <label htmlFor="q-service" className="mb-1.5 block text-sm font-semibold text-heading">Service requirement <span className="text-accent" aria-hidden>*</span></label>
+          <label htmlFor="q-service" className={label}>Service requirement <span className="text-accent" aria-hidden>*</span></label>
           <select {...field('service')} value={data.service} onChange={(e) => set('service', e.target.value)}>
             <option value="">Select a service</option>
             {SERVICES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -109,8 +112,8 @@ export default function ContactQuickForm() {
           withdrawText={consentText.withdraw}
           error={errors.consent}
         />
-        <button type="submit" disabled={busy} className="btn-primary w-full justify-center disabled:opacity-80 sm:w-auto">
-          {busy ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending...</> : <>Send enquiry <ArrowRight className="h-4 w-4" aria-hidden /></>}
+        <button type="submit" disabled={busy} className="btn-primary w-full justify-center disabled:opacity-80 sm:w-auto sm:px-7">
+          {busy ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Sending...</> : 'Send enquiry'}
         </button>
       </form>
     </div>

@@ -30,22 +30,30 @@ export default {
         'body-soft':    '#6B7280',
         // Surfaces
         surface:        '#FFFFFF',
-        'surface-alt':  '#F6F6F6',   // ADDEPTO light-gray alt sections
+        'surface-alt':  '#F3F5F8',   // cool mist, from the blue light in the hero video
+        night:          '#0E1220',   // deep blue-black, video background
+        whatsapp:       '#1FA855',   // channel colours: only inside product scenes
+        call:           '#3B7BF6',
         'surface-2':    '#F1F3F6',
         line:           '#E7EAF0',   // hairline borders
         'line-dark':    '#252A35',   // borders on dark
       },
       fontFamily: {
-        display: ['Poppins', 'system-ui', 'sans-serif'],
-        body:    ['Poppins', 'system-ui', 'sans-serif'],
-        mono:    ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Anek Latin"', 'system-ui', 'sans-serif'],
+        body:    ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
+        mono:    ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],   // no mono face on this site; use tabular-nums for figures
       },
       fontSize: {
-        // clamp caps raised so headings keep scaling up on large/4K screens
-        'hero':    ['clamp(2.6rem, 6vw, 5.5rem)',  { lineHeight: '1.06', letterSpacing: '-0.02em', fontWeight: '700' }],
-        'display': ['clamp(2rem, 4vw, 3.75rem)', { lineHeight: '1.1',  letterSpacing: '-0.015em', fontWeight: '700' }],
-        'h2':      ['clamp(1.75rem, 3vw, 2.85rem)',{ lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '700' }],
-        'eyebrow': ['0.8125rem', { lineHeight: '1', letterSpacing: '0.14em', fontWeight: '600' }],
+        // The ONLY heading sizes on the site. No text-[clamp(...)] in components.
+        'hero':    ['clamp(2.75rem, 5.4vw, 6.25rem)', { lineHeight: '0.98', letterSpacing: '-0.025em', fontWeight: '600' }],
+        'display': ['clamp(2.375rem, 4.4vw, 4.75rem)', { lineHeight: '1.02', letterSpacing: '-0.022em', fontWeight: '600' }],
+        'h2':      ['clamp(1.875rem, 3.2vw, 3.25rem)', { lineHeight: '1.06', letterSpacing: '-0.018em', fontWeight: '600' }],
+        'h3':      ['clamp(1.375rem, 1.7vw, 1.75rem)', { lineHeight: '1.18', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'h4':      ['1.1875rem', { lineHeight: '1.3', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'lead':    ['clamp(1.125rem, 1.25vw, 1.375rem)', { lineHeight: '1.5' }],
+        'copy':    ['1.0625rem', { lineHeight: '1.6' }],
+        'caption': ['0.875rem', { lineHeight: '1.45' }],
+        'eyebrow': ['0.875rem', { lineHeight: '1.3', fontWeight: '600' }],
       },
       maxWidth: {
         container: '1280px',
@@ -56,7 +64,7 @@ export default {
         section: '90px',
       },
       borderRadius: {
-        card: '16px',
+        card: '14px',
         pill: '999px',
       },
       boxShadow: {

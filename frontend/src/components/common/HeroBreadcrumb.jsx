@@ -1,28 +1,29 @@
 import { Link, useLocation } from 'react-router-dom'
-import { ChevronRight } from 'lucide-react'
 import { autoBreadcrumb } from '../../lib/seo'
+import { cn } from '../../lib/cn'
 
 /**
  * Visible breadcrumb laid over the top of a dark page hero, just under the fixed nav.
  * Uses the same crumbs as the BreadcrumbList JSON-LD (autoBreadcrumb), so the two always match.
- * The page's <main> must be `relative`. Renders nothing on the home page.
+ * tone="light" for a page whose top is light. The page's <main> must be `relative`. Renders nothing on the home page.
  */
-export default function HeroBreadcrumb({ title, crumbs }) {
+export default function HeroBreadcrumb({ title, crumbs, tone = 'dark' }) {
   const { pathname } = useLocation()
   const items = crumbs || autoBreadcrumb(pathname, title)
   if (items.length < 2) return null
+  const light = tone === 'light'
   return (
     <nav aria-label="Breadcrumb" className="pointer-events-none absolute inset-x-0 top-[78px] z-20 md:top-[84px]">
       <div className="container-x">
-        <ol className="pointer-events-auto flex min-w-0 items-center gap-1.5 text-xs text-white/70 md:text-sm">
+        <ol className={cn('pointer-events-auto flex min-w-0 items-center text-caption', light ? 'text-body' : 'text-white/65')}>
           {items.map((b, i) => {
             const last = i === items.length - 1
             return (
-              <li key={b.path} className={`flex items-center gap-1.5 ${last ? 'min-w-0' : 'shrink-0'}`}>
-                {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden />}
+              <li key={b.path} className={cn('flex items-center', last ? 'min-w-0' : 'shrink-0')}>
+                {i > 0 && <span className="px-2 opacity-50" aria-hidden>/</span>}
                 {last
-                  ? <span aria-current="page" className="truncate text-white">{b.name}</span>
-                  : <Link to={b.path} className="hover:text-white">{b.name}</Link>}
+                  ? <span aria-current="page" className={cn('truncate', light ? 'text-heading' : 'text-white/90')}>{b.name}</span>
+                  : <Link to={b.path} className={cn('-my-3 rounded py-3 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent', light ? 'hover:text-heading' : 'hover:text-white')}>{b.name}</Link>}
               </li>
             )
           })}

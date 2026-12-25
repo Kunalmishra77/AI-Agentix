@@ -1,32 +1,19 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { MessageCircle, Mail, Phone, MapPin, Clock, LifeBuoy, Navigation } from 'lucide-react'
-import {
-  SiOpenai, SiAnthropic, SiClaude, SiGooglegemini, SiMeta, SiPerplexity, SiHuggingface,
-  SiMistralai, SiNvidia, SiLangchain, SiN8N, SiZapier, SiMake, SiSlack, SiHubspot,
-  SiWhatsapp, SiTwilio, SiRazorpay, SiGooglecloud,
-} from 'react-icons/si'
+import { ChevronDown } from 'lucide-react'
 import { footer } from '../../data/site'
 import { consent as consentText } from '../../data/consent'
 import { submitLead, trackLead, isEmail } from '../../lib/leads'
+import { cn } from '../../lib/cn'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import { analyticsEnabled, CONSENT_EVENT } from '../../lib/analytics'
 import Logo from './Logo'
-import useMounted from '../../lib/useMounted'
 import SocialLinks from '../common/SocialLinks'
 
+const LINK = 'rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+const UNDER = 'text-white underline decoration-white/25 underline-offset-4 hover:decoration-accent'
 
-// Footer "Powered by" marquee — logo + name, shown in monochrome (B&W).
-const FOOTER_PLATFORMS = [
-  { name: 'OpenAI', Icon: SiOpenai }, { name: 'Anthropic', Icon: SiAnthropic }, { name: 'Claude', Icon: SiClaude },
-  { name: 'Google Gemini', Icon: SiGooglegemini }, { name: 'Meta AI', Icon: SiMeta }, { name: 'Perplexity', Icon: SiPerplexity },
-  { name: 'Hugging Face', Icon: SiHuggingface }, { name: 'Mistral AI', Icon: SiMistralai }, { name: 'NVIDIA', Icon: SiNvidia },
-  { name: 'LangChain', Icon: SiLangchain }, { name: 'n8n', Icon: SiN8N }, { name: 'Zapier', Icon: SiZapier },
-  { name: 'Make', Icon: SiMake }, { name: 'Slack', Icon: SiSlack }, { name: 'HubSpot', Icon: SiHubspot },
-  { name: 'WhatsApp', Icon: SiWhatsapp }, { name: 'Twilio', Icon: SiTwilio }, { name: 'Razorpay', Icon: SiRazorpay },
-  { name: 'Google Cloud', Icon: SiGooglecloud },
-]
-
+/** Dark footer: contact details first and large, then the link groups (accordions on phones), newsletter, legal line. */
 export default function SiteFooter() {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -35,6 +22,7 @@ export default function SiteFooter() {
   const [error, setError] = useState('')
   const startedAt = useRef(Date.now())
   const inFlight = useRef(false)
+  const [openCol, setOpenCol] = useState(null) // phone only: which link group is open
 
   // AGX-002: only claim a subscription after the server stored it; then the thank-you page.
   const subscribe = async (e) => {
@@ -57,57 +45,86 @@ export default function SiteFooter() {
       setBusy(false)
     }
   }
-  // The logo list is in the HTML once (SEO: no repeated strip). After hydration it is copied
-  // 4x for the seamless -50% loop; the copies are aria-hidden.
-  const mounted = useMounted()
-  const marqueeRow = mounted ? [0, 1, 2, 3].flatMap((c) => FOOTER_PLATFORMS.map((p) => ({ ...p, copy: c }))) : FOOTER_PLATFORMS.map((p) => ({ ...p, copy: 0 }))
+  const c = footer.contact
+  const big = 'mt-1.5 inline-block py-1.5 lg:py-0 whitespace-nowrap rounded font-display text-h2 tabular-nums text-white transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:text-display'
+  // keep "Sector 5" and "New Delhi" on one line
+  const address = c.address.replace('Sector 5', 'Sector\u00a05').replace('New Delhi ', 'New\u00a0Delhi\u00a0').replace('Plot No. ', 'Plot No.\u00a0')
+  const hours = c.hours.replace(/\d.*$/, (t) => t.replace(/ /g, '\u00a0'))
+  const row = 'grid grid-cols-[76px_1fr] md:block md:space-y-1'
 
   return (
-    <footer className="border-t border-line bg-surface-alt text-body">
-      {/* partner marquee — logo + name, brand white & orange (orange mark, dark name) */}
-      <div className="border-b border-line py-10">
-        <p className="container-x mb-6 text-center text-eyebrow uppercase text-body-soft">{footer.partnersCaption}</p>
-        <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-          <div className="flex w-max items-center gap-10 pr-10 will-change-transform animate-marquee-slow group-hover:[animation-play-state:paused]">
-            {marqueeRow.map(({ name, Icon, copy }) => (
-              <span key={`${name}-${copy}`} aria-hidden={copy > 0 || undefined} className="flex shrink-0 items-center gap-2.5">
-                {mounted ? <Icon className="h-5 w-5 text-accent" aria-hidden /> : <span className="block h-5 w-5" aria-hidden />}
-                <span className="whitespace-nowrap text-base font-semibold text-heading/80">{name}</span>
-              </span>
-            ))}
+    <footer data-site-footer data-tone="dark" className="border-t border-white/10 bg-night text-base text-ink-muted">
+      {/* contact: the two numbers large, the rest quiet */}
+      <div className="container-x pb-10 pt-12 md:pb-16 md:pt-20">
+        <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+          <div>
+            <p>Call us</p>
+            <a href={c.phoneHref} className={big}>{c.phone}</a>
           </div>
+          <div>
+            <p>WhatsApp</p>
+            <a href={c.whatsappHref} target="_blank" rel="noopener noreferrer" className={big}>{c.whatsappDisplay}</a>
+          </div>
+        </div>
+        <dl className="mt-8 grid gap-x-8 gap-y-4 md:mt-14 md:grid-cols-2 md:gap-y-8 lg:grid-cols-4">
+          <div className={row}>
+            <dt>Sales</dt>
+            <dd><a href={`mailto:${c.email}`} className={cn(LINK, UNDER, '-my-2.5 inline-block py-2.5')}>{c.email}</a></dd>
+          </div>
+          <div className={row}>
+            <dt>Support</dt>
+            <dd><a href={`mailto:${c.supportEmail}`} className={cn(LINK, UNDER, '-my-2.5 inline-block py-2.5')}>{c.supportEmail}</a></dd>
+          </div>
+          <div className={row}>
+            <dt>Office</dt>
+            <dd>
+              <address className="max-w-xs not-italic text-white"><span className="block">AGENTiX (Santure AI Private Limited),</span> {address}</address>
+              <a href={c.mapUrl} target="_blank" rel="noopener noreferrer" className={cn(LINK, UNDER, 'inline-flex min-h-[44px] items-center')}>Find us on Google Maps</a>
+            </dd>
+          </div>
+          <div className={row}>
+            <dt>Hours</dt>
+            <dd className="text-white">{hours}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* link groups */}
+      <div className="border-t border-white/10">
+        <div className="container-x md:grid md:grid-cols-4 md:gap-x-4 md:gap-y-8 md:py-14 lg:grid-cols-5 lg:gap-x-8">
+          {footer.cols.map((col) => {
+            const open = openCol === col.title
+            const wide = col.title === 'Locations' // tablet: one line under the four groups
+            const id = `footer-${col.title.toLowerCase()}`
+            return (
+              <div key={col.title} className={cn('border-b border-white/10 md:border-0', wide && 'md:col-span-4 lg:col-span-1')}>
+                <h3 className="hidden font-body text-base font-semibold text-white md:block">{col.title}</h3>
+                <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpenCol(open ? null : col.title)} className="flex min-h-[56px] w-full items-center justify-between text-left text-copy font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden">
+                  {col.title}
+                  <ChevronDown className={cn('h-5 w-5 text-white/50 transition-transform duration-200', open && 'rotate-180')} aria-hidden />
+                </button>
+                <ul id={id} className={cn('grid-cols-2 gap-x-5 pb-4 md:mt-3 md:pb-0', open ? 'grid' : 'hidden', wide ? 'md:flex md:gap-x-8 lg:block' : 'md:block')}>
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      <Link to={l.to} className={cn(LINK, 'flex min-h-[44px] items-center py-1 leading-snug lg:min-h-0 lg:py-1.5')}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
         </div>
       </div>
 
-      {/* main */}
-      <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.3fr_repeat(5,1fr)_1.3fr]">
-        {/* brand */}
-        <div className="min-w-0">
-          <Logo dark={false} />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-body">{footer.brandBlurb}</p>
-          <SocialLinks withWhatsApp className="mt-6" />
-        </div>
-
-        {/* link cols */}
-        {footer.cols.map((col) => (
-          <div key={col.title} className="min-w-0">
-            <h4 className="text-sm font-bold text-heading">{col.title}</h4>
-            <ul className="mt-4 space-y-2.5">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} className="text-sm text-body transition-colors hover:text-accent">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
+      {/* newsletter */}
+      <div className="md:border-t md:border-white/10">
+        <div className="container-x grid grid-cols-1 gap-5 py-8 md:grid-cols-2 md:gap-10 md:py-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h3 className="text-h4 text-white">{footer.newsletter.title}</h3>
+            <p className="mt-1">{footer.newsletter.blurb}</p>
           </div>
-        ))}
-
-        {/* newsletter + contact */}
-        <div className="min-w-0">
-          <h4 className="text-sm font-bold text-heading">{footer.newsletter.title}</h4>
-          <p className="mt-4 text-sm text-body">{footer.newsletter.blurb}</p>
-          <form className="mt-4" onSubmit={subscribe} noValidate aria-busy={busy}>
-            <div className="flex gap-2">
+          <form className="min-w-0 lg:col-span-7 xl:col-span-6 xl:col-start-7" onSubmit={subscribe} noValidate aria-busy={busy}>
+            <div className="flex gap-2.5">
               <label className="sr-only" htmlFor="footer-email">Email address</label>
               <input
                 id="footer-email"
@@ -120,47 +137,42 @@ export default function SiteFooter() {
                 placeholder={footer.newsletter.placeholder}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? 'footer-email-error' : undefined}
-                className="min-w-0 flex-1 rounded-lg border border-line bg-white px-3 py-2.5 text-base text-heading placeholder:text-body-soft focus:border-accent focus:outline-none sm:text-sm"
+                className="h-12 min-w-0 flex-1 rounded-[10px] border border-white/25 bg-transparent px-4 text-base text-white placeholder:text-ink-muted focus:border-accent focus:outline-none"
               />
-              <button type="submit" disabled={busy} className="btn-primary shrink-0 px-4 py-2.5 disabled:opacity-80">
+              <button type="submit" disabled={busy} className="btn shrink-0 border border-white/25 text-white hover:border-white disabled:opacity-80">
                 {busy ? footer.newsletter.submitting : footer.newsletter.submit}
               </button>
             </div>
             <div className="mt-3">
-              <ConsentCheckbox id="footer-consent" checked={agree} onChange={(v) => { setAgree(v); setError('') }} label={consentText.newsletter} small />
+              <ConsentCheckbox id="footer-consent" checked={agree} onChange={(v) => { setAgree(v); setError('') }} label={consentText.newsletter} dark />
             </div>
-            <p id="footer-email-error" role="alert" className="mt-2 text-xs font-medium text-danger empty:hidden">{error}</p>
+            <p id="footer-email-error" role="alert" className="mt-2 text-sm font-medium text-[#FF9B8F] empty:hidden">{error}</p>
           </form>
-
-          <h4 className="mt-8 text-sm font-bold text-heading">{footer.contact.title}</h4>
-          <ul className="mt-4 space-y-2.5 text-sm text-body">
-            <li className="flex items-center gap-2.5"><Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden /><span>Sales: <a href={`mailto:${footer.contact.email}`} className="break-all hover:text-accent">{footer.contact.email}</a></span></li>
-            <li className="flex items-center gap-2.5"><LifeBuoy className="h-4 w-4 shrink-0 text-accent" aria-hidden /><span>Support: <a href={`mailto:${footer.contact.supportEmail}`} className="break-all hover:text-accent">{footer.contact.supportEmail}</a></span></li>
-            <li className="flex items-center gap-2.5"><Phone className="h-4 w-4 text-accent" /><a href={footer.contact.phoneHref} className="hover:text-accent">{footer.contact.phone}</a></li>
-            <li className="flex items-center gap-2.5"><MessageCircle className="h-4 w-4 text-accent" aria-hidden /><a href={footer.contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-accent">WhatsApp {footer.contact.whatsappDisplay}</a></li>
-            <li className="flex items-start gap-2.5"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><a href={footer.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent"><address className="not-italic">AGENTiX (Santure AI Private Limited), {footer.contact.address}</address></a></li>
-            <li className="flex items-center gap-2.5"><Navigation className="h-4 w-4 shrink-0 text-accent" aria-hidden /><a href={footer.contact.mapUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-accent">Find us on Google Maps</a></li>
-            <li className="flex items-start gap-2.5"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden /><span>{footer.contact.hours}</span></li>
-          </ul>
         </div>
       </div>
 
-      {/* bottom bar */}
-      <div className="border-t border-line">
-        <div className="container-x flex flex-col gap-4 pt-6 pb-40 text-xs md:pb-6 text-body-soft md:flex-row md:items-center md:justify-between">
-          <div>
-            <p suppressHydrationWarning>© {new Date().getFullYear()} {footer.copyright}</p>
-            <p className="mt-1 text-body-soft/70">{footer.entity}</p>
+      {/* sign-off */}
+      <div className="border-t border-white/10">
+        <div className="container-x pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 lg:pb-8">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8">
+              <Logo dark />
+              <p className="max-w-md text-caption">{footer.brandBlurb}</p>
+            </div>
+            <SocialLinks withWhatsApp className="-mx-3 shrink-0 gap-0 md:mx-0" itemClassName="border-0 text-ink-muted hover:bg-white/10" />
           </div>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {footer.legal.map((l) => (
-              <Link key={l.label} to={l.to} className="transition-colors hover:text-accent">{l.label}</Link>
-            ))}
-            {analyticsEnabled() && (
-              <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_EVENT))} className="transition-colors hover:text-accent">
-                Cookie settings
-              </button>
-            )}
+          <div className="mt-6 flex flex-col gap-x-8 gap-y-1 text-caption md:mt-8 xl:flex-row xl:items-center xl:justify-between">
+            <p><span suppressHydrationWarning>© {new Date().getFullYear()} {footer.copyright}</span> <span className="block sm:inline">{footer.entity}.</span></p>
+            <div className="grid grid-cols-2 gap-x-5 sm:flex sm:flex-wrap">
+              {footer.legal.map((l) => (
+                <Link key={l.label} to={l.to} className={cn(LINK, 'inline-flex min-h-[44px] items-center whitespace-nowrap')}>{l.label}</Link>
+              ))}
+              {analyticsEnabled() && (
+                <button type="button" onClick={() => window.dispatchEvent(new Event(CONSENT_EVENT))} className={cn(LINK, 'min-h-[44px] whitespace-nowrap text-left')}>
+                  Cookie settings
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

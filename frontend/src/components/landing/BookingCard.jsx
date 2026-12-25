@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AnimatePresence, m as motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Loader2, Lock, MessageCircle } from 'lucide-react'
+import { ChevronLeft, ChevronRight, CircleAlert, Loader2 } from 'lucide-react'
 import ConsentCheckbox from '../common/ConsentCheckbox'
 import { consent as consentText } from '../../data/consent'
 import { CALL_SLOTS, NEEDS, LP_THANKS } from '../../data/landing'
@@ -39,7 +38,7 @@ function buildDays() {
 
 const EMPTY = { name: '', phone: '', email: '', company: '' }
 
-export default function BookingCard({ id = 'book', compact = false }) {
+export default function BookingCard({ id = 'book' }) {
   const navigate = useNavigate()
   const days = useMemo(buildDays, [])
   const firstOpen = days.findIndex((d) => d.open)
@@ -117,13 +116,23 @@ export default function BookingCard({ id = 'book', compact = false }) {
     }
   }
 
+  const RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
+  const shortWd = (d) => d.wd.charAt(0) + d.wd.slice(1).toLowerCase()
+  const range = `${visible[0].day} ${visible[0].month} to ${visible[6].day} ${visible[6].month}`
+  const arrow = (to, label, Icon) => (
+    <button type="button" onClick={() => setPage(to)} disabled={page === to} aria-label={label}
+      className={cn('flex h-11 w-11 items-center justify-center rounded-[10px] text-heading transition-colors hover:bg-surface-alt disabled:text-heading/25 disabled:hover:bg-transparent', RING)}>
+      <Icon className="h-5 w-5" aria-hidden />
+    </button>
+  )
+
   const input = (k, label, props) => (
     <div className={props.half ? '' : 'sm:col-span-2'}>
-      <label htmlFor={`${id}-${k}`} className="mb-1.5 block text-[13px] font-semibold text-heading">
+      <label htmlFor={`${id}-${k}`} className="mb-1.5 block text-sm font-semibold text-heading">
         {label} <span className="text-danger" aria-hidden>*</span>
       </label>
-      <div className={cn('flex overflow-hidden rounded-xl border bg-white transition-colors focus-within:border-accent-strong focus-within:ring-2 focus-within:ring-accent/20', errors[k] ? 'border-danger' : 'border-line')}>
-        {props.prefix && <span className="flex items-center border-r border-line bg-surface-2 px-3 text-sm font-medium text-body">{props.prefix}</span>}
+      <div className={cn('flex h-12 overflow-hidden rounded-[10px] border bg-white transition-colors focus-within:border-heading focus-within:ring-1 focus-within:ring-heading', errors[k] ? 'border-danger' : 'border-[#8A93A3]')}>
+        {props.prefix && <span className="flex items-center pl-3.5 text-base text-body">{props.prefix}</span>}
         <input
           id={`${id}-${k}`}
           name={k}
@@ -132,150 +141,148 @@ export default function BookingCard({ id = 'book', compact = false }) {
           required
           aria-invalid={errors[k] ? true : undefined}
           aria-describedby={errors[k] ? `${id}-${k}-err` : undefined}
-          className="w-full min-w-0 bg-transparent px-3.5 py-3 text-[15px] text-heading outline-none placeholder:text-body-soft/70"
+          className={cn('w-full min-w-0 bg-transparent pr-3.5 text-base text-heading outline-none placeholder:text-body-soft', props.prefix ? 'pl-2' : 'pl-3.5')}
           {...props.attrs}
         />
       </div>
-      {errors[k] && <p id={`${id}-${k}-err`} className="mt-1 text-xs font-medium text-danger">{errors[k]}</p>}
+      {errors[k] && <p id={`${id}-${k}-err`} className="mt-1.5 text-sm font-medium text-danger">{errors[k]}</p>}
     </div>
   )
 
   return (
-    <div id={id} className={cn('relative scroll-mt-24 rounded-[28px] border border-white/70 bg-white/80 p-2 shadow-[0_30px_80px_-20px_rgba(18,20,26,0.25)] backdrop-blur-xl', compact && 'shadow-card')}>
-      <div className="rounded-[22px] border border-line bg-white p-5 sm:p-7">
-        {/* stepper */}
-        <ol className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.12em]" aria-label="Booking steps">
-          <li className={cn(step === 1 ? 'text-heading' : 'text-body-soft')} aria-current={step === 1 ? 'step' : undefined}>1. Pick a time</li>
-          <li aria-hidden className="h-px flex-1 bg-line" />
-          <li className={cn(step === 2 ? 'text-heading' : 'text-body-soft')} aria-current={step === 2 ? 'step' : undefined}>2. Your details</li>
-        </ol>
+    <div id={id} data-tone="light" className="relative scroll-mt-4 rounded-card bg-white px-4 pb-4 pt-5 text-body shadow-float sm:p-6 lg:scroll-mt-24">
+      {step === 1 ? (
+        <div>
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-h3 text-heading">Pick a day and time</h2>
+            <p className="shrink-0 text-caption text-body-soft">Step 1 of 2</p>
+          </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          {step === 1 ? (
-            <motion.div key="s1" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -12 }} transition={{ duration: 0.22 }}>
-              <h2 className="mt-5 font-display text-[22px] font-bold leading-tight text-heading sm:text-2xl">Book your free AI call</h2>
-              <p className="mt-1.5 flex items-center gap-1.5 text-sm text-body">
-                <Clock3 className="h-4 w-4 text-body-soft" aria-hidden /> 30 min · with our automation team · times in IST
-              </p>
+          <div className="mt-1 flex items-center justify-between">
+            <p className="text-caption text-body">{range}, India time</p>
+            <div className="-mr-2 flex">
+              {arrow(0, 'Previous week', ChevronLeft)}
+              {arrow(1, 'Next week', ChevronRight)}
+            </div>
+          </div>
 
-              <div className="mt-5 flex items-center justify-between">
-                <p className="text-sm font-semibold text-heading">{visible[0]?.month} {new Date().getFullYear()}</p>
-                <div className="flex gap-1.5">
-                  <button type="button" onClick={() => setPage(0)} disabled={page === 0} aria-label="Previous week" className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-heading transition hover:border-heading disabled:opacity-30">
-                    <ArrowLeft className="h-4 w-4" aria-hidden />
+          <div role="radiogroup" aria-label="Day" className="mt-1 grid grid-cols-7 gap-1 sm:gap-1.5">
+            {visible.map((d) => {
+              const on = d.key === day
+              return (
+                <button
+                  key={d.key}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={d.closed ? `${d.long}, closed` : d.open ? d.long : `${d.long}, no slots left`}
+                  disabled={!d.open}
+                  onClick={() => pickDay(d)}
+                  className={cn(
+                    'flex h-[60px] flex-col items-center justify-center rounded-[10px] border tabular-nums transition-colors', RING,
+                    on ? 'border-heading bg-heading text-white' : 'border-[#D3D9E3] bg-white text-heading hover:border-heading',
+                    !d.open && 'cursor-not-allowed border-transparent bg-transparent text-body-soft/70 hover:border-transparent',
+                  )}
+                >
+                  <span className={cn('text-[13px] leading-tight', on ? 'text-white/80' : d.open && 'text-body')}>{shortWd(d)}</span>
+                  <span className="mt-0.5 text-lg font-semibold leading-tight">{d.day}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <p className="mt-4 text-sm font-semibold text-heading" aria-live="polite">{current?.long}</p>
+          {/* every slot keeps its place, taken or not, so the card never changes height */}
+          <div role="radiogroup" aria-label="Time" className="mt-2 grid grid-cols-3 gap-2 md:grid-cols-6 lg:grid-cols-3 xl:grid-cols-6">
+            {current?.slots.map(({ s, ok }) => {
+              const on = s === slot
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={ok ? s : `${s}, not available`}
+                  disabled={!ok}
+                  onClick={() => setSlot(s)}
+                  className={cn(
+                    'h-11 whitespace-nowrap rounded-[10px] border text-sm font-medium tabular-nums transition-colors', RING,
+                    on ? 'border-accent bg-accent-soft font-semibold text-accent-strong ring-1 ring-inset ring-accent' : 'border-[#D3D9E3] bg-white text-heading hover:border-heading',
+                    !ok && 'cursor-not-allowed border-transparent bg-surface-alt text-body-soft/70 hover:border-transparent',
+                  )}
+                >
+                  {s}
+                </button>
+              )
+            })}
+          </div>
+
+          {/* the server refused this day or time: say so here, next to the slots */}
+          {!slot && (errors.callSlot || errors.date) && <p role="alert" className="mt-3 text-sm font-medium text-danger">{errors.callSlot || errors.date}</p>}
+
+          <button type="button" onClick={goDetails} disabled={!slot} className="btn-primary mt-4 w-full tabular-nums disabled:bg-surface-alt disabled:text-body disabled:hover:bg-surface-alt">
+            {slot ? `Continue with ${shortWd(current)} ${current.day}, ${slot}` : 'Select a time to continue'}
+          </button>
+        </div>
+      ) : (
+        <form noValidate onSubmit={onSubmit}>
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-24 text-h3 text-heading outline-none">Your details</h2>
+            <p className="shrink-0 text-caption text-body-soft">Step 2 of 2</p>
+          </div>
+          <div className="mt-3 flex min-h-[48px] items-center justify-between gap-3 rounded-[10px] bg-surface-alt pl-3.5">
+            <p className="text-sm font-semibold tabular-nums text-heading">{current?.long}, {slot}</p>
+            <button type="button" onClick={() => setStep(1)} aria-label="Change day or time" className={cn('min-h-[48px] rounded-[10px] px-3.5 text-sm font-semibold text-accent-strong underline underline-offset-4', RING)}>Change</button>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {input('name', 'Full name', { half: true, attrs: { autoComplete: 'name', autoCapitalize: 'words', placeholder: 'Your name', maxLength: 100 } })}
+            {input('phone', 'Mobile / WhatsApp', { half: true, prefix: '+91', attrs: { type: 'tel', inputMode: 'tel', autoComplete: 'tel-national', placeholder: '98XXX XXXXX', maxLength: 16 } })}
+            {input('email', 'Work email', { half: true, attrs: { type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@company.com', maxLength: 254 } })}
+            {input('company', 'Business name or website', { half: true, attrs: { autoComplete: 'organization', placeholder: 'Sharma Realty', maxLength: 150 } })}
+          </div>
+
+          <fieldset className="mt-4">
+            <legend className="mb-2 text-sm font-semibold text-heading">What would you like to automate? <span className="font-normal text-body">(optional)</span></legend>
+            <div className="flex flex-wrap gap-2">
+              {NEEDS.map((n) => {
+                const on = need.includes(n)
+                return (
+                  <button key={n} type="button" aria-pressed={on} onClick={() => toggleNeed(n)}
+                    className={cn('min-h-[44px] rounded-[10px] border px-3 text-sm transition-colors', RING, on ? 'border-accent bg-accent-soft font-medium text-accent-strong ring-1 ring-inset ring-accent' : 'border-[#D3D9E3] bg-white font-medium text-heading hover:border-heading')}>
+                    {n}
                   </button>
-                  <button type="button" onClick={() => setPage(1)} disabled={page === 1} aria-label="Next week" className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-heading transition hover:border-heading disabled:opacity-30">
-                    <ArrowRight className="h-4 w-4" aria-hidden />
-                  </button>
-                </div>
-              </div>
+                )
+              })}
+            </div>
+          </fieldset>
 
-              <div role="radiogroup" aria-label="Day" className="mt-3 grid grid-cols-7 gap-1.5">
-                {visible.map((d) => {
-                  const on = d.key === day
-                  return (
-                    <button
-                      key={d.key}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      aria-label={d.closed ? `${d.long}, closed` : d.open ? d.long : `${d.long}, no slots left`}
-                      disabled={!d.open}
-                      onClick={() => pickDay(d)}
-                      className={cn(
-                        'flex flex-col items-center rounded-xl border py-2 transition-all',
-                        on ? 'border-accent-cta bg-accent-cta text-white shadow-orange' : 'border-line bg-white text-heading hover:border-heading',
-                        !d.open && 'cursor-not-allowed border-dashed bg-surface-2 text-body-soft/60 hover:border-line',
-                      )}
-                    >
-                      <span className={cn('text-[10px] font-semibold', on ? 'text-white/85' : 'text-body-soft')}>{d.wd}</span>
-                      <span className="text-lg font-bold leading-tight">{d.day}</span>
-                    </button>
-                  )
-                })}
-              </div>
+          {/* bots fill hidden fields; people never see this */}
+          <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label htmlFor={`${id}-site`}>Leave this empty</label>
+            <input id={`${id}-site`} ref={hp} name="agx_hp_x7" tabIndex={-1} autoComplete="off" />
+          </div>
 
-              <p className="mt-4 text-sm font-semibold text-heading">{current?.long}</p>
-              <div role="radiogroup" aria-label="Time" className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {current?.slots.filter((x) => x.ok).map(({ s }) => {
-                  const on = s === slot
-                  return (
-                    <button
-                      key={s}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      onClick={() => setSlot(s)}
-                      className={cn('rounded-xl border py-2.5 text-sm font-semibold transition-all', on ? 'border-heading bg-heading text-white' : 'border-line bg-white text-heading hover:border-heading')}
-                    >
-                      {s}
-                    </button>
-                  )
-                })}
-              </div>
+          <div className="mt-5">
+            <ConsentCheckbox id={`${id}-consent`} checked={agree} onChange={(v) => { setAgree(v); if (errors.consent) setErrors((x) => ({ ...x, consent: undefined })) }} label={consentText.enquiry} withdrawText={consentText.withdraw} error={errors.consent} />
+          </div>
 
-              <button type="button" onClick={goDetails} disabled={!slot} className="btn-primary mt-5 w-full rounded-full py-3.5 text-[15px] disabled:bg-body-soft/40 disabled:shadow-none">
-                {slot ? <>Continue — {current?.wd.charAt(0) + current?.wd.slice(1).toLowerCase()} {current?.day}, {slot} <ArrowRight className="h-4 w-4" aria-hidden /></> : 'Select a time to continue'}
-              </button>
-            </motion.div>
-          ) : (
-            <motion.form key="s2" noValidate onSubmit={onSubmit} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 12 }} transition={{ duration: 0.22 }}>
-              <button type="button" onClick={() => setStep(1)} className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-[13px] font-semibold text-accent-strong transition hover:bg-accent-ring">
-                <CalendarDays className="h-4 w-4" aria-hidden /> {current?.long}, {slot} IST · Change
-              </button>
-              <h2 ref={headingRef} tabIndex={-1} className="mt-3 font-display text-[22px] font-bold leading-tight text-heading outline-none">Where should we reach you?</h2>
-
-              <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
-                {input('name', 'Full name', { half: true, attrs: { autoComplete: 'name', placeholder: 'Your name', maxLength: 100 } })}
-                {input('phone', 'Mobile / WhatsApp', { half: true, prefix: '+91', attrs: { type: 'tel', inputMode: 'tel', autoComplete: 'tel-national', placeholder: '98XXX XXXXX', maxLength: 16 } })}
-                {input('email', 'Work email', { attrs: { type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@company.com', maxLength: 254 } })}
-                {input('company', 'Business name or website', { attrs: { autoComplete: 'organization', placeholder: 'e.g. Sharma Realty or sharmarealty.in', maxLength: 150 } })}
-              </div>
-
-              <fieldset className="mt-4">
-                <legend className="mb-2 text-[13px] font-semibold text-heading">What would you like to automate? <span className="font-normal text-body-soft">(optional)</span></legend>
-                <div className="flex flex-wrap gap-2">
-                  {NEEDS.map((n) => {
-                    const on = need.includes(n)
-                    return (
-                      <button key={n} type="button" aria-pressed={on} onClick={() => toggleNeed(n)}
-                        className={cn('rounded-full border px-3 py-1.5 text-[13px] font-medium transition-all', on ? 'border-accent-cta bg-accent-soft text-accent-strong' : 'border-line bg-white text-body hover:border-heading')}>
-                        {n}
-                      </button>
-                    )
-                  })}
-                </div>
-              </fieldset>
-
-              {/* bots fill hidden fields; people never see this */}
-              <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-                <label htmlFor={`${id}-site`}>Leave this empty</label>
-                <input id={`${id}-site`} ref={hp} name="agx_hp_x7" tabIndex={-1} autoComplete="off" />
-              </div>
-
-              <div className="mt-4">
-                <ConsentCheckbox id={`${id}-consent`} checked={agree} onChange={(v) => { setAgree(v); if (errors.consent) setErrors((x) => ({ ...x, consent: undefined })) }} label={consentText.enquiry} withdrawText={consentText.withdraw} error={errors.consent} small />
-              </div>
-
-              {status === 'error' && serverMsg && (
-                <div role="alert" className="mt-4 rounded-xl border border-danger/30 bg-red-50 p-3 text-sm text-danger">
-                  {serverMsg}{' '}
-                  <a href={whatsappLink('Hi, I tried to book a free AI call on your website.')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline">
-                    <MessageCircle className="h-3.5 w-3.5" aria-hidden /> Book on WhatsApp instead
-                  </a>
-                </div>
-              )}
-
-              <button type="submit" disabled={status === 'sending'} className="btn-primary mt-5 w-full rounded-full py-3.5 text-[15px]">
-                {status === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Booking your call…</> : <>Confirm my free call <ArrowRight className="h-4 w-4" aria-hidden /></>}
-              </button>
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-body-soft">
-                <Lock className="h-3.5 w-3.5" aria-hidden /> We never share your details. No spam.
+          {status === 'error' && serverMsg && (
+            <div role="alert" className="mt-4 flex gap-2.5 rounded-[10px] bg-red-50 p-3.5 text-sm text-danger">
+              <CircleAlert className="mt-px h-[18px] w-[18px] shrink-0" aria-hidden />
+              <p>
+                {serverMsg}{' '}
+                <a href={whatsappLink('Hi, I tried to book a free AI call on your website.')} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">Book on WhatsApp instead</a>
               </p>
-            </motion.form>
+            </div>
           )}
-        </AnimatePresence>
-      </div>
+
+          <button type="submit" disabled={status === 'sending'} className="btn-primary mt-4 w-full">
+            {status === 'sending' ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Booking your demo</> : 'Confirm my free demo'}
+          </button>
+          <p className="mt-3 text-center text-[13px] text-body">We never share your details. No spam.</p>
+        </form>
+      )}
     </div>
   )
 }

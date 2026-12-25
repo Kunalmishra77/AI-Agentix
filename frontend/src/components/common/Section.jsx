@@ -1,18 +1,16 @@
 import { cn } from '../../lib/cn'
 
-/**
- * Section wrapper — enforces the ADDEPTO 90px vertical rhythm and 1280px
- * container. `tone` sets the surface: white | alt (light gray) | dark (ink).
- */
+/** Section wrapper: one vertical rhythm for the whole site. tone: white | alt (cool mist) | dark (ink) | night (video blue-black). */
 const TONES = {
   white: 'bg-surface text-body',
   alt: 'bg-surface-alt text-body',
   dark: 'bg-ink text-ink-muted',
+  night: 'bg-night text-ink-muted',
 }
 
 export default function Section({ id, tone = 'white', className = '', containerClassName = '', children, full = false }) {
   return (
-    <section id={id} className={cn('py-[70px] md:py-section 2xl:py-[112px]', TONES[tone], className)}>
+    <section id={id} data-tone={tone === 'dark' || tone === 'night' ? 'dark' : 'light'} className={cn('py-16 md:py-24 2xl:py-32', TONES[tone], className)}>
       {full ? children : <div className={cn('container-x', containerClassName)}>{children}</div>}
     </section>
   )
