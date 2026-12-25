@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import {
   SITE_NAME, DEFAULT_OG_IMAGE, SITE_URL, canonicalUrl,
-  organizationJsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, blogPostingJsonLd, autoBreadcrumb,
+  organizationJsonLd, websiteJsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, blogPostingJsonLd, autoBreadcrumb,
 } from '../../lib/seo'
 
 // JSON.stringify + escape "<" so a "</script>" inside text can never close the tag.
@@ -21,6 +21,7 @@ const ld = (obj) => JSON.stringify(obj).replace(/</g, '\u003c')
 export function buildSchemas({ pathname, title, description, org, breadcrumb, service, faqs, article, jsonLd, noindex }) {
   const out = []
   if (org) out.push(organizationJsonLd())
+  if (org && pathname === '/') out.push(websiteJsonLd())
   if (!noindex) {
     const crumbs = breadcrumb === false ? [] : (breadcrumb || autoBreadcrumb(pathname, title))
     if (crumbs.length > 1) out.push(breadcrumbJsonLd(crumbs))
@@ -58,7 +59,7 @@ export default function Seo({
   const { pathname } = useLocation()
   const url = canonicalUrl(pathname)
   const img = image.startsWith('http') ? image : SITE_URL + image
-  const schemas = buildSchemas({ pathname, title, description, org, breadcrumb, service, faqs, article, jsonLd, noindex })
+  const schemas = buildSchemas({ pathname, title, description, org: org || !noindex, breadcrumb, service, faqs, article, jsonLd, noindex })
   return (
     <Helmet>
       <title>{title}</title>

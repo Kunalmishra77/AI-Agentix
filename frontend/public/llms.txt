@@ -21,6 +21,44 @@
 - [Property management](https://ai-agentix.com/software/property-management): Property and hotel software
 - [Gym management](https://ai-agentix.com/software/gym-management): Gym software
 
+## Solutions
+- [All solutions](https://ai-agentix.com/solutions): AI automation for sales, marketing, HR, finance and operations
+- [Sales automation](https://ai-agentix.com/solutions/sales-automation): Capture leads, qualify them on WhatsApp and call, never miss a follow-up
+- [Marketing automation](https://ai-agentix.com/solutions/marketing-automation): Plan content, run campaigns, nurture leads on WhatsApp and email
+- [HRMS and hiring](https://ai-agentix.com/solutions/hrms-hiring): Screen candidates, schedule interviews, onboard staff
+- [Operations](https://ai-agentix.com/solutions/operations): Workflows, approvals and document processing in one dashboard
+- [Supply chain](https://ai-agentix.com/solutions/supply-chain): Demand forecasts, stock alerts, vendor follow-ups, dispatch updates
+- [Finance and accounts](https://ai-agentix.com/solutions/finance-accounts): Invoicing, payment reminders, expense entries and GST reports
+- [AI voice and chat](https://ai-agentix.com/solutions/ai-voice-chat): Voice and chat agents on WhatsApp, phone and website
+- [Manufacturing](https://ai-agentix.com/solutions/manufacturing): Production planning, maintenance alerts, quality checks
+- [Hospital management](https://ai-agentix.com/solutions/hospital-management): Patient booking, billing, reminders and discharge steps with WhatsApp updates
+
+## Industries
+- [All industries](https://ai-agentix.com/industries): Healthcare, education, hospitality, real estate, retail, manufacturing, logistics
+- [Healthcare](https://ai-agentix.com/industries/healthcare): Appointment reminders, patient follow-ups, hospital software
+- [Education](https://ai-agentix.com/industries/education): Admission enquiries, parent updates, fee reminders on WhatsApp
+- [Hospitality](https://ai-agentix.com/industries/hospitality): Booking enquiries, guest messages and follow-ups
+- [Real estate](https://ai-agentix.com/industries/real-estate): Property leads, site visits and follow-ups in a WhatsApp CRM
+- [Retail and e-commerce](https://ai-agentix.com/industries/retail-ecommerce): Product questions on WhatsApp and Instagram, catalogues, payment links
+- [Manufacturing](https://ai-agentix.com/industries/manufacturing): Maintenance alerts, quality checks, production reports
+- [Logistics](https://ai-agentix.com/industries/logistics): Shipment updates and dispatch follow-ups on WhatsApp
+
+## AI agents
+- [AI agents overview](https://ai-agentix.com/technology): Sales, support, analytics, content, voice, HR, finance and document agents
+- [Sales agent](https://ai-agentix.com/technology/sales-agent): Qualifies leads, follows up on WhatsApp and call
+- [Support agent](https://ai-agentix.com/technology/support-agent): Answers common questions, resolves tickets, escalates hard cases
+- [Analytics agent](https://ai-agentix.com/technology/analytics-agent): Watches business data, flags unusual changes, helps with forecasts
+- [Content agent](https://ai-agentix.com/technology/content-agent): Research, drafts and publishing support
+- [Voice agent](https://ai-agentix.com/technology/voice-agent): Answers and makes calls in Hindi and English, books appointments
+- [HR agent](https://ai-agentix.com/technology/hr-agent): Candidate screening, interview scheduling, onboarding steps
+- [Finance agent](https://ai-agentix.com/technology/finance-agent): Invoicing, payment reminders and reconciliation
+- [Document agent](https://ai-agentix.com/technology/document-agent): Reads contracts and business documents, flags items for review
+
+## Proof and resources
+- [Case studies](https://ai-agentix.com/case-studies): How AGENTiX helped businesses with WhatsApp CRM, AI agents and custom software
+- [AI Studio](https://ai-agentix.com/ai-studio): Business posts, captions and marketing copy, reviewed by you before publishing
+- [Blog](https://ai-agentix.com/blog): Guides on WhatsApp CRM, AI agents and automation for Indian businesses
+
 ## Free tools
 - [Free Google Business Profile report](https://ai-agentix.com/free-google-business-profile-report): Check your Google Business Profile for missing details
 
@@ -35,7 +73,7 @@
 ## Company
 - [About](https://ai-agentix.com/about)
 - [Industries](https://ai-agentix.com/industries)
-- [Contact](https://ai-agentix.com/contact)
+- [Contact and free consultation](https://ai-agentix.com/contact): Form, phone, WhatsApp, map and hours
 - [Full details](https://ai-agentix.com/llms-full.txt)
 
 ## Social profiles
@@ -49,3 +87,5 @@
 ## Optional
 - [Portfolio](https://agentix-portfolio.vercel.app/)
 - [Privacy policy](https://ai-agentix.com/privacy)
+- [Terms](https://ai-agentix.com/terms)
+- [Refund policy](https://ai-agentix.com/refund)

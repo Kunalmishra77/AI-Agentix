@@ -57,14 +57,14 @@ export function indexableRoutes() {
 export const ORG_ID = `${SITE_URL}/#organization`
 const MAP_URL = 'https://www.google.com/maps/place/AGENTiX/@28.5945938,77.0536346,17z/data=!3m1!4b1!4m6!3m5!1s0x390d1bba6cc1b833:0x806aa5c891f7ca9d!8m2!3d28.5945938!4d77.0536346!16s%2Fg%2F11_0gms5_p'
 
-/** Organization + ProfessionalService (C-7). Rendered on Home and Contact only. */
+/** Organization + ProfessionalService (C-7). Rendered on every indexable page so @id references resolve. */
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: 'AGENTiX',
-    alternateName: 'AGENTiX',
+    alternateName: ['AI Agentix', 'Agentix India', 'Santure AI'],
     legalName: 'Santure AI Private Limited',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/favicon-512.png`,
@@ -111,6 +111,19 @@ export function organizationJsonLd() {
     }],
     // Same list as the footer icons (SOCIALS in data/site.js) + the Google Maps listing.
     sameAs: [...SOCIALS.map((x) => x.href), MAP_URL],
+  }
+}
+
+/** WebSite node (home page only), tied to the Organization by @id. */
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: 'AGENTiX',
+    inLanguage: 'en-IN',
+    publisher: { '@id': ORG_ID },
   }
 }
 
