@@ -92,8 +92,8 @@ export default function Solutions() {
                   <Placeholder label={`solution-visual: ${s.name} (4:3)`} ratio="4/3" />
                 )}
                 <div className="rounded-xl bg-ink p-5">
-                  <div className="text-3xl font-extrabold text-accent">{s.stat.split(' ')[0]}</div>
-                  <p className="mt-1 text-sm text-white">{s.stat}</p>
+                  <p className="text-sm font-bold text-accent">What we check first</p>
+                  <p className="mt-1 text-sm leading-relaxed text-white">{s.check}</p>
                 </div>
               </div>
             </motion.div>

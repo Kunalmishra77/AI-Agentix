@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Quote } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
 import Reveal from '../common/Reveal'
@@ -7,7 +7,7 @@ import { process } from '../../data/home'
 
 export default function HowItWorks() {
   return (
-    <Section tone="white">
+    <Section tone="alt">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <SectionHeading variant="stacked" eyebrow={process.eyebrow} heading={process.heading} sub={process.body} max="max-w-2xl" />
         <Reveal>
@@ -20,7 +20,7 @@ export default function HowItWorks() {
 
       {/* ADDEPTO 2x2 bordered grid */}
       <Reveal className="mt-12">
-        <div className="grid overflow-hidden rounded-2xl border border-line sm:grid-cols-2">
+        <div className="grid overflow-hidden rounded-2xl border border-line bg-white sm:grid-cols-2">
           {process.steps.map((s, i) => (
             <div
               key={s.no}
@@ -39,25 +39,14 @@ export default function HowItWorks() {
         </div>
       </Reveal>
 
-      {/* trust signals + mini testimonial */}
-      <div className="mt-6 grid gap-5 lg:grid-cols-[1.6fr_1fr]">
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {process.trustSignals.map((t) => (
-            <div key={t.title} className="bg-white p-5 transition-colors hover:bg-surface-alt">
-              <p className="text-sm font-bold text-heading">{t.title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-body">{t.text}</p>
-            </div>
-          ))}
-        </div>
-        <Reveal>
-          <figure className="flex h-full flex-col justify-center rounded-2xl bg-ink p-6">
-            <Quote className="h-6 w-6 text-accent" />
-            <blockquote className="mt-3 text-sm leading-relaxed text-white">"{process.miniTestimonial.quote}"</blockquote>
-            <figcaption className="mt-4 text-xs text-ink-muted">
-              <span className="font-semibold text-white">{process.miniTestimonial.name}</span> — {process.miniTestimonial.role}
-            </figcaption>
-          </figure>
-        </Reveal>
+      {/* trust signals */}
+      <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+        {process.trustSignals.map((t) => (
+          <div key={t.title} className="bg-white p-5 transition-colors hover:bg-surface-alt">
+            <p className="text-sm font-bold text-heading">{t.title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-body">{t.text}</p>
+          </div>
+        ))}
       </div>
     </Section>
   )

@@ -10,7 +10,7 @@ import AboutJourney from '../components/about/AboutJourney'
 import AboutValues from '../components/about/AboutValues'
 import AboutLeadership from '../components/about/AboutLeadership'
 import AboutDifferent from '../components/about/AboutDifferent'
-import AboutCompare from '../components/about/AboutCompare'
+import AboutGlance from '../components/about/AboutGlance'
 import AboutFinalCta from '../components/about/AboutFinalCta'
 import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 
@@ -24,12 +24,12 @@ export default function AboutPage() {
       <main id="main" tabIndex={-1} className="relative outline-none">
         <HeroBreadcrumb title={meta.title} />
         <AboutHero />
+        <AboutGlance />
         <AboutMission />
         <AboutJourney />
         <AboutValues />
         <AboutLeadership />
         <AboutDifferent />
-        <AboutCompare />
         <AboutFinalCta />
       </main>
       <SiteFooter />

@@ -4,7 +4,7 @@ import SectionHeading from '../common/SectionHeading'
 import { cn } from '../../lib/cn'
 
 /**
- * Live "control room" monitor — the signature block for the Manufacturing page.
+ * "Control room" monitor with sample data — the signature block for the Manufacturing page.
  * Renders production-line status cards with animated OEE bars. Data-driven via
  * `signature.lines` (each: name, oee, status, detail).
  */
@@ -32,7 +32,7 @@ export default function SignatureMonitor({ signature }) {
                 {signature.label}
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-pill bg-white/10 px-3 py-1 text-xs font-semibold text-white/90">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 {signature.status}
               </span>
             </div>

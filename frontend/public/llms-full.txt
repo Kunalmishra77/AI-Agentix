@@ -7,7 +7,7 @@ Address: T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi
 Phone: +91 91823 43956
 WhatsApp: +91 92171 67347
 Sales email: aiagentix2025@gmail.com
-Support email: support@ai-agentics.com
+Support email: support@ai-agentix.com
 Platform: https://app.aiagentixdev.com
 Website: https://ai-agentix.com/
 Hours: Monday to Saturday, 10:00 to 19:00 IST. Visits by appointment.
@@ -34,7 +34,31 @@ Subscription plans (with or without the Voice Agent) and one-time custom project
 ## Social profiles
 Facebook https://www.facebook.com/aiagentix | Instagram https://www.instagram.com/agentix_2025/ | LinkedIn https://www.linkedin.com/in/agentix/ | YouTube https://www.youtube.com/@AGENTiX_2025 | Reddit https://www.reddit.com/user/AGENTiX_25/ | Quora https://www.quora.com/profile/AI-AGENTIX
 
+## Case studies (client names are private)
+- [CRM and dealer portal, bathroom-fittings manufacturer](https://ai-agentix.com/case-studies/manufacturer-crm): in development
+- [Restoration services platform, bath-fittings manufacturer](https://ai-agentix.com/case-studies/restoration-services-platform): in development
+- [Hindi-first gym CRM, neighbourhood gym](https://ai-agentix.com/case-studies/gym-crm): live
+- [Property management system, serviced-apartment group](https://ai-agentix.com/case-studies/serviced-apartment-pms): live
+- [Direct booking platform, luxury eco-resort](https://ai-agentix.com/case-studies/eco-resort-booking): live
+- [Website and CMS, multi-speciality hospital](https://ai-agentix.com/case-studies/hospital-website-cms): live
+- [Consultation and sales platform, hair care brand](https://ai-agentix.com/case-studies/hair-clinic-platform): in development
+- [Online store with skin quiz and AI assistant, skincare brand](https://ai-agentix.com/case-studies/skincare-brand-platform): live
+- [Risk assessment and client portal, NRI advisory firm](https://ai-agentix.com/case-studies/nri-advisory-platform): live
+- [Website with free-trial enquiries, premium gym](https://ai-agentix.com/case-studies/premium-gym-website): live
+- [WhatsApp bot and lead dashboard, gym chain](https://ai-agentix.com/case-studies/gym-whatsapp-crm): prototype
+- [OPD system, multi-speciality hospital](https://ai-agentix.com/case-studies/hospital-opd-system): prototype
+- [AGENTiX WhatsApp and Instagram AI platform](https://ai-agentix.com/case-studies/agentix-whatsapp-crm): own product, live
+- [SocialFlow Instagram automation](https://ai-agentix.com/case-studies/socialflow-instagram-automation): own product, live
+- [VoiceCRM for AI voice agent calls](https://ai-agentix.com/case-studies/voicecrm-ai-calls): own product, prototype
+- [Agentix HIMS hospital information system](https://ai-agentix.com/case-studies/agentix-hims): own product, prototype
+- [SocialPush social publishing](https://ai-agentix.com/case-studies/socialpush-publishing): own product, in development
+- [YT-Automation video production](https://ai-agentix.com/case-studies/youtube-video-automation): own product, live
+
 ## Blog
+- [Best WhatsApp CRM in India: 7 tools compared](https://ai-agentix.com/blog/best-whatsapp-crm-india): Listed prices, users and fit by business type; AGENTiX is one of the tools
+- [WhatsApp Business API pricing in India](https://ai-agentix.com/blog/whatsapp-business-api-pricing-india): Message charges by category, platform fees and a worked example
+- [AI voice agents in India: cost and calling rules](https://ai-agentix.com/blog/ai-voice-agent-cost-rules-india): What decides the cost, and which TRAI, DLT and number-series rules to check
+- [How to choose an AI automation company in Delhi](https://ai-agentix.com/blog/how-to-choose-ai-automation-company-delhi): Vendor checklist, questions to ask and red flags
 - [WhatsApp CRM, chatbot or AI agent: what to buy first](https://ai-agentix.com/blog/whatsapp-crm-chatbot-or-ai-agent): What each tool does, a 10-minute check and the setup order for small businesses.
 - [How to stop losing leads in your business](https://ai-agentix.com/blog/stop-losing-leads-crm-ai-software): Where leads get lost and what to fix first.
 

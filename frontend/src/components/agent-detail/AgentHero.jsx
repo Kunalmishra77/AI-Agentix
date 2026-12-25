@@ -4,7 +4,7 @@ import { ArrowRight, Phone } from 'lucide-react'
 import { TECH_ICONS } from '../technology/icons'
 
 // Distinct agent-page hero: dark, engineering "console" identity. The right-hand
-// card is a static spec sheet (deploy window, model, channels) — configuration
+// card is a static spec sheet (inputs, channels, handover) — configuration
 // facts, NOT fabricated live telemetry.
 export default function AgentHero({ agent, index, total }) {
   const Icon = TECH_ICONS[agent.icon]
@@ -52,7 +52,7 @@ export default function AgentHero({ agent, index, total }) {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-primary">
-              Deploy this agent <ArrowRight className="h-4 w-4" />
+              Book a free consultation <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/contact" className="btn border border-white/25 text-white hover:bg-white/10">
               <Phone className="h-4 w-4" /> Talk to an engineer
@@ -74,7 +74,7 @@ export default function AgentHero({ agent, index, total }) {
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
             <span className="ml-2 font-mono text-[11px] tracking-wide text-white/45">{agent.slug}.agent</span>
             <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400/90">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" /> ready to deploy
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" /> built to order
             </span>
           </div>
           {/* spec rows */}
@@ -88,7 +88,7 @@ export default function AgentHero({ agent, index, total }) {
           </dl>
           <div className="px-5 pb-5 pt-1">
             <p className="rounded-xl border border-white/8 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-white/55">
-              Custom-engineered on our stack, with India hosting available. Configured to your workflows — not a one-size template.
+              Built around your workflow. Scope, timeline and hosting are agreed with you before work starts.
             </p>
           </div>
         </motion.div>

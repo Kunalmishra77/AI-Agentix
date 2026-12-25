@@ -1,7 +1,7 @@
 import { forwardRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, m as motion } from 'framer-motion'
-import { Check, ArrowRight, Clock, TrendingUp } from 'lucide-react'
+import { Check, ArrowRight } from 'lucide-react'
 import Section from '../common/Section'
 import { categories, items } from '../../data/solutions'
 import { SOLUTION_ICONS } from './icons'
@@ -18,7 +18,7 @@ const DETAIL = {
   'HR & Ops Automation': '/solutions/hrms-hiring',
   'E-commerce Automation': '/industries/retail-ecommerce',
   'Workflow Automation': '/solutions/operations',
-  'AI Voice Agent': '/solutions/ai-voice-chat',
+  'AI Voice Agent': '/software/ai-voice-agent',
 }
 
 const SolutionCard = forwardRef(function SolutionCard({ s }, ref) {
@@ -55,15 +55,6 @@ const SolutionCard = forwardRef(function SolutionCard({ s }, ref) {
       </ul>
 
       <div className="mt-auto pt-6">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
-          <span className="rounded-pill bg-ink px-3 py-1.5 text-xs font-semibold text-white">{s.stat}</span>
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface-alt px-3 py-1.5 text-xs font-semibold text-body">
-            <Clock className="h-3.5 w-3.5 text-accent" /> {s.time}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface-alt px-3 py-1.5 text-xs font-semibold text-body">
-            <TrendingUp className="h-3.5 w-3.5 text-accent" /> {s.roi} ROI
-          </span>
-        </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {detail && (
             <Link to={detail} className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-heading">

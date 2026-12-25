@@ -67,9 +67,9 @@ export default function Industries() {
             >
               <h3 className="text-3xl font-bold text-heading">AI for {it.name}</h3>
               <p className="mt-4 max-w-md text-base leading-relaxed text-body">{it.desc}</p>
-              <div className="mt-6 flex items-center gap-3">
-                <span className="text-4xl font-extrabold tracking-tight text-accent">{it.stat.split(' ')[0]}</span>
-                <span className="text-sm font-medium text-body">{it.stat.split(' ').slice(1).join(' ')}</span>
+              <div className="mt-6 max-w-md border-l-2 border-accent pl-4">
+                <p className="text-sm font-bold text-heading">{it.note.k}</p>
+                <p className="mt-1 text-sm leading-relaxed text-body">{it.note.v}</p>
               </div>
               <Link to={it.to} className="group mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent">
                 Explore {it.name}

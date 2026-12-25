@@ -13,8 +13,8 @@ export default function AgentFleetNav({ currentSlug }) {
     <Section tone="alt">
       <SectionHeading
         eyebrow="The Agent Fleet"
-        heading="Explore the rest of the fleet"
-        sub="Eight specialised agents, one unified platform. Mix and match to automate end to end."
+        heading="Explore the other AI agents"
+        sub="AGENTiX builds eight types of agent. Each can run alone or pass work to another."
         max="max-w-2xl"
       />
       <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

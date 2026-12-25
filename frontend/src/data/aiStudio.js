@@ -1,6 +1,5 @@
-// AI Studio page — content from content-archive/pages/ai-studio.md
-// (The archive's fabricated "Live Content Feed" numbers are omitted — no mock data.
-//  The hero shows an honest channels showcase instead.)
+// AI Studio page content. No output, cost, lead or campaign result figures without proof;
+// the "e.g." lines describe the kind of piece, not a client result.
 
 export const meta = {
   title: 'AI Content Studio for Business Posts | AGENTiX',
@@ -10,55 +9,47 @@ export const meta = {
 export const hero = {
   eyebrow: 'AI Content Studio',
   heading: 'Your Brand. On Every Platform. Every Day.',
-  body: "AGENTiX runs an AI-powered content studio. We create, publish, and optimize your brand's entire digital presence — delivering the output of a 10-person marketing team at a fraction of the cost.",
+  body: 'AGENTiX AI Studio is a content service from AGENTiX, New Delhi. AI prepares drafts of posts, videos, emails and ad copy in your brand tone. A person checks and approves each piece before it is published or scheduled.',
   quickStats: [
-    { value: '10x', label: 'Content output' },
-    { value: '60%', label: 'Lower cost vs agency' },
-    { value: '3x', label: 'More leads' },
+    { value: 'Draft', label: 'Prepared by AI' },
+    { value: 'Check', label: 'Edited by a person' },
+    { value: 'Publish', label: 'After approval' },
   ],
   ctas: [
     { label: 'Start AI Studio', to: '/contact', primary: true },
-    { label: 'View Packages', to: '#packages', primary: false },
+    { label: 'See Our Work', to: '/case-studies', primary: false },
   ],
-  panelTitle: 'One AI brain. Every channel.',
+  panelTitle: 'Channels we prepare content for',
 }
 
-export const stats = {
-  items: [
-    { value: '10x', label: 'Content output vs agency', sub: 'Same cost, 10x more content' },
-    { value: '60%', label: 'Reduction in marketing cost', sub: 'vs traditional agency retainer' },
-    { value: '3x', label: 'More leads from same budget', sub: 'Due to continuous A/B testing' },
-    { value: '< 24h', label: 'Campaign launch time', sub: 'From brief to live' },
-  ],
-}
 
 export const create = {
   eyebrow: 'What We Create',
-  heading: 'Every Format. Every Platform. Every Day.',
+  heading: 'Content formats we prepare',
   items: [
-    { icon: 'video', name: 'AI Videos', desc: 'Explainer videos, reels, product demos — scripted, voiced, and edited by AI.', eg: 'Product launch reel — 30s, branded, auto-published to Instagram.' },
-    { icon: 'social', name: 'Social Posts', desc: 'Daily posts, carousels, stories across Instagram, LinkedIn, Facebook — planned and published by AI agents.', eg: 'LinkedIn thought-leadership — 800 words, industry-specific.' },
-    { icon: 'email', name: 'Email Campaigns', desc: 'Full nurture sequences, newsletters, transactional emails — written and sent at the right time.', eg: 'Welcome sequence — 7 emails, behaviour-triggered, 42% open rate.' },
-    { icon: 'ads', name: 'Ad Creatives', desc: 'Google and Meta ad copy, creative briefs, A/B variants — generated and optimised autonomously.', eg: 'Facebook lead-gen — 5 variants, auto-optimised, ₹85 CPL.' },
-    { icon: 'blog', name: 'Blog Articles', desc: 'SEO-optimized blog content targeting buyer-intent keywords — researched, written, and published weekly.', eg: 'Blog: "AI in Indian Real Estate" — 1,200 words, page 1.' },
-    { icon: 'whatsapp', name: 'WhatsApp Campaigns', desc: 'Targeted broadcasts, drip sequences, and personalised follow-ups via WhatsApp Business API.', eg: 'Diwali offer — 2,400 contacts, 98% delivered, 34% opened.' },
-    { icon: 'landing', name: 'Landing Pages', desc: 'High-converting campaign landing pages — written, designed, A/B tested, and published automatically.', eg: 'Lead gen page — 38% conversion, auto-connected to CRM.' },
-    { icon: 'sms', name: 'SMS / RCS Campaigns', desc: 'Personalised SMS drip campaigns with smart reply triggers — timed to user behaviour and purchase events.', eg: 'Abandoned cart SMS — 3-step sequence, 18% recovery.' },
-    { icon: 'product', name: 'Product Descriptions', desc: 'E-commerce product listings — SEO-optimised, benefit-led, auto-updated across Shopify, WooCommerce, and Amazon.', eg: '500 SKUs updated overnight — consistent tone, keyword-rich.' },
-    { icon: 'youtube', name: 'YouTube Shorts & Scripts', desc: 'Short-form video scripts, thumbnails, titles, and descriptions — auto-published with scheduling and analytics.', eg: 'Weekly Shorts: "AI tip of the week" — 4.2K avg views.' },
-    { icon: 'push', name: 'Push Notifications', desc: 'Browser and app push campaigns — timed to user behaviour, personalised by segment, A/B tested automatically.', eg: 'Re-engagement push — 22% click-through, 11% conversion.' },
-    { icon: 'podcast', name: 'Podcast & Audio Content', desc: 'Podcast show notes, transcriptions, audiograms, and short clips — repurposed from recordings automatically.', eg: 'Episode transcript → blog + 3 social clips in under 5 min.' },
-    { icon: 'reports', name: 'Case Studies & Reports', desc: 'Client success stories, ROI reports, and thought leadership documents — drafted from data and published on schedule.', eg: 'Case study: ₹18L/month saved — PDF + web version.' },
+    { icon: 'video', name: 'AI Videos', desc: 'Explainer videos, reels and product demos. AI helps with the script, voice and captions, and a person approves the final cut.', eg: 'A 30-second product launch reel for Instagram.' },
+    { icon: 'social', name: 'Social Posts', desc: 'Posts, carousels and stories for Instagram, LinkedIn and Facebook, planned in a calendar you can edit.', eg: 'A LinkedIn post that explains one common customer question.' },
+    { icon: 'email', name: 'Email Campaigns', desc: 'Welcome series, newsletters and follow-up emails, written for people who agreed to hear from you.', eg: 'A short welcome series for new enquiries.' },
+    { icon: 'ads', name: 'Ad Creatives', desc: 'Copy and creative briefs for Google and Meta ads, with a few versions to test.', eg: 'Five versions of one lead-form ad.' },
+    { icon: 'blog', name: 'Blog Articles', desc: 'Articles that answer real customer questions. AI prepares the research notes and draft, and an editor checks the facts.', eg: 'An article on how to choose a CRM for a property team.' },
+    { icon: 'whatsapp', name: 'WhatsApp Campaigns', desc: 'Approved templates and follow-ups through the WhatsApp Business API, sent only to people who agreed.', eg: 'A Diwali offer message with an opt-out line.' },
+    { icon: 'landing', name: 'Landing Pages', desc: 'A page for one campaign, with clear copy and an enquiry form connected to your CRM.', eg: 'A page for one course batch with a counselling form.' },
+    { icon: 'sms', name: 'SMS / RCS Campaigns', desc: 'Short messages for reminders and updates, following DLT and consent rules.', eg: 'A reminder for an unfinished order.' },
+    { icon: 'product', name: 'Product Descriptions', desc: 'Product titles and descriptions in one consistent style, checked against your product data.', eg: 'Descriptions for a new product range on Shopify.' },
+    { icon: 'youtube', name: 'YouTube Shorts & Scripts', desc: 'Scripts, titles, descriptions and thumbnails for short videos, with a review step before upload.', eg: 'A weekly tip video in Hindi or English.' },
+    { icon: 'push', name: 'Push Notifications', desc: 'Short browser and app messages for people who allowed notifications.', eg: 'A back-in-stock message.' },
+    { icon: 'podcast', name: 'Podcast & Audio Content', desc: 'Show notes, transcripts and short clips prepared from your recordings.', eg: 'One episode turned into a blog draft and three clips.' },
+    { icon: 'reports', name: 'Case Studies & Reports', desc: 'Drafts of project stories and reports, built only from facts and figures you can support.', eg: 'A two-page project summary as PDF and web page.' },
   ],
 }
 
 export const channels = {
   eyebrow: 'Channels',
-  heading: '7 Platforms. One AI Brain.',
-  body: "Our AI agents don't just schedule posts — they plan campaigns, write copy, design creatives, run A/B tests, analyze performance, and iterate. A full digital marketing function, running autonomously.",
-  bullets: ['Campaign planning and execution', 'Real-time performance optimization', 'Content creation for each platform', 'Budget management and ROI tracking', 'Weekly reporting and insights'],
+  heading: 'Which channels does AI Studio cover?',
+  body: 'AI Studio prepares content for seven channels: Instagram, Facebook, LinkedIn, YouTube, Google Ads, WhatsApp and email. AI drafts and resizes the content for each channel. Your team or ours reviews it, and you decide what is published and how much is spent on ads.',
+  bullets: ['Content calendar you can edit', 'Copy and creatives for each channel', 'Approval before publishing', 'Ad budget decided by you', 'Regular performance report'],
   platforms: [
-    { icon: 'instagram', name: 'Instagram', role: 'Daily Reels + Stories' },
+    { icon: 'instagram', name: 'Instagram', role: 'Reels + Stories' },
     { icon: 'facebook', name: 'Facebook', role: 'Ads + Posts' },
     { icon: 'linkedin', name: 'LinkedIn', role: 'Content + Outreach' },
     { icon: 'youtube', name: 'YouTube', role: 'Videos + SEO' },
@@ -84,7 +75,7 @@ export const pricing = {
 }
 
 export const finalCta = {
-  heading: 'Stop Paying Agency Retainers.',
-  body: 'Get the output of a 10-person marketing team at a fraction of the cost. Book a demo to see AI Studio in action.',
+  heading: 'See how AI Studio would work for your brand',
+  body: 'Book a free call. Bring two or three topics and we will show you how a draft moves from idea to approval.',
   cta: { label: 'See AI Studio in Action', to: '/contact' },
 }

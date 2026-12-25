@@ -1,4 +1,4 @@
-// Contact page content — verbatim from content-archive/pages/contact.md
+// Contact page content. No client counts, satisfaction or response-time figures without proof.
 import { contactInfo, whatsappLink } from './site'
 
 export const meta = {
@@ -13,8 +13,8 @@ export const hero = {
   trust: [
     { value: 'Free', label: 'AI Audit' },
     { value: 'Mon–Sat', label: '10 AM – 7 PM' },
-    { value: '97%', label: 'Satisfaction' },
-    { value: '200+', label: 'Clients' },
+    { value: 'Dwarka', label: 'Office, by appointment' },
+    { value: 'All India', label: 'Phone, WhatsApp, video' },
   ],
 }
 
@@ -97,25 +97,25 @@ export const details = {
 
 export const nextSteps = [
   'We review your message during office hours (Mon–Sat, 10 AM–7 PM)',
-  'A senior consultant calls to understand your workflow',
-  'You get a custom automation proposal in 48 hours',
+  'Our team calls to understand your workflow',
+  'You get a written scope and quote after we understand the requirement',
   'Free — no commitment required',
 ]
 
 export const faq = {
-  heading: 'Questions We Get Every Day',
+  heading: 'Common questions',
   items: [
-    { q: 'How long does implementation take?', a: 'Your first automation is usually live in about 2 weeks, and a full rollout typically takes 4–10 weeks depending on how many systems are involved. We give you a precise timeline after the discovery audit — no surprises.' },
-    { q: 'Do we need to change our existing tools?', a: 'No. We integrate with your existing stack. AGENTiX connects with 200+ tools including Zoho, HubSpot, Salesforce, Tally, Google Workspace, and WhatsApp Business. We work around your systems.' },
-    { q: 'What if the automation breaks or has errors?', a: 'Every automation has fallback logic that routes to a human when needed. You get real-time monitoring dashboards, instant alerts, and our support team responds during office hours. Most issues are caught proactively.' },
-    { q: 'Do we need technical staff to manage this?', a: 'No. Dashboards are built for business owners and managers, not developers. We train your team in 2 hours. Most clients manage their automations with no coding knowledge at all.' },
+    { q: 'How long does implementation take?', a: 'It depends on scope: the number of flows, users and integrations. AGENTiX confirms a timeline after the requirement discussion, before any work starts.' },
+    { q: 'Do we need to change our existing tools?', a: 'Often no. AGENTiX software can connect with tools you already use, such as Google Sheets, ad lead forms and accounting software. We check each integration during the requirement discussion and tell you if one is not possible.' },
+    { q: 'What if the automation breaks or has errors?', a: 'The AI agent passes a chat or call to a person when it is unsure, and your team can take over at any time. Our support team responds during office hours, Monday to Saturday, 10 AM to 7 PM. The support scope is agreed with each client.' },
+    { q: 'Do we need technical staff to manage this?', a: 'No. The screens are made for owners, managers and staff, not developers. We train your team at go-live, and no coding is needed for daily use.' },
     { q: 'Is our data safe?', a: 'Yes. Your data is encrypted in transit and at rest, access is limited to the people working on your project, and it is used only for your project. We work in line with the DPDP Act, 2023, can host in India on request, and sign NDAs and data processing agreements.' },
-    { q: 'Can we start with one automation and scale later?', a: 'Absolutely. We recommend starting with your highest-impact workflow — usually lead follow-up or appointment management. Once you see ROI, expanding is fast because the infrastructure is already in place.' },
+    { q: 'Can we start with one automation and scale later?', a: 'Yes. We suggest starting with one workflow, such as lead follow-up or appointment booking. When it works well for your team, we can add the next one.' },
   ],
 }
 
 export const finalCta = {
   heading: 'Still Have Questions?',
-  body: 'WhatsApp us directly. Our team responds within 30 minutes during business hours.',
+  body: 'WhatsApp us directly. Our team replies during office hours, Monday to Saturday, 10 AM to 7 PM.',
   whatsapp: whatsappLink(),
 }

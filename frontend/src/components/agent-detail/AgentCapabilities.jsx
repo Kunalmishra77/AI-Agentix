@@ -11,7 +11,7 @@ export default function AgentCapabilities({ agent }) {
       <SectionHeading
         eyebrow="Capabilities"
         heading={`What the ${agent.name} handles for you`}
-        sub="The work it takes off your team's plate — running quietly in the background, every day."
+        sub="The repeated work it takes on, and what your team gets at the end of each step."
         max="max-w-2xl"
       />
       <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-5">

@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Info } from 'lucide-react'
 import Section from '../common/Section'
 import { industriesMega } from '../../data/site'
 import { SOFTWARE_PAGES } from '../../data/softwarePages'
@@ -29,7 +29,8 @@ export function PageHero({ breadcrumb, h1, intro, children }) {
     <section className="relative overflow-hidden bg-ink pb-14 pt-32 text-white md:pb-20 md:pt-40">
       <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden
         style={{ backgroundImage: 'radial-gradient(50% 60% at 80% 0%, rgba(242,101,34,0.25) 0%, transparent 60%)' }} />
-      <div className="container-x relative z-10 max-w-4xl">
+      <div className="container-x relative z-10">
+        <div className="max-w-4xl">
         {breadcrumb && (
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/70">
@@ -47,8 +48,67 @@ export function PageHero({ breadcrumb, h1, intro, children }) {
         <h1 className="font-display text-[clamp(1.9rem,4.4vw,3.2rem)] font-bold leading-[1.1] text-white">{h1}</h1>
         {intro && <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 md:text-lg">{intro}</p>}
         {children && <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>}
+        </div>
       </div>
     </section>
+  )
+}
+
+/** Content sections: [{ h2, text?, bullets?, steps?, note?, after? }]. text, bullets and after accept RichText markup. */
+export function ContentSections({ sections }) {
+  return sections.map((sec) => (
+    <div key={sec.h2} className={sec.note ? 'rounded-2xl border border-accent/30 bg-accent-soft/40 p-6' : undefined}>
+      <h2 className="text-h2 text-heading">{sec.note && <Info className="mr-2 inline h-6 w-6 align-[-3px] text-accent" aria-hidden />}{sec.h2}</h2>
+      {sec.text && <p className="mt-4 text-base leading-relaxed text-body md:text-lg"><RichText text={sec.text} /></p>}
+      {sec.bullets && (
+        <ul className="mt-5 space-y-3">
+          {sec.bullets.map((b) => (
+            <li key={b} className="flex items-start gap-3 text-base text-body">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden /> <span><RichText text={b} /></span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {sec.steps && (
+        <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+          {sec.steps.map((st, i) => (
+            <li key={st} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-sm font-bold text-accent">{i + 1}</span>
+              <span className="text-sm font-semibold text-heading md:text-base">{st}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {sec.after && <p className="mt-5 text-base leading-relaxed text-body"><RichText text={sec.after} /></p>}
+    </div>
+  ))
+}
+
+/** Comparison table: { heading, text?, cols: [], rows: [[]], after? }. First cell of a row is its header; cells accept RichText markup. */
+export function CompareTable({ compare }) {
+  if (!compare) return null
+  return (
+    <div>
+      <h2 className="text-h2 text-heading">{compare.heading}</h2>
+      {compare.text && <p className="mt-4 text-base leading-relaxed text-body md:text-lg"><RichText text={compare.text} /></p>}
+      <div className="mt-6 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full min-w-[560px] text-left text-sm">
+          <thead className="bg-surface-2 text-heading">
+            <tr>{compare.cols.map((c) => <th key={c} scope="col" className="px-4 py-3 font-semibold">{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {compare.rows.map((r) => (
+              <tr key={r[0]} className="border-t border-line">
+                {r.map((cell, i) => i === 0
+                  ? <th key={i} scope="row" className="px-4 py-3 font-semibold text-heading"><RichText text={cell} /></th>
+                  : <td key={i} className="px-4 py-3 text-body"><RichText text={cell} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {compare.after && <p className="mt-5 text-base leading-relaxed text-body"><RichText text={compare.after} /></p>}
+    </div>
   )
 }
 

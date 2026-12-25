@@ -34,14 +34,9 @@ export default function WhyUs() {
               <div role="rowheader" className="flex items-center p-4 text-sm font-semibold text-heading lg:px-6">{r.label}</div>
               <div role="cell" className="p-4 lg:px-6">
                 <p className="text-sm text-body">{r.bad}</p>
-                <p className="mt-0.5 text-xs text-danger">{r.badMeta}</p>
               </div>
               <div role="cell" className="bg-accent-soft/60 p-4 lg:px-6">
                 <p className="text-sm font-medium text-heading">{r.good}</p>
-                <div className="mt-1 flex flex-wrap items-center gap-2">
-                  <span className="text-xs text-accent">{r.goodMeta}</span>
-                  <span className="rounded-pill bg-accent px-2 py-0.5 text-xs font-bold text-white">{r.gain}</span>
-                </div>
               </div>
             </div>
           ))}
@@ -57,7 +52,6 @@ export default function WhyUs() {
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-wide text-body-soft">{whyUs.cols[0]}</p>
                   <p className="mt-0.5 text-sm text-body">{r.bad}</p>
-                  <p className="mt-0.5 text-xs text-danger">{r.badMeta}</p>
                 </div>
               </div>
               <div className="flex gap-2.5 border-t border-line bg-accent-soft/60 px-4 py-3">
@@ -65,10 +59,6 @@ export default function WhyUs() {
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-wide text-accent">{whyUs.cols[1]}</p>
                   <p className="mt-0.5 text-sm font-medium text-heading">{r.good}</p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2">
-                    <span className="text-xs text-accent">{r.goodMeta}</span>
-                    <span className="rounded-pill bg-accent px-2 py-0.5 text-xs font-bold text-white">{r.gain}</span>
-                  </div>
                 </div>
               </div>
             </li>

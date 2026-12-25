@@ -21,6 +21,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const TechnologyPage = lazy(() => import('./pages/TechnologyPage.jsx'))
 const AgentDetailPage = lazy(() => import('./pages/AgentDetailPage.jsx'))
 const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage.jsx'))
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage.jsx'))
 const AIStudioPage = lazy(() => import('./pages/AIStudioPage.jsx'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage.jsx'))
 const TermsPage = lazy(() => import('./pages/TermsPage.jsx'))
@@ -76,6 +77,7 @@ export default function App() {
           <Route path="/technology" element={<TechnologyPage />} />
           <Route path="/technology/:slug" element={<AgentDetailPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/case-studies/:slug" element={<CaseStudyPage />} />
           <Route path="/ai-studio" element={<AIStudioPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/terms" element={<TermsPage />} />

@@ -14,7 +14,7 @@ export default function BlogIndexPage() {
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
         <PageHero breadcrumb={blogIndex.breadcrumb} h1={blogIndex.h1} intro={blogIndex.intro} />
-        <LinkCards tone="white" heading="Latest articles" items={posts} />
+        <LinkCards tone="white" heading="All articles, newest first" items={posts} />
         <LinkCards tone="alt" heading="Our software" items={softwareItems(SOFTWARE_LIST.map((p) => p.slug))} />
       </main>
       <SiteFooter />

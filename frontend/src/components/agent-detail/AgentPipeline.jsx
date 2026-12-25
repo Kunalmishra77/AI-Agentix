@@ -13,7 +13,7 @@ export default function AgentPipeline({ agent }) {
       <SectionHeading
         eyebrow="The Pipeline"
         heading={`How the ${agent.name} works`}
-        sub="Every step runs autonomously, end to end — no human in the loop until one is genuinely needed."
+        sub="Each step hands over to the next. You decide where a person must check before it moves on."
         max="max-w-2xl"
       />
 

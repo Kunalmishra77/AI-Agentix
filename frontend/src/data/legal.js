@@ -7,7 +7,7 @@ const COMPANY = 'AGENTiX (Santure AI Private Limited)'
 const UPDATED = '1 January 2025'
 const POLICY_UPDATED = '27 October 2026'
 const EMAIL = 'aiagentix2025@gmail.com'
-const SUPPORT_EMAIL = 'support@ai-agentics.com'
+const SUPPORT_EMAIL = 'support@ai-agentix.com'
 const ADDRESS = 'T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075'
 const GRIEVANCE_OFFICER = 'Vital Sai (CMO)'
 

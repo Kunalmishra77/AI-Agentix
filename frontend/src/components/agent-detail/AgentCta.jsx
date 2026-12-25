@@ -21,11 +21,11 @@ export default function AgentCta({ agent }) {
             Put the {agent.name} to work
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-            Book a free scoping call. We'll map exactly how the {agent.name} fits your workflows and what it would automate first.
+            Book a free scoping call. We look at how the work is done today and tell you what the {agent.name} should take on first, and what it should not.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/contact" className="btn bg-white text-accent hover:bg-white/90">
-              Get a Free AI Audit <ArrowRight className="h-4 w-4" />
+              Get a Free Consultation <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/contact" className="btn border border-white/40 text-white hover:bg-white/10">
               <Phone className="h-4 w-4" /> Talk to an Engineer

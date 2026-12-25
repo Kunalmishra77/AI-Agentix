@@ -2,7 +2,8 @@
 //   - every <script type="application/ld+json"> parses as JSON
 //   - no duplicate @id blocks / no duplicate @type blocks on one page
 //   - no AggregateRating / Review / Speakable anywhere
-//   - Organization only on / and /contact; BreadcrumbList on inner pages; FAQPage questions
+//   - full Organization+ProfessionalService on /, /contact and /about; short Organization on every
+//     other indexable page (so @id references resolve), none on noindex pages; BreadcrumbList on inner pages; FAQPage questions
 //     must appear in the visible HTML; indexable pages have one <h1>, canonical, description
 //   - noindex pages (thank-you, book-a-demo, 404) are not in the sitemap
 // Exit code 1 on any problem.  Usage: node scripts/validate-jsonld.mjs [distDir]
@@ -63,9 +64,11 @@ for (const file of walk(dist)) {
     if (json['@type'] === 'BlogPosting' && !json.datePublished) err(page, 'BlogPosting without datePublished')
   }
   const types = [...seenType].join(' ')
-  const isOrgPage = route === '/' || route === '/contact'
-  if (types.includes('Organization') && !isOrgPage) err(page, 'Organization schema outside Home/Contact')
-  if (isOrgPage && !types.includes('ProfessionalService')) err(page, 'Home/Contact missing Organization+ProfessionalService')
+  const isOrgPage = ['/', '/contact', '/about'].includes(route)
+  if (types.includes('ProfessionalService') && !isOrgPage) err(page, 'full Organization schema outside Home/Contact/About')
+  if (isOrgPage && !types.includes('ProfessionalService')) err(page, 'Home/Contact/About missing Organization+ProfessionalService')
+  if (!noindex && route !== '/404.html' && !types.includes('Organization')) err(page, 'indexable page without Organization')
+  if (noindex && types.includes('Organization')) err(page, 'noindex page with Organization')
 
   if (noindex) {
     if (inSitemap.has(url)) err(page, 'noindex page is in the sitemap')

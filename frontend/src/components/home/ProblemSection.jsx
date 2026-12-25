@@ -14,9 +14,8 @@ export default function ProblemSection() {
         {problem.cards.map((c, i) => (
           <Reveal key={c.title} delay={i * 0.08}>
             <article className="card h-full p-6 hover:-translate-y-1 hover:shadow-card-hover">
-              <div className="text-4xl font-extrabold text-accent">{c.stat}</div>
-              <div className="mt-1 text-xs font-medium uppercase tracking-wide text-body-soft">{c.statLabel}</div>
-              <h3 className="mt-5 text-base font-bold leading-snug text-heading">{c.title}</h3>
+              <span className="block h-1 w-8 rounded-full bg-accent" aria-hidden />
+              <h3 className="mt-5 text-lg font-bold leading-snug text-heading">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-body">{c.text}</p>
             </article>
           </Reveal>

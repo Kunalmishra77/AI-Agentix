@@ -8,14 +8,14 @@ import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
 import IndustryStory from '../components/industry-detail/IndustryStory'
 import IndustryHero from '../components/industry-detail/IndustryHero'
-import IndustryStats from '../components/industry-detail/IndustryStats'
+import QuickAnswer from '../components/solution-detail/QuickAnswer'
 import IndustryChallenges from '../components/industry-detail/IndustryChallenges'
 import IndustrySolutions from '../components/industry-detail/IndustrySolutions'
 import IndustrySegments from '../components/industry-detail/IndustrySegments'
 import IndustryCompliance from '../components/industry-detail/IndustryCompliance'
 import SolutionIntegrations from '../components/solution-detail/SolutionIntegrations'
 import SolutionProcess from '../components/solution-detail/SolutionProcess'
-import IndustryProof from '../components/industry-detail/IndustryProof'
+import SolutionScope from '../components/solution-detail/SolutionScope'
 import IndustryFaq from '../components/industry-detail/IndustryFaq'
 import IndustryCta from '../components/industry-detail/IndustryCta'
 import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
@@ -27,7 +27,7 @@ export default function IndustryDetailPage() {
   // Industries not yet built fall back to the Industries index.
   if (!data) return <NotFoundPage />
 
-  // Flexible light sections alternate alt/white after the white stats band,
+  // Flexible light sections alternate alt/white after the white quick answer,
   // so the tone rhythm holds regardless of which optional sections a page has.
   const flexible = []
   if (data.story) flexible.push((tone) => <IndustryStory key="story" story={data.story} tone={tone} />)
@@ -37,7 +37,7 @@ export default function IndustryDetailPage() {
   if (data.process) flexible.push((tone) => <SolutionProcess key="process" process={data.process} tone={tone} />)
   if (data.compliance) flexible.push((tone) => <IndustryCompliance key="compliance" compliance={data.compliance} tone={tone} />)
   if (data.integrations) flexible.push((tone) => <SolutionIntegrations key="integrations" integrations={data.integrations} tone={tone} />)
-  if (data.proof) flexible.push((tone) => <IndustryProof key="proof" proof={data.proof} tone={tone} />)
+  if (data.scope) flexible.push((tone) => <SolutionScope key="scope" scope={data.scope} tone={tone} />)
   if (data.faq) flexible.push((tone) => <IndustryFaq key="faq" faq={data.faq} tone={tone} />)
 
   let t = 'alt'
@@ -56,7 +56,7 @@ export default function IndustryDetailPage() {
       <main id="main" tabIndex={-1} className="relative outline-none">
         <HeroBreadcrumb title={data.meta.title} />
         <IndustryHero hero={data.hero} image={data.heroImage} />
-        {data.stats && <IndustryStats stats={data.stats} />}
+        <QuickAnswer quickAnswer={data.quickAnswer} />
         {rendered}
         {data.cta && <IndustryCta cta={data.cta} />}
       </main>

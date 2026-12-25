@@ -18,7 +18,6 @@ export default function SolutionsProcess() {
             >
               <div className="flex items-center gap-3">
                 <span className="text-sm font-bold text-accent transition-colors group-hover:text-white">{s.no}</span>
-                <span className="rounded-pill bg-accent-soft px-3 py-1 text-xs font-semibold text-accent transition-colors group-hover:bg-white/20 group-hover:text-white">{s.time}</span>
               </div>
               <h3 className="mt-4 text-xl font-bold text-heading transition-colors group-hover:text-white">{s.title}</h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-body transition-colors group-hover:text-white/90">{s.text}</p>

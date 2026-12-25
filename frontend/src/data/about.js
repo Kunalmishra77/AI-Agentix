@@ -1,4 +1,7 @@
-// About page content — verbatim from content-archive/pages/about.md.
+// About page content. Honesty rules: no client counts, satisfaction, revenue, team size,
+// certification or target figures unless the owner can show the source. Project counts come
+// from the AGENTiX portfolio (25 Dec 2026).
+import { contactInfo } from './site'
 
 export const meta = {
   title: 'About AGENTiX | Software and AI Company, Dwarka Delhi',
@@ -7,15 +10,15 @@ export const meta = {
 }
 
 export const hero = {
-  eyebrow: 'Our Story',
+  eyebrow: 'About AGENTiX',
   heading: 'We Exist to Make AI Work for Every Business',
   body:
-    "AGENTiX was built on one belief: automation shouldn't be reserved for enterprises with million-dollar budgets. Every business in India — from a 5-person startup to a 500-person company — deserves AI that works for them.",
+    'AGENTiX is the brand of Santure AI Private Limited, a software and AI company in Sector 5, Dwarka, New Delhi. AGENTiX builds WhatsApp CRM, WhatsApp AI agents, AI voice agents, Instagram automation and custom software for businesses across India.',
   nodes: [
-    { value: '25+', label: 'Clients' },
-    { value: '97%', label: 'Satisfaction' },
-    { value: '₹1Cr+', label: 'Generated' },
-    { value: '1 Year', label: 'Experience' },
+    { value: 'CRM', label: 'WhatsApp leads' },
+    { value: 'Chat', label: 'WhatsApp AI agent' },
+    { value: 'Voice', label: 'AI voice agent' },
+    { value: 'Custom', label: 'Business software' },
   ],
   ctas: [
     { label: 'Work With Us', to: '/contact', primary: true },
@@ -23,88 +26,85 @@ export const hero = {
   ],
 }
 
+// Fact band at the bottom of the hero.
 export const stats = [
-  { value: '25+', label: 'Businesses Automated' },
-  { value: '97%', label: 'Client Satisfaction' },
-  { value: '₹1Cr+', label: 'Revenue Generated for Clients' },
-  { value: '1 Year', label: 'Of Building & Shipping' },
+  { value: 'Jan 2025', label: 'Founded in New Delhi' },
+  { value: 'Dwarka', label: 'Office in Sector 5, New Delhi' },
+  { value: 'Hindi + English', label: 'Chat and voice agents' },
+  { value: 'All India', label: 'Service area' },
 ]
+
+// "AGENTiX at a glance" fact block. `notRelated`: [OWNER TO CONFIRM] before relying on it elsewhere.
+export const glance = {
+  heading: 'AGENTiX at a glance',
+  facts: [
+    { k: 'Brand', v: 'AGENTiX (website: ai-agentix.com)' },
+    { k: 'Legal name', v: 'Santure AI Private Limited' },
+    { k: 'Office', v: contactInfo.address },
+    { k: 'Founders', v: 'Anant Sanadhya (CEO & Founder), Vimlendra Tiwari (Co-Founder & CTO) and Vitalsai Gorella (Co-Founder & CMO)' },
+    { k: 'Products', links: [
+      { label: 'WhatsApp CRM', to: '/software/crm' },
+      { label: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent' },
+      { label: 'AI voice agent', to: '/software/ai-voice-agent' },
+      { label: 'Instagram automation', to: '/software/instagram-automation' },
+      { label: 'custom software', to: '/software/custom-software-development' },
+    ] },
+    { k: 'Languages', v: 'Chat and voice agents can be set up for Hindi and English' },
+    { k: 'Service area', v: 'All India, by phone, WhatsApp and video call. Office visits by appointment.' },
+  ],
+  notRelated: '', // owner to confirm (DEV-PENDING B6): 'AGENTiX (ai-agentix.com) is not related to other companies with similar names, such as Agentix.'
+}
 
 export const mission = {
   eyebrow: 'Our Mission',
-  heading: "Democratize AI for India's 63 Million Businesses",
+  heading: 'Make useful AI practical for Indian businesses',
   bodies: [
-    "India has 63 million MSMEs. Less than 2% have adopted any form of AI automation. We're here to change that — building systems that are affordable, practical, and built for how Indian businesses actually operate.",
-    'Not Silicon Valley templates. Not English-only chatbots. AI that speaks Hindi, handles WhatsApp, integrates with Tally, and understands GST workflows.',
+    'The mission of AGENTiX is to make AI useful in the daily work of Indian businesses, not only in large companies. For most teams that daily work is WhatsApp chats, phone calls, follow-ups, bills and Excel sheets, so that is where our software starts.',
+    'We build for how teams here already work: customers who write in Hindi or English, owners who check everything on a phone, and staff who need simple screens.',
   ],
   bullets: [
-    'WhatsApp-first approach',
-    'Hindi & regional language AI',
-    'Tally, Razorpay, Zoho integrations',
-    'India-specific compliance (GST, DPDP Act)',
+    'WhatsApp first',
+    'Hindi and English agents',
+    'GST invoices where a project needs them',
+    'Designed with the DPDP Act in mind',
   ],
-  targets: {
-    title: "Where We're Headed — 2026 Targets",
-    items: [
-      { value: '100+', label: 'Businesses automated across India by end of 2026' },
-      { value: '₹10Cr', label: 'Revenue generated for clients in 2026' },
-      { value: '5', label: 'Cities with an active AGENTiX presence' },
-      { value: 'Top 3', label: 'AI automation agencies in India (target)' },
-    ],
-  },
 }
 
 export const journey = {
   eyebrow: 'Our Journey',
-  heading: 'Built Fast. Shipped Real. Year One.',
+  heading: 'Where AGENTiX is today',
   milestones: [
-    { date: 'Jan 2025', title: 'Founded in New Delhi', text: 'Started with a small founding team obsessed with one idea: make AI automation practical and affordable for Indian businesses of every size.' },
-    { date: 'Feb 2025', title: 'First Clients Live', text: 'Deployed our first AI voice agent for a Delhi-based real estate firm, automating lead follow-up over WhatsApp. Reduced manual calling by 80%.' },
-    { date: 'Apr 2025', title: 'Healthcare & Education Wins', text: 'Expanded into healthcare — built an appointment booking agent for a clinic chain that cut no-shows by 60%. Onboarded our first ed-tech client.' },
-    { date: 'Jun 2025', title: 'Platform Launch', text: 'Released the AGENTiX client dashboard — a unified hub for tracking live automations, ROI metrics, and agent performance in real time.' },
-    { date: 'Sep 2025', title: 'Team & Stack Growing', text: 'Grew to a 10-person team. Added multilingual AI (Hindi, Marathi, Tamil) and native integrations for Tally, Razorpay, and WhatsApp Business API.' },
-    { date: 'Now', title: '25+ Businesses Automated', text: 'Active deployments across real estate, healthcare, education, hospitality, and retail. Building toward 100 clients and a Pan-India presence by end of 2026.' },
+    { date: 'Jan 2025', title: 'Founded in New Delhi', text: 'AGENTiX started with a small founding team and one idea: make AI automation practical and affordable for Indian businesses of every size.' },
+    { date: '2026', title: '11 client projects live', text: 'The AGENTiX portfolio lists 11 live client projects, including a serviced-apartment management system, an eco-resort booking platform, a gym CRM and a hospital website.' },
+    { date: 'Now', title: 'More in development', text: 'Three more client projects are in development: a manufacturer CRM, a restoration services platform and a hair clinic platform. We label work that is not live yet as in development or prototype.' },
   ],
+  cta: { label: 'Read the case studies', to: '/case-studies' },
 }
 
 export const values = {
   eyebrow: 'Our Values',
-  heading: 'Principles We Never Compromise On',
+  heading: 'How we work with clients',
+  // `stat` is a short summary line, never a result figure.
   items: [
-    { title: 'Results First', text: "Every engagement starts with a measurable ROI target. We don't ship unless the numbers move.", bullets: ['Defined KPIs before project kickoff', 'Live ROI dashboard from day one', 'Monthly performance reviews', 'Results-tied milestone payments'], stat: '8x average client ROI' },
-    { title: 'Partnership Mindset', text: "We're not vendors. We're embedded in your team until the system works — and well after.", bullets: ['Dedicated account manager per client', 'Weekly sync calls included', 'Slack access to engineering team', 'No ghosting after go-live'], stat: '97% client retention rate' },
-    { title: 'Radical Simplicity', text: "Complex AI, simple interfaces. If your team can't use it in 2 hours, we rebuild it.", bullets: ['No-code dashboards for non-tech teams', 'Training sessions for all users', '2-hour onboarding guarantee', 'Plain-language documentation'], stat: '2 hrs avg. team onboarding time' },
-    { title: 'Enterprise Grade Security', text: 'Security is designed in from day one, and your data is used only for your project.', bullets: ['India hosting available on request', 'Encryption in transit and at rest', 'Role-based access controls & audit logs', 'Built for the DPDP Act, 2023'], stat: 'NDA & data processing agreement on request' },
-    { title: 'Continuous Improvement', text: 'We monitor every automation post-launch and retrain models on your data every quarter.', bullets: ['Automated performance monitoring', 'Quarterly model retraining included', 'Proactive alert on anomalies', 'Free minor updates for 12 months'], stat: 'Proactive monitoring after go-live' },
-    { title: 'Indian Context Expertise', text: 'Built for India — multilingual, WhatsApp-first, Razorpay-integrated, GST-aware automation.', bullets: ['Hindi, Tamil, Marathi, Bengali AI', 'WhatsApp Business API certified', 'Tally, Zoho, Razorpay integrations', 'GST & Indian compliance baked in'], stat: '15+ Indian languages supported' },
+    { title: 'Clear Scope First', text: 'We agree what will be built, what will not, and how you will check it before the work starts.', bullets: ['Written scope and quote', 'Integrations checked first', 'Design shown before the build', 'Support scope agreed in writing'], stat: 'Quote depends on scope' },
+    { title: 'Partnership Mindset', text: 'We work with the people who will use the software, not only with the person who signs the order.', bullets: ['We learn your current process', 'Your team tests before go-live', 'First chats reviewed together', 'Reachable by phone and WhatsApp'], stat: 'Monday to Saturday, 10 AM to 7 PM' },
+    { title: 'Radical Simplicity', text: 'If a screen needs a long manual, we have designed it badly. Staff should be able to use it on a phone.', bullets: ['Simple screens for non-technical teams', 'Phone-friendly design', 'Training for your users', 'Plain-language help'], stat: 'Training is part of go-live' },
+    { title: 'Careful With Data', text: 'Security is planned from the start, and your data is used only for your project.', bullets: ['India hosting available on request', 'Encryption in transit and at rest', 'Role-based access controls', 'Designed with the DPDP Act, 2023 in mind'], stat: 'NDA & data processing agreement on request' },
+    { title: 'People Stay in Charge', text: 'AI handles simple, repeated questions. A person decides on anything sensitive, unusual or costly.', bullets: ['Handover to a person at any time', 'You approve scripts and answers', 'Full chat history for your team', 'Approval before content is published'], stat: 'Your team can take over any chat' },
+    { title: 'Honest About Status', text: 'We say which projects are live, which are in development and which are only prototypes or design concepts.', bullets: ['Real projects only as client work', 'Client names kept private', 'No result figures without proof', 'No promised rankings or returns'], stat: 'Status shown on our case studies' },
   ],
 }
 
 export const different = {
-  eyebrow: "Why We're Different",
-  heading: 'What Sets Our Work Apart',
-  body: 'Four non-negotiables that govern every project — baked in from day one.',
+  eyebrow: 'What makes AGENTiX different?',
+  heading: 'Four things you can check before you choose us',
+  body: 'Ask any software company about these four points, including us.',
   items: [
-    { title: 'Speed Without Shortcuts', text: 'Our pre-built Indian integrations and reusable AI components cut delivery time by 70%. You see your first automation running in about two weeks, not three months.', metric: '~2 weeks to first automation' },
-    { title: 'Built for India, Not Retrofitted', text: 'Every system is designed for WhatsApp-first workflows, Hindi/regional NLP, GST APIs, Razorpay, and Tally — not Western tools forced to work in an Indian context.', metric: '15+ Indian languages supported' },
-    { title: 'Real AI, Not Prompt Wrappers', text: 'We architect from scratch and select the right model — GPT-4, Claude, Gemini, Llama — for each specific task. One model does not fit every problem.', metric: '100% custom-built, zero templates' },
-    { title: 'You Own Everything', text: 'No platform licensing. No vendor lock-in. You own the code, the models, and your data. Month-to-month contracts with transparent, results-tied pricing.', metric: '0 lock-in or hidden fees' },
+    { title: 'Built Around WhatsApp', text: 'Most enquiries to Indian businesses start as a chat or a call. Our CRM keeps the chat next to the lead, so nobody has to search a personal phone.', metric: 'Ask for a demo with your own questions' },
+    { title: 'Ready Product or Custom Build', text: 'Start with a ready product such as the WhatsApp CRM, or ask for software built around your process. We tell you when a ready product is enough.', metric: 'Subscription or one-time project' },
+    { title: 'The Right Model for the Task', text: 'We choose the AI model for each task and test it on your sample questions. Where a fixed rule works better than AI, we use the rule.', metric: 'Tested on your questions before go-live' },
+    { title: 'Clear Ownership', text: 'After full payment you own the custom code, workflows and AI configurations built for your project. AGENTiX keeps its own frameworks and reusable components.', metric: 'Written in our Terms of Service' },
   ],
-}
-
-export const compare = {
-  eyebrow: 'Why Choose Us',
-  heading: 'AGENTiX vs The Alternatives',
-  sub: "Side by side — so you can see exactly what you're choosing.",
-  cols: ['Typical Agencies', 'AGENTiX'],
-  rows: [
-    { label: 'Expertise', bad: 'Freelancers or generalist agencies', good: '15+ ML engineers + India domain consultants' },
-    { label: 'Focus', bad: 'Western tools retrofitted for India', good: 'India-first: WhatsApp, GST, multilingual AI' },
-    { label: 'Approach', bad: 'Off-the-shelf templates, minimal customisation', good: 'Custom-built automation for your exact workflow' },
-    { label: 'Support', bad: 'Ticket queue, no dedicated contact', good: 'Dedicated account manager + 4hr response SLA' },
-  ],
-  bottom: 'Free strategy call · No pitch decks · Just honest advice',
-  cta: { label: 'Work With AGENTiX', to: '/contact' },
 }
 
 // Leadership team — names, titles and qualifications as confirmed by the company.
@@ -112,27 +112,14 @@ export const compare = {
 //        here, e.g. '/images/team/anant-sanadhya.webp'; null shows initials.
 // qualification: short line under the title (degree / certification); '' hides it.
 // bio: opens the "View profile" modal; '' means no modal. Do NOT invent bios.
-export const leadership = {
-  eyebrow: 'Leadership',
-  heading: 'The Team Building AGENTiX',
-  sub: 'The people behind every automation we ship — driving strategy, engineering, and delivery.',
-  members: [
-    // Details and photos from the company deck "AGENTIX-AI-HIMS" (Sept 2026).
-    { name: 'Anant Sanadhya', role: 'CEO & Founder', qualification: 'B.Pharma · MBA, IIM Calcutta', image: '/images/team/anant-sanadhya.webp', pending: false,
-      bio: 'Anant Sanadhya founded AGENTiX. A Bachelor of Pharmacy gives first-hand understanding of clinical workflows, drug management and pharmacy operations, and an MBA from IIM Calcutta, one of India’s top-ranked business schools, brings rigorous strategic, financial and operational thinking to how every solution is priced, positioned and rolled out. Anant leads the company’s direction, partnerships and healthcare vertical, translating real-world workflows into AI systems that businesses actually adopt.' },
-    { name: 'Vimlendra Tiwari', role: 'Co-Founder & CTO', qualification: 'B.Tech & M.Tech, IIT Kharagpur', image: '/images/team/vimlendra-tiwari.webp', pending: false,
-      bio: 'A B.Tech and M.Tech from IIT Kharagpur, one of India’s premier technology institutes, anchors deep engineering rigour in everything AGENTiX builds. Vimlendra Tiwari leads the technical build: the AI and voice models, the real-time integration layer, and the systems that connect every department without manual handoffs. Vimlendra also owns scalability, data architecture and interoperability standards, the engineering backbone that large deployments require.' },
-    { name: 'Vitalsai Gorella', role: 'Co-Founder & CMO', qualification: 'B.Tech', image: '/images/team/vitalsai-gorella.webp', pending: false,
-      bio: 'Vitalsai Gorella is Co-Founder and Chief Marketing Officer of AGENTiX. A B.Tech foundation supports hands-on ownership of product execution and technical delivery across client engagements. Vitalsai drives go-to-market, organisational scale and cross-functional execution, bridging the founding vision and on-ground implementation so that every rollout goes live on schedule, with the right people and processes in place.' },
-  ],
-}
+export { leadership } from './leadership'
 
 export const finalCta = {
   eyebrow: 'Ready to Start?',
-  heading: "Let's Build Something That Actually Works",
-  body: 'Book a free 30-minute strategy call. No pitch decks. Just an honest conversation about your biggest workflow problems and what we can automate.',
+  heading: "Let's Look at Your Process Together",
+  body: 'Book a free 30-minute call with AGENTiX. Tell us which work takes the most time, and we will tell you what we would build first.',
   ctas: [
-    { label: 'Book Free Strategy Call', to: '/contact', primary: true },
+    { label: 'Book a Free Call', to: '/contact', primary: true },
     { label: 'See Case Studies', to: '/case-studies', primary: false },
   ],
 }

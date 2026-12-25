@@ -63,7 +63,7 @@ export function ChatMock() {
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#25D366] text-white"><SiWhatsapp className="h-4 w-4" aria-hidden /></span>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-body-soft">WhatsApp AI</p>
-            <p className="text-[13px] font-semibold text-heading">Replied in 4 sec</p>
+            <p className="text-[13px] font-semibold text-heading">Replied automatically</p>
           </div>
         </div>
         <p className="mt-2 text-[11px] text-body">3BHK · budget ₹1.5 Cr · lead created</p>

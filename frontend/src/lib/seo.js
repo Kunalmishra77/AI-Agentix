@@ -1,54 +1,13 @@
-// Site identity + the list of indexable routes. Used at runtime by <Seo> and at
-// build time by scripts/prerender-meta.mjs (per-route HTML + sitemap.xml).
-import { meta as homeMeta } from '../data/home'
-import { meta as aboutMeta } from '../data/about'
-import { meta as solutionsMeta } from '../data/solutions'
-import { meta as industriesMeta } from '../data/industries'
-import { meta as technologyMeta } from '../data/technology'
-import { meta as caseStudiesMeta } from '../data/caseStudies'
-import { meta as aiStudioMeta } from '../data/aiStudio'
-import { meta as contactMeta } from '../data/contact'
-import { privacy, terms, refund } from '../data/legal'
-import { SOLUTION_PAGES } from '../data/solutionPages'
-import { INDUSTRY_PAGES } from '../data/industryPages'
-import { agentIndex, getAgentPage } from '../data/agents'
-import { contactInfo, footer, SOCIALS, productApp } from '../data/site'
-import { SOFTWARE_PAGES, softwareIndex } from '../data/softwarePages'
-import { LOCATION_PAGES } from '../data/locationPages'
-import { BLOG_POSTS, blogIndex } from '../data/blog'
-import { gbpReport } from '../data/gbpReport'
+// Site identity + JSON-LD builders, used at runtime by <Seo>. It loads on every page, so keep
+// page data out of it. The route list for the build is in seoRoutes.js.
+import { contactInfo, SOCIALS, productApp } from '../data/site'
+import { leadership } from '../data/leadership'
 
 export const SITE_URL = 'https://ai-agentix.com'
 export const SITE_NAME = 'AGENTiX'
 export const DEFAULT_OG_IMAGE = '/og-default.jpg'
 
 export const canonicalUrl = (path) => SITE_URL + (path === '/' ? '/' : path.replace(/\/+$/, ''))
-
-export function indexableRoutes() {
-  const page = (path, m, priority = '0.7') => ({ path, title: m.title, description: m.description, priority })
-  return [
-    page('/', homeMeta, '1.0'),
-    page('/about', aboutMeta, '0.8'),
-    page('/solutions', solutionsMeta, '0.9'),
-    ...Object.entries(SOLUTION_PAGES).map(([slug, d]) => page(`/solutions/${slug}`, d.meta, '0.8')),
-    page('/industries', industriesMeta, '0.9'),
-    ...Object.entries(INDUSTRY_PAGES).map(([slug, d]) => page(`/industries/${slug}`, d.meta, '0.8')),
-    page('/technology', technologyMeta, '0.8'),
-    ...agentIndex.map((a) => page(`/technology/${a.slug}`, getAgentPage(a.slug).meta, '0.6')),
-    page('/case-studies', caseStudiesMeta, '0.8'),
-    page('/ai-studio', aiStudioMeta, '0.7'),
-    page('/contact', contactMeta, '0.9'),
-    page('/software', softwareIndex.meta, '0.8'),
-    ...Object.entries(SOFTWARE_PAGES).map(([slug, d]) => page(`/software/${slug}`, d.meta, '0.9')),
-    ...Object.entries(LOCATION_PAGES).filter(([, d]) => !d.noindex).map(([slug, d]) => page(`/locations/${slug}`, d.meta, '0.7')),
-    page(gbpReport.path, gbpReport.meta, '0.6'),
-    page('/blog', blogIndex.meta, '0.6'),
-    ...Object.entries(BLOG_POSTS).map(([slug, d]) => page(`/blog/${slug}`, d.meta, '0.6')),
-    page('/privacy', privacy.meta, '0.3'),
-    page('/terms', terms.meta, '0.3'),
-    page('/refund', refund.meta, '0.3'),
-  ]
-}
 
 // ---------------------------------------------------------------------------------------------
 // JSON-LD builders (Task 8 / C-7). All return plain objects; <Seo>/<PageSchema> render them.
@@ -57,14 +16,33 @@ export function indexableRoutes() {
 export const ORG_ID = `${SITE_URL}/#organization`
 const MAP_URL = 'https://www.google.com/maps/place/AGENTiX/@28.5945938,77.0536346,17z/data=!3m1!4b1!4m6!3m5!1s0x390d1bba6cc1b833:0x806aa5c891f7ca9d!8m2!3d28.5945938!4d77.0536346!16s%2Fg%2F11_0gms5_p'
 
-/** Organization + ProfessionalService (C-7). Rendered on every indexable page so @id references resolve. */
+// What the company is about, tied to the pages that explain each topic (entity signals).
+const KNOWS_ABOUT = ['WhatsApp CRM', 'WhatsApp AI agent', 'AI voice agent', 'WhatsApp Business Platform', 'Instagram automation', 'Business process automation', 'Custom software development']
+
+/**
+ * Short Organization node for inner pages, so that provider / publisher references to ORG_ID
+ * resolve on the page itself. The full node stays on Home, Contact and About.
+ */
+export function organizationRefJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': ORG_ID,
+    name: 'AGENTiX',
+    legalName: 'Santure AI Private Limited',
+    url: `${SITE_URL}/`,
+    logo: `${SITE_URL}/favicon-512.png`,
+  }
+}
+
+/** Organization + ProfessionalService (C-7). Rendered on Home, Contact and About. */
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG_ID,
     name: 'AGENTiX',
-    alternateName: ['AI Agentix', 'Agentix India', 'Santure AI'],
+    alternateName: ['AI Agentix', 'Santure AI'],
     legalName: 'Santure AI Private Limited',
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/favicon-512.png`,
@@ -109,6 +87,8 @@ export function organizationJsonLd() {
       areaServed: 'IN',
       availableLanguage: ['en', 'hi'],
     }],
+    knowsAbout: KNOWS_ABOUT,
+    founder: leadership.members.filter((x) => /founder/i.test(x.role)).map((x) => ({ '@type': 'Person', name: x.name, jobTitle: x.role })),
     // Same list as the footer icons (SOCIALS in data/site.js) + the Google Maps listing.
     sameAs: [...SOCIALS.map((x) => x.href), MAP_URL],
   }
@@ -198,6 +178,7 @@ const BREADCRUMB_PARENTS = {
   technology: { name: 'Technology', path: '/technology' },
   software: { name: 'Software', path: '/software' },
   blog: { name: 'Blog', path: '/blog' },
+  'case-studies': { name: 'Case Studies', path: '/case-studies' },
 }
 /** Short label from a page title: "CRM & Lead Management Software in India | AGENTiX" -> "CRM & Lead Management Software in India". */
 export const shortTitle = (t = '') => t.split(/\s+[|—–-]\s+/)[0].trim()

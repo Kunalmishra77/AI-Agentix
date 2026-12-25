@@ -1,12 +1,23 @@
 // Blog (content file C-12, copied verbatim). Keyed by slug.
 // Exposes per post: meta {title,description}, h1, breadcrumbName?, cardText?, author, datePublished, dateModified,
 // breadcrumb [{name,path}], faqs [{q,a}] (the "Questions" section), blocks (rendered body).
-// Block types: p, h2, ul, ol, table {head, rows}. Block text supports **bold** and [label](/path) inline links.
+// Longer posts live in ./blogPosts/*.js (one default export per file, same shape).
+// Block types: p, h2, ul, ol, table {head, rows}. Block text supports **bold** and [label](/path) inline links; external URLs open in a new tab.
+// faqs[].a must be plain text: it is also used as FAQPage JSON-LD.
+
+import aiVoiceAgentCostRulesIndia from './blogPosts/ai-voice-agent-cost-rules-india.js'
+import whatsappBusinessApiPricingIndia from './blogPosts/whatsapp-business-api-pricing-india.js'
+import bestWhatsappCrmIndia from './blogPosts/best-whatsapp-crm-india.js'
+import howToChooseAiAutomationCompanyDelhi from './blogPosts/how-to-choose-ai-automation-company-delhi.js'
 
 const HOME = { name: 'Home', path: '/' }
 const BLOG = { name: 'Blog', path: '/blog' }
 
 export const BLOG_POSTS = {
+  'best-whatsapp-crm-india': bestWhatsappCrmIndia,
+  'whatsapp-business-api-pricing-india': whatsappBusinessApiPricingIndia,
+  'ai-voice-agent-cost-rules-india': aiVoiceAgentCostRulesIndia,
+  'how-to-choose-ai-automation-company-delhi': howToChooseAiAutomationCompanyDelhi,
   'whatsapp-crm-chatbot-or-ai-agent': {
     slug: 'whatsapp-crm-chatbot-or-ai-agent',
     meta: {
@@ -39,16 +50,16 @@ export const BLOG_POSTS = {
         '**How many needed a real discussion?** Keep a person in charge of these.',
       ] },
       { type: 'h2', text: 'Why should most businesses start with the CRM?' },
-      { type: 'p', text: 'Automatic replies bring more conversations into your business. If there is no one place to record them, they get lost just like before. A [WhatsApp CRM](/software/crm) gives every lead an owner, a status and a next follow-up date. Once that habit is in place, automation has somewhere to send its information.' },
+      { type: 'p', text: 'Automatic replies bring more conversations into your business. If there is no one place to record them, they get lost just like before. A [WhatsApp CRM](/software/crm) gives every lead an owner, a status and a next follow-up date. Once that habit is in place, automation has somewhere to send its information. If you are comparing products, see our [comparison of WhatsApp CRM tools in India](/blog/best-whatsapp-crm-india).' },
       { type: 'h2', text: 'When is a chatbot enough, and when do you need an AI agent?' },
       { type: 'p', text: 'A chatbot is enough when customers only need to pick from a short list, such as branch timings or a price list request. A [WhatsApp AI agent](/software/whatsapp-ai-agent) suits you when people type their own questions, mix Hindi and English, or need help choosing. It can be set up for Hindi and English, and your team can take over any chat.' },
-      { type: 'p', text: 'If your customers mostly call instead of typing, look at an [AI voice agent](/software/ai-voice-agent).' },
+      { type: 'p', text: 'If your customers mostly call instead of typing, look at an [AI voice agent](/software/ai-voice-agent), and read [what it costs and which calling rules to check](/blog/ai-voice-agent-cost-rules-india).' },
       { type: 'h2', text: 'In what order should you set them up?' },
       { type: 'ol', items: [
         '**Week one:** put all current leads in one list and agree who follows up.',
         '**Next:** write down your 20 most common questions with the correct answers.',
         '**Then:** switch on automatic replies for those questions, and read the chats every day at first.',
-        '**Later:** send offers and reminders only to customers who agreed to receive them, through [WhatsApp marketing](/software/whatsapp-marketing) with approved templates.',
+        '**Later:** send offers and reminders only to customers who agreed to receive them, through [WhatsApp marketing](/software/whatsapp-marketing) with approved templates. Meta charges for these messages, so check [WhatsApp Business API pricing in India](/blog/whatsapp-business-api-pricing-india) first.',
       ] },
       { type: 'p', text: 'The weeks are only a guide. The real time depends on your team and your process.' },
     ],
@@ -100,11 +111,11 @@ export const BLOG_POSTS = {
       { type: 'p', text: '**2. Keep one list.** Every lead needs a name, source, requirement, status and next follow-up date.' },
       { type: 'p', text: '**3. Add reminders.** Follow-ups should not depend on memory.' },
       { type: 'h2', text: 'When does a CRM help?' },
-      { type: 'p', text: 'A CRM is useful when more than one person handles leads, or when follow-ups are being missed. It shows who the lead is, what was discussed and what happens next. See our [CRM software](/software/crm).' },
+      { type: 'p', text: 'A CRM is useful when more than one person handles leads, or when follow-ups are being missed. It shows who the lead is, what was discussed and what happens next. See our [CRM software](/software/crm), or [compare WhatsApp CRM tools in India](/blog/best-whatsapp-crm-india).' },
       { type: 'h2', text: 'When does an AI agent help?' },
       { type: 'p', text: 'If many enquiries ask the same questions, or arrive outside office hours, an AI agent can reply, collect details and pass serious customers to your team. It does not replace your salesperson. It prepares the conversation. See our [WhatsApp AI agent](/software/whatsapp-ai-agent).' },
       { type: 'h2', text: 'When do you need custom software?' },
-      { type: 'p', text: 'When your process has its own steps, approvals or reports that ready tools cannot handle, [custom software](/software/custom-software-development) can be built around the way you already work. It can be a one-time project or a subscription, depending on the requirement.' },
+      { type: 'p', text: 'When your process has its own steps, approvals or reports that ready tools cannot handle, [custom software](/software/custom-software-development) can be built around the way you already work. It can be a one-time project or a subscription, depending on the requirement. Before you hire anyone, use this [checklist for choosing an AI automation company](/blog/how-to-choose-ai-automation-company-delhi).' },
     ],
     faqsHeading: 'Questions',
     faqs: [
@@ -114,7 +125,7 @@ export const BLOG_POSTS = {
     ],
     closing: {
       heading: 'Talk to us',
-      text: 'AGENTiX is a software company in Dwarka, New Delhi, working with businesses across India. [Book a free consultation](/book-a-demo) or message us on WhatsApp at [+91 92171 67347](https://wa.me/919217167347).',
+      text: 'AGENTiX is a software company in [Dwarka, New Delhi](/locations/dwarka), working with businesses across India. [Book a free consultation](/book-a-demo) or message us on WhatsApp at [+91 92171 67347](https://wa.me/919217167347).',
       readNext: 'Read next: [WhatsApp CRM, chatbot or AI agent: what to buy first](/blog/whatsapp-crm-chatbot-or-ai-agent).',
     },
   },

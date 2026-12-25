@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, m as motion } from 'framer-motion'
-import { ArrowRight, Check, ChevronDown, Phone, ShieldCheck, FileLock2, Unlock, Languages, Wrench, LifeBuoy, Quote, CalendarCheck } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Phone, ShieldCheck, FileLock2, Unlock, Languages, Wrench, LifeBuoy, CalendarCheck } from 'lucide-react'
 import { SiWhatsapp } from 'react-icons/si'
 import Seo from '../components/common/Seo'
 import BookingCard from '../components/landing/BookingCard'
 import LiveDemo from '../components/landing/LiveDemo'
 import { MOCKS } from '../components/landing/Mockups'
-import { meta, hero, tools, problem, features, results, quote, industries, steps, trust, faqs, finalCta } from '../data/landing'
-import { leadership } from '../data/about'
+import { meta, hero, tools, problem, features, results, industries, steps, trust, faqs, finalCta } from '../data/landing'
+import { leadership } from '../data/leadership'
 import { contactInfo, whatsappLink } from '../data/site'
 import { loadAds, track } from '../lib/analytics'
 import { cn } from '../lib/cn'
@@ -54,7 +54,7 @@ function LpHeader() {
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
-  const links = [['#product', 'Product'], ['#demo', 'Try the AI'], ['#results', 'Results'], ['#faq', 'FAQ']]
+  const links = [['#product', 'Product'], ['#demo', 'Try the AI'], ['#results', 'Our work'], ['#faq', 'FAQ']]
   return (
     <header className={cn('fixed inset-x-0 top-0 z-50 transition-all duration-300', scrolled ? 'border-b border-line bg-white/90 shadow-sm backdrop-blur-lg' : 'bg-transparent')}>
       <div className="container-x flex h-[68px] items-center justify-between gap-4">
@@ -200,7 +200,7 @@ function Features() {
                     ))}
                   </ul>
                   <div className="mt-7 rounded-2xl border border-line bg-white p-4 shadow-card">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700">Result · {f.result.k}</p>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700">{f.result.k}</p>
                     <p className="mt-1 text-[15px] font-semibold text-heading">{f.result.v}</p>
                   </div>
                   <a href="#book" className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent-strong hover:gap-2.5 transition-all">See it on a free call <ArrowRight className="h-4 w-4" aria-hidden /></a>
@@ -237,7 +237,7 @@ function Results() {
     <section id="results" className="relative scroll-mt-20 overflow-hidden bg-ink py-20 text-white md:py-28">
       <div className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-accent/20 blur-[140px]" aria-hidden />
       <div className="container-x relative">
-        <Heading dark eyebrow="Real results" title="What changes when AI takes the busywork." sub="Numbers from our client deployments across India." />
+        <Heading dark eyebrow="Our work" title="Real projects you can ask us to show." sub="Projects from the AGENTiX portfolio, with their current status. Client names are kept private." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {results.map((r, i) => (
             <motion.div key={r.k} {...reveal} transition={{ ...reveal.transition, delay: i * 0.08 }}
@@ -248,13 +248,6 @@ function Results() {
             </motion.div>
           ))}
         </div>
-        <motion.figure {...reveal} className="mt-6 grid gap-6 rounded-3xl border border-line-dark bg-ink-800 p-6 md:grid-cols-[auto_1fr] md:items-center md:p-8">
-          <Quote className="h-10 w-10 text-accent" aria-hidden />
-          <div>
-            <blockquote className="text-lg font-medium leading-relaxed text-white md:text-xl">“{quote.text}”</blockquote>
-            <figcaption className="mt-3 text-sm text-ink-muted"><b className="text-white">{quote.name}</b> · {quote.role}</figcaption>
-          </div>
-        </motion.figure>
         <div className="mt-10 flex flex-wrap items-center gap-2">
           <span className="mr-2 text-sm font-semibold text-white/70">Built for:</span>
           {industries.map((n) => <span key={n} className="rounded-full border border-line-dark bg-ink-700 px-3.5 py-1.5 text-[13px] font-medium text-white/85">{n}</span>)}
@@ -295,7 +288,7 @@ function Process() {
   return (
     <section className="bg-white py-20 md:py-28">
       <div className="container-x">
-        <Heading center eyebrow="How it works" title="Live in weeks, not months." sub="A clear path from first call to working AI agents — no surprises." />
+        <Heading center eyebrow="How it works" title="A clear path from first call to go-live." sub="You approve the scope before we build, and you test before customers see it." />
         <ol className="relative mt-14 grid gap-4 md:grid-cols-4">
           <li aria-hidden className="absolute left-0 right-0 top-[27px] hidden h-px bg-gradient-to-r from-transparent via-line to-transparent md:block" />
           {steps.map((s, i) => (
@@ -336,7 +329,7 @@ function Faq() {
     <section id="faq" className="scroll-mt-20 bg-[#FBFAF8] py-20 md:py-28">
       <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
-          <Heading eyebrow="FAQ" title="Questions? Answers." sub="Anything else? Message us on WhatsApp or call — we reply fast." />
+          <Heading eyebrow="FAQ" title="Questions? Answers." sub="Anything else? Message us on WhatsApp or call, Monday to Saturday, 10 AM to 7 PM." />
           <a href={whatsappLink(WA_TEXT)} target="_blank" rel="noopener noreferrer" className="btn mt-7 rounded-full border border-line bg-white px-6 py-3.5 text-heading hover:border-heading">
             <SiWhatsapp className="h-5 w-5 text-[#25D366]" aria-hidden /> {contactInfo.whatsappDisplay}
           </a>

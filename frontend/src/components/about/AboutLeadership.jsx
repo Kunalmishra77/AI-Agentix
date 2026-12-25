@@ -4,7 +4,7 @@ import { User, X, ArrowRight } from 'lucide-react'
 import Section from '../common/Section'
 import SectionHeading from '../common/SectionHeading'
 import Reveal from '../common/Reveal'
-import { leadership } from '../../data/about'
+import { leadership } from '../../data/leadership'
 import useFocusTrap from '../../lib/useFocusTrap'
 
 // Derive initials for confirmed members (elegant placeholder until photos arrive).

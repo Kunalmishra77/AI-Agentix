@@ -79,7 +79,7 @@ export default function SignatureChat({ signature }) {
                 <div>
                   <div className="text-sm font-bold text-heading">{signature.agentName}</div>
                   <div className="flex items-center gap-1.5 text-xs text-body-soft">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                     {signature.status}
                   </div>
                 </div>

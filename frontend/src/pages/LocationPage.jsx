@@ -1,11 +1,11 @@
 import { useParams, Link } from 'react-router-dom'
-import { ArrowRight, MapPin, MessageCircle, Phone, Navigation, Check } from 'lucide-react'
+import { ArrowRight, MapPin, MessageCircle, Phone, Navigation } from 'lucide-react'
 import NotFoundPage from './NotFoundPage'
 import Seo from '../components/common/Seo'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import Section from '../components/common/Section'
-import { PageHero, LinkCards, FaqList, RichText, softwareItems, industryItems, locationItems } from '../components/seo-pages/PageParts'
+import { PageHero, LinkCards, FaqList, RichText, ContentSections, softwareItems, industryItems, locationItems } from '../components/seo-pages/PageParts'
 import { getLocationPage, findUs } from '../data/locationPages'
 import { BLOG_LIST } from '../data/blog'
 import { contactInfo, whatsappLink } from '../data/site'
@@ -14,7 +14,7 @@ export default function LocationPage() {
   const { slug } = useParams()
   const data = getLocationPage(slug)
   if (!data) return <NotFoundPage />
-  const posts = BLOG_LIST.map((p) => ({ label: p.h1, to: p.path, desc: p.meta.description }))
+  const posts = BLOG_LIST.filter((p) => !data.related.blog || data.related.blog.includes(p.slug)).map((p) => ({ label: p.h1, to: p.path, desc: p.meta.description }))
 
   return (
     <>
@@ -30,20 +30,8 @@ export default function LocationPage() {
 
         <Section tone="white">
           <div className="max-w-3xl">
-            <p className="text-base leading-relaxed text-body md:text-lg">{data.body}</p>
-            {data.sections?.map((sec) => (
-              <div key={sec.h2} className="mt-12">
-                <h2 className="text-h2 text-heading">{sec.h2}</h2>
-                {sec.text && <p className="mt-4 text-base leading-relaxed text-body md:text-lg"><RichText text={sec.text} /></p>}
-                {sec.bullets && (
-                  <ul className="mt-5 space-y-3">
-                    {sec.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-3 text-base text-body"><Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden /> <span><RichText text={b} /></span></li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
+            <p className="text-base leading-relaxed text-body md:text-lg"><RichText text={data.body} /></p>
+            {data.sections && <div className="mt-12 space-y-12"><ContentSections sections={data.sections} /></div>}
           </div>
         </Section>
 

@@ -1,5 +1,6 @@
-// Location pages (content file C-4, copied verbatim). Only 4 pages; the office is in Dwarka only.
-// Exposes per page: meta, h1, body, faqs ([] - the content file gives none), breadcrumb, path.
+// Location pages. Only 4 pages; the office is in Dwarka only. Dwarka owns office / visit questions,
+// West Delhi owns "how it works for a business in my area" questions (docs/seo/query-map.md).
+// Exposes per page: meta, h1, body, sections, faqs (plain text), breadcrumb, path.
 // No "branch office" wording anywhere.
 
 const HOME = { name: 'Home', path: '/' }
@@ -16,16 +17,20 @@ export const LOCATION_PAGES = {
     body: 'AGENTiX is a software and AI company at T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. We build WhatsApp CRM, AI voice agents and custom software for local businesses in Dwarka, West Delhi and across India. Visit by appointment, Monday to Saturday, 10 AM to 7 PM.',
     sections: [
       { h2: 'Businesses we help in Dwarka and West Delhi', text: 'Clinics, coaching centres, gyms, real estate teams, shops and service businesses. Most of them get enquiries on WhatsApp and phone calls and want every enquiry answered and followed up. We serve Dwarka, Janakpuri, Uttam Nagar, Vikaspuri and Palam.' },
+      { h2: 'What does AGENTiX build?', bullets: ['[WhatsApp CRM](/software/crm) for leads, chats, follow-ups and reminders', '[WhatsApp AI agent](/software/whatsapp-ai-agent) that answers messages in Hindi and English', '[AI voice agent](/software/ai-voice-agent) that answers and makes calls', '[Instagram automation](/software/instagram-automation) and [WhatsApp marketing](/software/whatsapp-marketing) for opted-in customers', '[Custom software](/software/custom-software-development), including systems for [clinics and hospitals](/software/hospital-management), [hotels](/software/property-management) and [gyms](/software/gym-management)'], after: 'AGENTiX is the brand of Santure AI Private Limited. See [examples of our project work](/case-studies).' },
       { h2: 'What you can do at our office', text: 'Explain how your business works today, see a live demo of the WhatsApp CRM, the WhatsApp AI agent and the AI voice agent, and plan what to set up first. Please call before you come so the right person is free to meet you.' },
+      { h2: 'What should you bring to the first meeting?', text: 'Bring your last 20 enquiries, the Excel sheet or register you use today, and the three questions customers ask most. These show quickly whether you need a CRM, automatic replies or custom software. If you are comparing vendors, our guide on [how to choose an AI automation company in Delhi](/blog/how-to-choose-ai-automation-company-delhi) lists what to ask each one, including us.' },
     ],
     faqs: [
       { q: 'Where is AGENTiX in Dwarka?', a: 'Our office is at T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075, near Kendriya Vidyalaya, Sector 5.' },
       { q: 'Do you work with small businesses in Delhi?', a: 'Yes. We work with clinics, coaching centres, gyms, shops and service businesses. We start with a free consultation and set up only what your business needs.' },
       { q: 'Can I visit and see a demo?', a: 'Yes, by appointment, Monday to Saturday, 10 AM to 7 PM. Please call +91 91823 43956 before visiting.' },
       { q: 'Do you work outside Dwarka?', a: 'Yes. We work with businesses across Delhi NCR and the rest of India by phone, WhatsApp and video call.' },
+      { q: 'Is the first consultation free?', a: 'Yes. The first consultation and the demo are free. You get a quote after we understand your requirement.' },
+      { q: 'Does AGENTiX have other offices in Delhi NCR?', a: 'No. The only office is in Sector 5, Dwarka. Customers in other areas are served by phone, WhatsApp and video call, or can visit by appointment.' },
     ],
     isOffice: true,
-    related: { software: ['crm', 'whatsapp-ai-agent', 'ai-voice-agent', 'custom-software-development'], industries: ['healthcare', 'education', 'real-estate', 'retail-ecommerce'], locations: ['west-delhi', 'gurugram', 'noida'] },
+    related: { software: ['crm', 'whatsapp-ai-agent', 'ai-voice-agent', 'custom-software-development'], industries: ['healthcare', 'education', 'real-estate', 'retail-ecommerce'], locations: ['west-delhi', 'gurugram', 'noida'], blog: ['how-to-choose-ai-automation-company-delhi', 'stop-losing-leads-crm-ai-software'] },
   },
   'west-delhi': {
     slug: 'west-delhi',
@@ -39,10 +44,17 @@ export const LOCATION_PAGES = {
     sections: [
       { h2: 'The problem we see most often', text: 'A busy counter or front desk cannot answer every WhatsApp message and missed call during the day. Enquiries from the evening wait until the next morning, follow-ups depend on one person remembering, and the details sit in a phone or a notebook. When that person is on leave, the leads go cold.' },
       { h2: 'What we set up for West Delhi businesses', bullets: ['A [WhatsApp CRM](/software/crm) where every enquiry, chat and follow-up date is in one list', 'A [WhatsApp AI agent](/software/whatsapp-ai-agent) that answers common questions such as timings, fees and location in Hindi and English', 'An [AI voice agent](/software/ai-voice-agent) that answers calls when the team is busy and books appointments', 'Reminders for renewals, fee dates and follow-ups, sent with approved WhatsApp templates'] },
+      { h2: 'Which setup fits which local business?', bullets: ['**Coaching centres:** a CRM for admission enquiries and automatic replies on batches, fees and timings. See [software for education](/industries/education).', '**Clinics:** appointment booking on WhatsApp or by phone. See [software for healthcare](/industries/healthcare).', '**Gyms:** renewal reminders and trial follow-ups. See [gym management software](/software/gym-management).', '**Shops and showrooms:** one list for WhatsApp, Instagram and walk-in enquiries. See [software for retail](/industries/retail-ecommerce).'] },
+      { h2: 'How does setup work if you cannot leave the counter?', text: 'Setup does not need a full day away from your shop or clinic. The first discussion can be a phone or video call. You send your enquiry list and common questions on WhatsApp, we prepare the setup, and your team tests it with real questions before it goes live. If you prefer to see it first, visit our Dwarka office by appointment.' },
       { h2: 'Areas we serve', text: 'Janakpuri, Vikaspuri, Uttam Nagar, Palam, Tilak Nagar and nearby areas, from our office in [Dwarka](/locations/dwarka). Meetings can be at our office, on a video call or by phone.' },
     ],
-    faqs: [],
-    related: { software: ['crm', 'whatsapp-ai-agent', 'gym-management'], industries: ['retail-ecommerce', 'education', 'healthcare'], locations: ['dwarka', 'gurugram', 'noida'] },
+    faqs: [
+      { q: 'Do you have an office in Janakpuri or Uttam Nagar?', a: 'No. Our office is in Sector 5, Dwarka. We serve Janakpuri, Uttam Nagar, Vikaspuri, Palam and Tilak Nagar from there, by visit to our office, phone or video call.' },
+      { q: 'What should a small shop or centre set up first?', a: 'Start with one list of enquiries that has a follow-up date for each. Add automatic replies when the same questions keep coming. If you get only a few enquiries a week, a spreadsheet may be enough for now.' },
+      { q: 'Can walk-in enquiries be added to the same list?', a: 'Yes. Your staff can add a walk-in customer to the CRM with a name, number and need, so the follow-up is tracked like any WhatsApp enquiry.' },
+      { q: 'Can the replies be in Hindi?', a: 'Yes. The WhatsApp AI agent and the AI voice agent can be set up for Hindi and English.' },
+    ],
+    related: { software: ['crm', 'whatsapp-ai-agent', 'gym-management'], industries: ['retail-ecommerce', 'education', 'healthcare'], locations: ['dwarka', 'gurugram', 'noida'], blog: ['whatsapp-crm-chatbot-or-ai-agent', 'best-whatsapp-crm-india', 'stop-losing-leads-crm-ai-software'] },
   },
   gurugram: {
     slug: 'gurugram',

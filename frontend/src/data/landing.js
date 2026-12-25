@@ -1,7 +1,6 @@
-// Google Ads landing page (/book-a-demo). Copy uses only claims already on the site:
-// case-study numbers are quoted with the client type they came from (data/caseStudies.js),
-// timelines and trust points match the approved home/contact copy (see completion report §7).
-// The demo chats are labelled as samples on the page.
+// Google Ads landing page (/book-a-demo). No client counts, result figures, timelines or
+// testimonials unless the owner can show the source. Project facts come from the AGENTiX
+// portfolio. The demo chats are labelled as samples on the page.
 
 // Keep CALL_SLOTS and NEEDS in sync with server/src/leads.mjs OPTIONS.callSlot / OPTIONS.need.
 export const CALL_SLOTS = ['10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM', '1:00 PM', '1:30 PM', '2:00 PM',
@@ -22,12 +21,12 @@ export const hero = {
   line1: 'Every enquiry,',
   rotating: ['answered.', 'called.', 'followed up.', 'booked.'],
   body:
-    'AGENTiX builds AI agents that reply on WhatsApp in seconds, call new leads in Hindi & English, and take over the follow-ups, invoices and reports your team still does by hand — custom-built around how your business works.',
+    'AGENTiX builds AI agents that reply on WhatsApp at any hour, call new leads in Hindi & English, and help with the follow-ups, invoices and reports your team still does by hand. Everything is set up around how your business works.',
   ticks: ['Free 30-minute call', 'A plan built for your business', 'No obligation'],
   stats: [
-    { v: '200+', k: 'businesses automated' },
-    { v: '~2 weeks', k: 'to your first automation' },
-    { v: '24/7', k: 'AI agents, Hindi & English' },
+    { v: '11', k: 'live client projects in our portfolio' },
+    { v: 'Free', k: '30-minute call' },
+    { v: '24/7', k: 'AI replies, Hindi & English' },
   ],
 }
 
@@ -37,7 +36,7 @@ export const tools = ['WhatsApp Business API', 'Google Sheets', 'Gmail', 'Google
 export const problem = {
   a: 'Your team isn’t slow.',
   b: 'The manual work is.',
-  body: 'Every hour spent copying data, chasing follow-ups and answering the same five questions is an hour not spent closing. We hand that work to AI agents — and your team gets it back.',
+  body: 'Every hour spent copying data, chasing follow-ups and answering the same five questions is an hour not spent with customers. AI agents can take over the repeated part, and your team handles the rest.',
 }
 
 // One block per capability; `mock` picks the illustration component.
@@ -45,30 +44,30 @@ export const features = [
   {
     id: 'whatsapp', mock: 'chat', tag: 'WhatsApp AI agent',
     title: 'Every enquiry answered. Even at midnight.',
-    body: 'Your AI agent replies on WhatsApp, your website and Instagram in seconds — from your own price lists, brochures and FAQs — and saves every person as a qualified lead.',
+    body: 'Your AI agent replies on WhatsApp, your website and Instagram from your own price lists, brochures and FAQs, and saves every person as a lead with their details.',
     bullets: ['Answers from your documents', 'Captures need, budget & timeline', 'Books appointments in the chat', 'Hands over to your team any time'],
-    result: { k: 'CA & CMA coaching institute', v: 'Replies in under 90 seconds; enrolment conversion 18% → 55%.' },
+    result: { k: 'What you control', v: 'You approve the answers, and your team can take over any chat.' },
   },
   {
     id: 'voice', mock: 'call', tag: 'AI voice calling',
     title: 'Every new lead gets a call. Automatically.',
-    body: 'AI voice agents call new leads within minutes, in Hindi, English and regional languages — asking your qualifying questions and booking the visit or meeting.',
+    body: 'AI voice agents call new leads soon after they enquire, in Hindi and English. They ask your qualifying questions and book the visit or meeting.',
     bullets: ['Scripts you approve', 'Transcript & summary on every call', 'Meetings straight into your calendar', 'Inbound calls answered 24/7'],
-    result: { k: 'Residential developer, Mumbai', v: 'Lead-to-site-visit time cut from 5 days to 4 hours.' },
+    result: { k: 'What you control', v: 'You approve the script, and the agent can transfer the call to a person.' },
   },
   {
     id: 'pipeline', mock: 'pipeline', tag: 'Follow-ups & CRM',
     title: 'Follow-ups that happen on their own.',
     body: 'Leads from ads, portals and WhatsApp land in one pipeline. Automations assign them, send reminders and nudge silent prospects — nothing depends on memory.',
     bullets: ['Every lead source in one place', 'Round-robin assignment', 'WhatsApp & email reminders', 'Drip sequences by stage'],
-    result: { k: 'Multi-specialty clinic chain, Delhi', v: 'No-shows down from 35% to 12% with automated reminders.' },
+    result: { k: 'What you see', v: 'Every lead shows its source, its owner and its next follow-up date.' },
   },
   {
     id: 'backoffice', mock: 'ops', tag: 'Back-office automation',
-    title: 'Invoices, GST and reports — on autopilot.',
-    body: 'We connect Tally, Zoho, Razorpay and your sheets so invoices go out, payments get chased and the morning report is ready before you open your laptop.',
-    bullets: ['Invoice generation & dispatch', 'Payment reminders on WhatsApp', 'Bank reconciliation', 'Daily MIS on one screen'],
-    result: { k: 'Last-mile delivery company, Delhi NCR', v: 'A 4-hour morning ops routine now runs automatically by 7 AM.' },
+    title: 'Invoices, reminders and reports from one place.',
+    body: 'We connect tools such as Tally, Zoho, Razorpay and your sheets, so that invoices go out, payment reminders are sent and a daily report is ready. We check each integration before we quote.',
+    bullets: ['Invoice generation & dispatch', 'Payment reminders on WhatsApp', 'GST invoice format', 'Daily MIS on one screen'],
+    result: { k: 'What you control', v: 'Your accountant reviews and files. The software prepares the records.' },
   },
 ]
 
@@ -118,52 +117,48 @@ export const demos = [
       ['out', 'Of course ✅ Exchange request raised for size L. The pickup will happen at delivery — no extra charge.'],
     ],
     fields: [['Query', 'Order status + exchange'], ['Order', '#48213'], ['Resolution', 'Auto-resolved'], ['Human needed', 'No']],
-    summary: 'Resolved without an agent in under a minute.',
+    summary: 'Order status shared and exchange request raised.',
   },
 ]
 
+// "Our work" cards: real portfolio projects with their status, never result figures.
 export const results = [
-  { v: '18% → 55%', k: 'Enrolment conversion', who: 'CA & CMA coaching institute, Hyderabad', tone: 'orange' },
-  { v: '5 days → 4 hrs', k: 'Lead to site visit', who: 'Residential developer, Mumbai', tone: 'ink' },
-  { v: '35% → 12%', k: 'Patient no-shows', who: 'Multi-specialty clinic chain, New Delhi', tone: 'ink' },
-  { v: '82%', k: 'Support tickets auto-resolved', who: 'D2C fashion brand, Bengaluru', tone: 'orange' },
+  { v: 'Live', k: 'Apartment management system: bookings, GST billing, housekeeping', who: 'Serviced-apartment group', tone: 'orange' },
+  { v: 'Live', k: 'Gym CRM: Hindi-first, with WhatsApp renewal reminders', who: 'Neighbourhood gym', tone: 'ink' },
+  { v: 'Live', k: 'Hospital website: doctor search and lead tracking', who: 'Multi-speciality hospital', tone: 'ink' },
+  { v: 'In progress', k: 'Manufacturer CRM, in development: quotations, orders and a dealer portal', who: 'Bathroom-fittings manufacturer', tone: 'orange' },
 ]
-
-export const quote = {
-  text: 'The AI qualifies leads better than some of our senior salespeople. It asks the right questions and never gets tired.',
-  name: 'Vikram Shah', role: 'VP Sales, Residential Developer (Mumbai)',
-}
 
 export const industries = ['Real estate', 'Healthcare & clinics', 'Education & coaching', 'Retail & D2C', 'Manufacturing', 'Logistics', 'Hospitality', 'Professional services']
 
 export const steps = [
   { t: 'Book a free call', d: 'Pick a time. We learn how your team handles leads and operations today.', time: '30 min' },
-  { t: 'Get your automation plan', d: 'We map the workflows worth automating first and estimate the time and cost saved.', time: '3–5 days' },
-  { t: 'We build & connect', d: 'Your AI agents are built on your data and connected to WhatsApp, your CRM and tools.', time: '~2 weeks to first automation' },
-  { t: 'Go live & improve', d: 'We monitor every agent after launch and keep tuning until the numbers move.', time: 'Ongoing' },
+  { t: 'Get your automation plan', d: 'We tell you which workflow to start with, what it needs and what it will cost.', time: 'Scope and quote' },
+  { t: 'We build & connect', d: 'Your AI agents are built on your data and connected to WhatsApp, your CRM and tools.', time: 'Timeline agreed with scope' },
+  { t: 'Go live & improve', d: 'We train your team and review the first chats and calls with you.', time: 'Support as agreed' },
 ]
 
 export const trust = [
-  { t: 'Built for the DPDP Act', d: 'Consent, access control and audit logs designed in from day one.' },
+  { t: 'DPDP Act in mind', d: 'We plan consent and access control at the design stage.' },
   { t: 'NDA & DPA on request', d: 'Your customer data stays yours. India hosting available.' },
-  { t: 'No lock-in', d: 'Month-to-month after launch, with milestones tied to your KPIs.' },
-  { t: 'Hindi, English & more', d: 'Agents that talk to your customers the way they talk.' },
-  { t: 'Custom, not off-the-shelf', d: 'Built around your process — not the other way round.' },
-  { t: 'Support after go-live', d: 'We stay with you after launch, not just until the invoice.' },
+  { t: 'Clear ownership', d: 'Custom code built for your project is yours after full payment.' },
+  { t: 'Hindi and English', d: 'Chat and voice agents can be set up for both languages.' },
+  { t: 'Ready or custom', d: 'Start with a ready product, or ask for a build around your process.' },
+  { t: 'Support after go-live', d: 'The support scope is agreed with you in writing.' },
 ]
 
 export const faqs = [
   { q: 'Is the call really free?', a: 'Yes. The 30-minute call is free and there is no obligation. You leave with a clear view of what can be automated in your business.' },
   { q: 'What happens on the call?', a: 'We ask how your team handles leads, customers and back-office work today, show you relevant automations working, and answer your questions on cost and timelines.' },
-  { q: 'How much does it cost?', a: 'It depends on what we automate. After the call you get a fixed, milestone-based quote — no hidden fees, no per-seat charges and no long lock-in.' },
-  { q: 'How long until it’s live?', a: 'Your first automation is usually live in about two weeks. A full rollout typically takes 4–10 weeks, depending on scope.' },
-  { q: 'Do we need a tech team?', a: 'No. We build, connect and maintain everything. Your team only reviews the scripts and approves what goes live.' },
+  { q: 'How much does it cost?', a: 'It depends on scope, such as the number of users, chats or calls and the features you need. After the call we give you a clear quote. WhatsApp message charges from Meta are separate.' },
+  { q: 'How long until it’s live?', a: 'It depends on your questions, the number of flows and the integrations. We give you a time estimate after the call.' },
+  { q: 'Do we need a tech team?', a: 'No. We build and connect the software. Your team reviews the scripts and approves what goes live.' },
   { q: 'Can we use our existing WhatsApp number?', a: 'In most cases, yes — through the official WhatsApp Business API. We check your setup on the call.' },
   { q: 'Is our customer data safe?', a: 'Data is encrypted in transit and at rest, access is limited to your project team, and we sign an NDA and a data processing agreement on request. Hosting in India is available.' },
   { q: 'What if I need to change my call time?', a: 'Just message us on WhatsApp and we will move it to a time that suits you.' },
 ]
 
 export const finalCta = {
-  heading: 'Let AI handle the busywork. You handle the growth.',
+  heading: 'Let AI handle the repeated work. Your team handles the customers.',
   body: 'Book a free 30-minute call and see exactly what we would automate first in your business.',
 }

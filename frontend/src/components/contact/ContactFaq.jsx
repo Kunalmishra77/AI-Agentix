@@ -22,7 +22,7 @@ export default function ContactFaq() {
               <MessageCircle className="h-5 w-5" />
             </span>
             <h3 className="mt-4 text-lg font-bold">Prefer to chat?</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-white/90">WhatsApp us and get a real answer in minutes — during business hours.</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-white/90">Message us on WhatsApp. Our team replies during office hours, Monday to Saturday, 10 AM to 7 PM.</p>
             <a href={details.whatsapp} target="_blank" rel="noreferrer" className="btn mt-5 bg-white text-accent hover:bg-white/90">
               WhatsApp Us <MessageCircle className="h-4 w-4" />
             </a>

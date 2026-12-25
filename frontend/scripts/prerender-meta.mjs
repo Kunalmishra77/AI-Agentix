@@ -34,14 +34,16 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false },
   ssr: { noExternal: ['react-helmet-async'] },
 })
-let seo, server, landing, locations
+let seo, seoRoutes, server, landing, locations
 try {
   seo = await vite.ssrLoadModule('/src/lib/seo.js')
+  seoRoutes = await vite.ssrLoadModule('/src/lib/seoRoutes.js')
   server = await vite.ssrLoadModule('/src/entry-server.jsx')
   landing = await vite.ssrLoadModule('/src/data/landing.js')
   locations = await vite.ssrLoadModule('/src/data/locationPages.js')
 
-  const { SITE_URL, canonicalUrl, indexableRoutes } = seo
+  const { SITE_URL, canonicalUrl } = seo
+  const { indexableRoutes } = seoRoutes
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
   const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')

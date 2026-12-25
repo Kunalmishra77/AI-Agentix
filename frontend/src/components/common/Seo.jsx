@@ -2,15 +2,17 @@ import { Helmet } from 'react-helmet-async'
 import { useLocation } from 'react-router-dom'
 import {
   SITE_NAME, DEFAULT_OG_IMAGE, SITE_URL, canonicalUrl,
-  organizationJsonLd, websiteJsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, blogPostingJsonLd, autoBreadcrumb,
+  organizationJsonLd, organizationRefJsonLd, websiteJsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd, blogPostingJsonLd, autoBreadcrumb,
 } from '../../lib/seo'
 
 // JSON.stringify + escape "<" so a "</script>" inside text can never close the tag.
-const ld = (obj) => JSON.stringify(obj).replace(/</g, '\u003c')
+const ld = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c')
+const FULL_ORG_PAGES = ['/', '/contact', '/about']
 
 /**
  * Builds the JSON-LD objects for a page. Shared by <Seo> and <PageSchema>.
- *  - org        : Organization + ProfessionalService (Home, Contact only)
+ *  - org        : true -> full Organization + ProfessionalService (always on Home, Contact, About);
+ *                 'ref' -> short Organization node (default on other indexable pages)
  *  - breadcrumb : undefined = auto from the URL (inner pages), array = [{name,path}], false = none
  *  - service    : true | { name, description } -> Service (software / solution pages)
  *  - faqs       : [{ q, a }] - only pass FAQ text that is visible on the page -> FAQPage
@@ -20,8 +22,9 @@ const ld = (obj) => JSON.stringify(obj).replace(/</g, '\u003c')
  */
 export function buildSchemas({ pathname, title, description, org, breadcrumb, service, faqs, article, jsonLd, noindex }) {
   const out = []
-  if (org) out.push(organizationJsonLd())
-  if (org && pathname === '/') out.push(websiteJsonLd())
+  if (org === true || FULL_ORG_PAGES.includes(pathname)) out.push(organizationJsonLd())
+  else if (org === 'ref') out.push(organizationRefJsonLd())
+  if (pathname === '/' && org) out.push(websiteJsonLd())
   if (!noindex) {
     const crumbs = breadcrumb === false ? [] : (breadcrumb || autoBreadcrumb(pathname, title))
     if (crumbs.length > 1) out.push(breadcrumbJsonLd(crumbs))
@@ -59,7 +62,7 @@ export default function Seo({
   const { pathname } = useLocation()
   const url = canonicalUrl(pathname)
   const img = image.startsWith('http') ? image : SITE_URL + image
-  const schemas = buildSchemas({ pathname, title, description, org: org || !noindex, breadcrumb, service, faqs, article, jsonLd, noindex })
+  const schemas = buildSchemas({ pathname, title, description, org: org || (noindex ? false : 'ref'), breadcrumb, service, faqs, article, jsonLd, noindex })
   return (
     <Helmet>
       <title>{title}</title>

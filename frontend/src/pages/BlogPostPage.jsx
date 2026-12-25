@@ -8,6 +8,9 @@ import Section from '../components/common/Section'
 import { PageHero, RichText, LinkCards, softwareItems } from '../components/seo-pages/PageParts'
 import { getBlogPost } from '../data/blog'
 
+const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })
+
+// Block text supports **bold**, internal links and external links (RichText adds target="_blank" rel="noopener noreferrer").
 function Block({ b }) {
   switch (b.type) {
     case 'h2': return <h2 className="mt-10 text-h2 text-heading">{b.text}</h2>
@@ -22,7 +25,7 @@ function Block({ b }) {
             {b.rows.map((r) => (
               <tr key={r[0]} className="border-t border-line">
                 {r.map((c, i) => (i === 0
-                  ? <th key={i} scope="row" className="px-4 py-3 font-semibold text-heading">{c}</th>
+                  ? <th key={i} scope="row" className="px-4 py-3 font-semibold text-heading"><RichText text={c} /></th>
                   : <td key={i} className="px-4 py-3"><RichText text={c} /></td>))}
               </tr>
             ))}
@@ -56,7 +59,7 @@ export default function BlogPostPage() {
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
         <PageHero breadcrumb={post.breadcrumb} h1={post.h1}>
-          <p className="text-sm text-white/70">By {post.author} · <time dateTime={post.datePublished}>{new Date(post.datePublished).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+          <p className="text-sm text-white/70">By {post.author} · <time dateTime={post.datePublished}>{fmtDate(post.datePublished)}</time>{post.dateModified > post.datePublished && <> · Updated <time dateTime={post.dateModified}>{fmtDate(post.dateModified)}</time></>}</p>
         </PageHero>
         <Section tone="white">
           <article className="max-w-3xl">

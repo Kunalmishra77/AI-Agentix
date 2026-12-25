@@ -8,12 +8,12 @@ import { whatsappLink } from '../../data/site'
 // Hero video (AGX-008): the poster paints first (LCP); after the page has loaded we
 // attach the smallest encode that fits the screen. No video at all for visitors who
 // prefer reduced motion or have Data Saver on — they keep the poster.
-const POSTER = '/home/hero-poster.webp'
+const POSTER = '/home/hero-flow-poster.webp'
 function pickVideo() {
   const w = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2)
-  if (w <= 900) return '/home/hero-480.mp4'
-  if (w <= 1600) return '/home/hero-720.mp4'
-  return '/home/hero-1080.mp4'
+  if (w <= 900) return '/home/hero-flow-480.mp4'
+  if (w <= 1600) return '/home/hero-flow-720.mp4'
+  return '/home/hero-flow-1080.mp4'
 }
 
 export default function Hero() {
@@ -48,20 +48,20 @@ export default function Hero() {
         {/* poster — the first thing painted */}
         <img
           src={POSTER}
-          srcSet={`/home/hero-poster-800.webp 800w, ${POSTER} 1600w`}
+          srcSet={`/home/hero-flow-poster-800.webp 800w, ${POSTER} 1600w`}
           sizes="100vw"
-          alt="Illustration of AI dashboards floating above a modern campus building"
+          alt="AGENTiX workflow: a WhatsApp reply is sent, the lead is saved in the CRM and passed to the team"
           width="1600"
           height="900"
           fetchpriority="high"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-[80%_center] lg:h-auto lg:aspect-video lg:[mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
         />
         {/* background video, faded in once it is actually playing */}
         {videoSrc && (
           <video
             ref={videoRef}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 h-full w-full object-cover object-[80%_center] lg:h-auto lg:aspect-video lg:[mask-image:linear-gradient(to_bottom,black_80%,transparent)] transition-opacity duration-700 ${playing ? 'opacity-100' : 'opacity-0'}`}
             src={videoSrc}
             poster={POSTER}
             autoPlay
@@ -72,8 +72,9 @@ export default function Hero() {
             onPlaying={() => setPlaying(true)}
           />
         )}
-        {/* overall tint — stronger on small screens where text covers most of the frame */}
-        <div className="absolute inset-0 bg-ink/45 sm:bg-ink/20" />
+        {/* overall tint — small screens only: there the page text sits on top of the text in the video.
+            On desktop the video is already dark and shows its full 16:9 frame, uncropped. */}
+        <div className="absolute inset-0 bg-ink/80 lg:bg-transparent" />
         {/* left-weighted gradient behind the text column (AGX-033: subtitle and
             rotating word stay readable over the brightest frames) */}
         <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/0 sm:via-ink/45" />
@@ -91,7 +92,7 @@ export default function Hero() {
             {hero.eyebrow}
           </p>
 
-          <h1 className="mt-4 text-hero font-display font-bold leading-[1.03] text-white">
+          <h1 className="mt-4 text-hero lg:max-[1800px]:text-[4.9vw] font-display font-bold leading-[1.03] text-white">
             {hero.headingPrefix}
             <br className="hidden sm:block" />{' '}
             <span className="relative inline-block align-baseline">

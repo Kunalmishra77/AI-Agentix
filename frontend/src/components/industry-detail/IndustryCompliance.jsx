@@ -19,7 +19,7 @@ export default function IndustryCompliance({ compliance, tone = 'white' }) {
               <ShieldCheck className="h-7 w-7" strokeWidth={1.8} />
             </span>
             <p className="text-sm leading-relaxed text-body">
-              Enterprise-grade security and India-first compliance, built into every workflow — not bolted on.
+              Access rules and data terms are agreed with you in writing before the build starts.
             </p>
           </div>
         </div>

@@ -5,7 +5,6 @@ import SiteFooter from '../components/layout/SiteFooter'
 import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
 import AIStudioHero from '../components/ai-studio/AIStudioHero'
-import AIStudioStats from '../components/ai-studio/AIStudioStats'
 import AIStudioCreate from '../components/ai-studio/AIStudioCreate'
 import AIStudioChannels from '../components/ai-studio/AIStudioChannels'
 import AIStudioCta from '../components/ai-studio/AIStudioCta'
@@ -21,7 +20,6 @@ export default function AIStudioPage() {
       <main id="main" tabIndex={-1} className="relative outline-none">
         <HeroBreadcrumb title={meta.title} />
         <AIStudioHero />
-        <AIStudioStats />
         <AIStudioCreate />
         <AIStudioChannels />
         <AIStudioCta />

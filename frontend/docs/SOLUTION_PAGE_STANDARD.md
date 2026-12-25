@@ -17,13 +17,13 @@ Canonical order + tone:
 | # | Section | Tone |
 |---|---------|------|
 | 1 | Hero (bg image, 100vh) | dark |
-| 2 | Stats band (full-width) | white |
+| 2 | Quick answer (40–60 words, no figures without a source) | white |
 | 3 | Capabilities (tabbed + image) | alt |
 | 4 | **Signature block (unique per page)** | accent-soft |
 | 5 | Process (numbered) | white |
 | 6 | Integrations (logo grid) | alt |
 | 7 | Compare (table) | white |
-| 8 | Results (cards) | alt |
+| 8 | Scope and related work (links to case studies) | alt |
 | 9 | FAQ (accordion) | white |
 | 10 | CTA (dark card *inside* light section) | white |
 
@@ -64,12 +64,12 @@ file in `src/data/solutionPages/`, registered in `index.js`.
 - **Hero:** eyebrow pill → H1 (clamp 2.2–4rem) → body → 2 CTAs. Left-aligned over a
   full-bleed **background image** with dark gradient overlay. 100vh (`h-screen min-h-[600px]`).
   **No dummy widgets / fake chips / mock UI.** Ever.
-- **Stats:** full viewport width band directly under hero, 4 metrics, dividers.
+- **Quick answer:** a question heading and a 40–60 word answer directly under the hero. No stats band: result figures need a source we can show.
 - **Capabilities:** pill tabs (single row) + 2-col detail; each tab has a **real image**.
 - **Process:** numbered step cards, orange fill-on-hover.
 - **Integrations:** light monogram-tile grid (real logos when available).
 - **Compare:** light table, AI column highlighted (orange-tint + RECOMMENDED badge).
-- **Results:** light cards, big gradient stat, tag, meta.
+- **Scope and related work:** what is included, and a link to the matching case study with its true status (live, in development or prototype). No invented results.
 - **FAQ:** 2-col — sticky heading + help card left, accordion right.
 - **CTA:** one dark glowing card centered in a light section.
 
@@ -107,7 +107,7 @@ If a reviewer can't instantly see the hover, it's wrong.
 
 1. [ ] Tones: only hero dark; no adjacent same-tone; no 2 darks.
 2. [ ] Hero is 100vh, background image, no dummy widget.
-3. [ ] Stats band spans full width directly under hero.
+3. [ ] Quick answer sits directly under the hero, and every figure on the page has a source.
 4. [ ] Every card/tile has a clearly visible hover (verified by hovering in-browser).
 5. [ ] Real images present where specified; no mock/placeholder UI.
 6. [ ] Scroll each section into view — confirm it renders (not blank).

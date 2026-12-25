@@ -11,12 +11,12 @@ export default function AgentIntegrations({ agent }) {
       <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading
           eyebrow="Integrations"
-          heading={`Plugs into your ${agent.role.split(' & ')[0].toLowerCase()} stack`}
-          sub="Works with the tools you already run — no rip-and-replace."
+          heading={`What the ${agent.name} can connect to`}
+          sub="Examples of tools this agent can be scoped to work with. Each connection depends on the tool's API and your plan, and we check it before quoting."
           max="max-w-xl"
         />
         <Link to="/technology" className="btn-ghost shrink-0 whitespace-nowrap">
-          See all 300+ integrations <ArrowUpRight className="h-4 w-4" />
+          See how our agents are built <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
 
@@ -35,7 +35,7 @@ export default function AgentIntegrations({ agent }) {
           </motion.span>
         ))}
         <span className="inline-flex items-center rounded-pill border border-dashed border-body-soft/40 bg-transparent px-4 py-2.5 text-sm font-medium text-body-soft">
-          + more on request
+          others checked on request
         </span>
       </div>
     </Section>

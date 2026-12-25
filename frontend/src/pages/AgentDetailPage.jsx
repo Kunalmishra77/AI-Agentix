@@ -7,6 +7,7 @@ import SiteFooter from '../components/layout/SiteFooter'
 import ScrollProgress from '../components/common/ScrollProgress'
 import ScrollToHash from '../components/common/ScrollToHash'
 import AgentHero from '../components/agent-detail/AgentHero'
+import QuickAnswer from '../components/solution-detail/QuickAnswer'
 import AgentPipeline from '../components/agent-detail/AgentPipeline'
 import AgentCapabilities from '../components/agent-detail/AgentCapabilities'
 import AgentStack from '../components/agent-detail/AgentStack'
@@ -35,6 +36,7 @@ export default function AgentDetailPage() {
         <HeroBreadcrumb title={agent.meta.title} />
         {/* Tone rhythm: only the hero is dark, everything else alternates white/alt. */}
         <AgentHero agent={agent} index={index} total={agentIndex.length} />
+        <QuickAnswer quickAnswer={agent.quickAnswer} tone="alt" />
         <AgentPipeline agent={agent} />
         <AgentCapabilities agent={agent} />
         <AgentStack agent={agent} />

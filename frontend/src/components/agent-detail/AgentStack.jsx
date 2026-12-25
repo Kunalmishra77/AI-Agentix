@@ -12,8 +12,8 @@ export default function AgentStack({ agent }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             eyebrow="Under the Hood"
-            heading="The technology powering it"
-            sub="No off-the-shelf wrapper. Every agent is built on a battle-tested, best-in-class stack."
+            heading="What it is built from"
+            sub="The parts this agent is made of. We choose the exact model and provider with you, based on language, cost and data rules."
             max="max-w-md"
           />
           <div className="mt-7 inline-flex items-center gap-3 rounded-2xl border border-line bg-surface-alt px-5 py-4">
@@ -21,7 +21,7 @@ export default function AgentStack({ agent }) {
               <Cpu className="h-5 w-5" />
             </span>
             <p className="text-sm text-body">
-              <span className="font-semibold text-heading">India hosting available</span> · AWS Mumbai (ap-south-1)
+              <span className="font-semibold text-heading">Hosting location</span> is agreed with you before the build
             </p>
           </div>
         </div>

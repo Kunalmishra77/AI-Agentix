@@ -6,7 +6,7 @@ export const contactInfo = {
   phone: '+91 91823 43956',
   phoneHref: 'tel:+919182343956',
   email: 'aiagentix2025@gmail.com',          // sales
-  supportEmail: 'support@ai-agentics.com',   // support (confirmed by the owner, DEV-TASKS 21 Dec 2026)
+  supportEmail: 'support@ai-agentix.com',    // support (corrected by the owner, 25 Dec 2026)
   address: 'T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075',
   whatsappNumber: '919217167347',
   whatsappDisplay: '+91 92171 67347',
@@ -74,22 +74,22 @@ export const aboutMega = {
   title: 'About AGENTiX',
   tagline: 'We Exist to Make AI Work for Every Business',
   cta: { label: 'About Us', to: '/about' },
-  stat: { value: '97%', label: 'client satisfaction' },
+  stat: { value: '11', label: 'live client projects in our portfolio' },
   items: [
-    { label: 'Our Mission', to: '/about#mission', desc: 'Democratize AI for India’s 63 Million Businesses' },
-    { label: 'Our Journey', to: '/about#journey', desc: 'Built Fast. Shipped Real. Year One.' },
-    { label: 'Our Values', to: '/about#values', desc: 'Principles We Never Compromise On' },
-    { label: 'Why We’re Different', to: '/about#different', desc: 'What Sets Our Work Apart' },
-    { label: 'Case Studies', to: '/case-studies', desc: 'Real Results. Real Businesses.' },
+    { label: 'Our Mission', to: '/about#mission', desc: 'Practical AI for Indian businesses' },
+    { label: 'Our Journey', to: '/about#journey', desc: 'Founded in 2025, and what is live today' },
+    { label: 'Our Values', to: '/about#values', desc: 'How we work with clients' },
+    { label: 'Why We’re Different', to: '/about#different', desc: 'Four things you can check' },
+    { label: 'Case Studies', to: '/case-studies', desc: 'Real projects and their status' },
     { label: 'AI Studio', to: '/ai-studio', desc: 'AI content, videos, social & email on autopilot' },
   ],
 }
 
 export const technologyMega = {
   title: 'AI Technology',
-  tagline: 'The Technology Behind Every Automation',
+  tagline: 'The AI agents behind our software',
   cta: { label: 'Explore Technology', to: '/technology' },
-  stat: { value: '300+', label: 'tools we connect with' },
+  stat: { value: '8', label: 'AI agent types explained' },
   items: [
     { label: 'Sales Agent', to: '/technology/sales-agent', desc: 'Lead Qualification & Follow-Up' },
     { label: 'Support Agent', to: '/technology/support-agent', desc: 'Ticket Resolution & Escalation' },
@@ -124,7 +124,7 @@ export const solutionsMega = {
   title: 'AI Solutions',
   tagline: 'End-to-end automation for every business function',
   cta: { label: 'All Solutions', to: '/solutions' },
-  stat: { value: '400+', label: 'automations deployed' },
+  stat: { value: '10', label: 'solutions to explore' },
   items: [
     { label: 'Sales Automation', to: '/solutions/sales-automation', desc: 'AI-powered lead scoring, follow-ups & CRM sync' },
     { label: 'Marketing Automation', to: '/solutions/marketing-automation', desc: 'Multi-channel campaigns on autopilot' },
@@ -133,7 +133,7 @@ export const solutionsMega = {
     { label: 'Supply Chain', to: '/solutions/supply-chain', desc: 'Real-time tracking, alerts & procurement AI' },
     { label: 'Finance & Accounts', to: '/solutions/finance-accounts', desc: 'Auto-reconciliation, invoicing & GST filing' },
     { label: 'AI Voice & Chat', to: '/solutions/ai-voice-chat', desc: '24/7 voice agents & WhatsApp bots' },
-    { label: 'Manufacturing', to: '/solutions/manufacturing', desc: 'Predictive maintenance & quality inspection' },
+    { label: 'Manufacturing', to: '/solutions/manufacturing', desc: 'Production entry, quality checks and maintenance' },
     { label: 'Hospital Management', to: '/solutions/hospital-management', desc: 'End-to-end HMS automation for modern hospitals' },
     { label: 'AI Studio', to: '/ai-studio', desc: 'AI content, videos, social & email on autopilot' },
   ],
@@ -141,24 +141,24 @@ export const solutionsMega = {
 
 export const industriesMega = {
   title: 'Industries We Serve',
-  tagline: 'Deep domain expertise across 15+ sectors',
+  tagline: 'Software and AI agents for seven industries',
   cta: { label: 'All Industries', to: '/industries' },
-  stat: { value: '15+', label: 'industries covered' },
+  stat: { value: '7', label: 'industry pages to explore' },
   items: [
     { label: 'Healthcare', to: '/industries/healthcare', desc: 'Appointment bots, patient follow-up & billing AI' },
     { label: 'Education', to: '/industries/education', desc: 'Admissions automation & student engagement' },
     { label: 'Hospitality', to: '/industries/hospitality', desc: 'Booking management & guest experience AI' },
     { label: 'Real Estate', to: '/industries/real-estate', desc: 'Lead nurturing & property recommendation AI' },
     { label: 'Retail & E-commerce', to: '/industries/retail-ecommerce', desc: 'Personalisation, returns & inventory automation' },
-    { label: 'Manufacturing', to: '/industries/manufacturing', desc: 'Shop-floor AI, defect detection & OEE tracking' },
+    { label: 'Manufacturing', to: '/industries/manufacturing', desc: 'Enquiries, dealers, quotations and service' },
     { label: 'Logistics', to: '/industries/logistics', desc: 'Route optimisation & delivery status automation' },
   ],
 }
 
 export const footer = {
-  partnersCaption: 'Powered by the world’s most powerful AI platforms',
+  partnersCaption: 'AI platforms and business tools our software can work with',
   partners: ['OpenAI', 'Google Cloud', 'AWS', 'Meta AI', 'Twilio', 'Razorpay', 'n8n', 'Make', 'Anthropic', 'WhatsApp', 'HubSpot', 'LangChain'],
-  brandBlurb: 'End-to-end AI automation partner for growing businesses — AI agents for sales, marketing, HR, operations, finance and support.',
+  brandBlurb: 'AGENTiX is a software and AI company in Dwarka, New Delhi. We build WhatsApp CRM, AI agents and custom software for businesses across India.',
   socials: [...SOCIALS.map((x) => ({ label: x.name, href: x.href })), { label: 'WhatsApp', href: whatsappLink('') }],
   cols: [
     { title: 'Software', links: [
@@ -202,8 +202,8 @@ export const footer = {
     whatsappDisplay: contactInfo.whatsappDisplay, whatsappHref: whatsappLink('Hi AGENTiX, I would like to know about your software services.'),
     hours: contactInfo.hours, mapUrl: contactInfo.mapUrl,
   },
-  copyright: 'AGENTiX. All rights reserved. Powering India’s Automation Revolution.',
-  entity: 'A product of SANTURE AI PRIVATE LIMITED',
+  copyright: 'AGENTiX. All rights reserved.',
+  entity: 'AGENTiX is the brand of Santure AI Private Limited',
   legal: [
     { label: 'Privacy Policy', to: '/privacy' },
     { label: 'Terms of Service', to: '/terms' },
