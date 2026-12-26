@@ -29,7 +29,7 @@ export default function Work() {
         {work.items.map((w) => (
           <li key={w.slug} className={cn('shrink-0 snap-start lg:w-auto', w.slug === 'gym-crm' ? 'w-[56%] sm:w-[34%]' : 'w-[84%] sm:w-[62%]')}>
             <Link to={`/case-studies/${w.slug}`} className={cn('group block rounded-card', FOCUS)}>
-              <ScreenFrame name={w.shot} alt={w.alt} className="!mx-0" />
+              <ScreenFrame name={w.shot} alt={w.alt} defer className="!mx-0" />
               <div className="mt-5 lg:min-h-[8.5rem]">
                 <Status>{w.status}</Status>
                 <h3 className="mt-1 text-h4 decoration-accent decoration-2 underline-offset-4 group-hover:underline md:text-h3">{w.name}</h3>

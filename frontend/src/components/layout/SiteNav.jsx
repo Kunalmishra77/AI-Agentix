@@ -200,7 +200,7 @@ function MenuPanel({ group, open, onNavigate }) {
         {shot && (
           <a href={productApp.href} rel="noopener" className={cn('group hidden self-start rounded-card xl:block', FOCUS)}>
             <div className="aspect-[16/10] w-full overflow-hidden rounded-card border border-line bg-white">
-              <Screen name={screenName(shot.src)} alt={shot.alt} still bare />
+              <Screen name={screenName(shot.src)} alt={shot.alt} still bare defer />
             </div>
             <span className="mt-3 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-base font-semibold text-heading group-hover:text-accent-strong">{productApp.label} <ArrowUpRight className="h-4 w-4" aria-hidden /></span>
