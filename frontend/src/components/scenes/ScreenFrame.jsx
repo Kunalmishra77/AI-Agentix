@@ -15,12 +15,12 @@ const SIZES = {
 
 /** Frame for a real screenshot. `name` is the file name in public/images/work without .webp; or pass src, width and height.
     Never grows past the picture's own width, so it stays sharp. */
-export default function ScreenFrame({ name, src = `/images/work/${name}.webp`, alt, width, height, kind, caption, tone = 'light', eager = false, className }) {
+export default function ScreenFrame({ name, src = `/images/work/${name}.webp`, alt, width, height, kind, caption, tone = 'light', eager = false, defer, className }) {
   const [w, h] = width && height ? [width, height] : SIZES[name] || [800, 578]
   const k = kind || (h > w ? 'phone' : 'browser')
   const tn = useTone(tone)
   // A redrawn screen replaces the screenshot wherever one exists for this name.
-  if (hasScreen(name)) return <Screen name={name} alt={alt} caption={caption} className={clsx('sc-live', className)} />
+  if (hasScreen(name)) return <Screen name={name} alt={alt} caption={caption} defer={defer} className={clsx('sc-live', className)} />
   return (
     <figure className={clsx('sc-frame', className)} data-tone={tn} data-k={k} style={{ maxWidth: w }}>
       <div className="sc-shell">
