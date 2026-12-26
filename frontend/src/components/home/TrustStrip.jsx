@@ -7,7 +7,7 @@ import { leadership } from '../../data/leadership'
 export default function TrustStrip() {
   const { projects } = trust
   return (
-    <Section className="py-12 md:py-20">
+    <Section className="py-12 md:py-20 2xl:py-20">
       <h2 className="text-h2">{trust.heading}</h2>
       <ul className="mt-7 grid gap-5 sm:grid-cols-3 sm:gap-8">
         {leadership.members.map((m) => (

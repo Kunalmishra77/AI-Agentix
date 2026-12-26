@@ -10,7 +10,7 @@ const TONES = {
 
 export default function Section({ id, tone = 'white', className = '', containerClassName = '', children, full = false }) {
   return (
-    <section id={id} data-tone={tone === 'dark' || tone === 'night' ? 'dark' : 'light'} className={cn('py-16 md:py-24 2xl:py-32', TONES[tone], className)}>
+    <section id={id} data-tone={tone === 'dark' || tone === 'night' ? 'dark' : 'light'} data-bg={tone} className={cn('py-16 md:py-24 2xl:py-32', TONES[tone], className)}>
       {full ? children : <div className={cn('container-x', containerClassName)}>{children}</div>}
     </section>
   )

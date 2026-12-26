@@ -102,3 +102,7 @@ body.agx-lp .lw-widget { display: none !important; }
 @media (max-width: 1023px) {
   .lw-widget { bottom: calc(var(--lw-bottom, 20px) + var(--agx-sticky-h, 0px) + env(safe-area-inset-bottom)) !important; }
 }
+
+/* Two sections with the same background read as one surface: keep only the upper one's padding, or the two stack into a large blank band. */
+section[data-bg='white'] + section[data-bg='white'],
+section[data-bg='alt'] + section[data-bg='alt'] { padding-top: 0; scroll-margin-top: 7rem; }
