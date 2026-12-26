@@ -1,10 +1,21 @@
 import { Crop } from './WorkCover'
 import { cn } from '../../lib/cn'
+import Screen from '../screens/Screen'
+import { hasScreen, screenName } from '../screens/name'
 
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
 /** A real screen at reading size. On a phone it shows the main part of the screen; a tap opens the whole picture. */
 export default function WorkShot({ image, crop, sizes, eager, dark, className }) {
+  const live = screenName(image.src)
+  if (hasScreen(live)) {
+    return (
+      <div className={className}>
+        <Screen name={live} alt={image.alt} />
+        <p className={cn('mt-3 text-caption', image.phone && 'text-center', dark ? 'text-white/65' : 'text-body')}>{image.caption}</p>
+      </div>
+    )
+  }
   if (image.phone) {
     return (
       <figure className={className}>

@@ -1,5 +1,7 @@
 import { clsx } from 'clsx'
 import { useTone } from './core'
+import Screen from '../screens/Screen'
+import { hasScreen } from '../screens/name'
 
 // Natural sizes of public/images/work/*.webp. The gym-crm-* shots already contain their phone body.
 const SIZES = {
@@ -16,8 +18,11 @@ const SIZES = {
 export default function ScreenFrame({ name, src = `/images/work/${name}.webp`, alt, width, height, kind, caption, tone = 'light', eager = false, className }) {
   const [w, h] = width && height ? [width, height] : SIZES[name] || [800, 578]
   const k = kind || (h > w ? 'phone' : 'browser')
+  const tn = useTone(tone)
+  // A redrawn screen replaces the screenshot wherever one exists for this name.
+  if (hasScreen(name)) return <Screen name={name} alt={alt} caption={caption} className={clsx('sc-live', className)} />
   return (
-    <figure className={clsx('sc-frame', className)} data-tone={useTone(tone)} data-k={k} style={{ maxWidth: w }}>
+    <figure className={clsx('sc-frame', className)} data-tone={tn} data-k={k} style={{ maxWidth: w }}>
       <div className="sc-shell">
         {k === 'browser' && <div className="sc-tab" aria-hidden="true"><i /><i /><i /></div>}
         <img src={src} alt={alt} width={w} height={h} loading={eager ? 'eager' : 'lazy'} decoding="async" />

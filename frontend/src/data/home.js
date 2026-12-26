@@ -60,7 +60,7 @@ export const products = {
 
 // Real projects from the AGENTiX portfolio. Slugs match the /case-studies/<slug> pages.
 export const work = {
-  heading: 'Real projects, real screens',
+  heading: 'Real projects, screen by screen',
   note: 'The data shown is demo data. Client names stay private.',
   items: [
     { slug: 'gym-crm', name: 'Gym CRM', status: 'Live', shot: 'gym-crm-today',

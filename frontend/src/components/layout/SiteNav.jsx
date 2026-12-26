@@ -1,3 +1,5 @@
+import Screen from '../screens/Screen'
+import { screenName } from '../screens/name'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, m as motion } from 'framer-motion'
@@ -197,7 +199,9 @@ function MenuPanel({ group, open, onNavigate }) {
 
         {shot && (
           <a href={productApp.href} rel="noopener" className={cn('group hidden self-start rounded-card xl:block', FOCUS)}>
-            <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-card border border-line object-cover object-left-top" />
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-card border border-line bg-white">
+              <Screen name={screenName(shot.src)} alt={shot.alt} still bare />
+            </div>
             <span className="mt-3 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-base font-semibold text-heading group-hover:text-accent-strong">{productApp.label} <ArrowUpRight className="h-4 w-4" aria-hidden /></span>
               <span className="text-caption text-body-soft">Sample data</span>

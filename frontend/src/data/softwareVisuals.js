@@ -165,7 +165,7 @@ export const SOFTWARE_VISUALS = {
       },
       {
         layout: 'side', span: 8, flip: true, title: 'You choose the word',
-        text: 'Pick a post or Reel, set the keyword, and write the reply once. This is the real rule screen in SocialFlow, with demo data.',
+        text: 'Pick a post or Reel, set the keyword, and write the reply once. This is the rule screen from SocialFlow, redrawn here with demo data.',
         scene: { k: 'screen', name: 'socialflow-comment-dm', alt: 'SocialFlow comment-to-DM rule for a post that asks people to comment PRICE', caption: 'SocialFlow, demo data' },
       },
     ],

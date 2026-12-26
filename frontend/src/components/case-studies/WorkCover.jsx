@@ -1,4 +1,6 @@
 import { cn } from '../../lib/cn'
+import Screen from '../screens/Screen'
+import { hasScreen, screenName } from '../screens/name'
 
 const FULL = { x: 0, y: 0, z: 1 }
 
@@ -21,10 +23,12 @@ export function Crop({ image, crop = FULL, sizes, eager, className, alt = '' }) 
 function Phones({ images, eager }) {
   return (
     <div className="absolute inset-0 mx-auto max-w-[34rem]">
-      {images.map((im, i) => (
-        <img key={im.src} src={im.src} width={im.width} height={im.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async"
-          className={cn('absolute h-auto w-[52%] rounded-[9%/5%] shadow-float', i ? 'left-[46%] top-[20%]' : 'left-[7%] top-[8%] z-10')} />
-      ))}
+      {images.map((im, i) => {
+        const at = cn('absolute w-[52%]', i ? 'left-[46%] top-[20%]' : 'left-[7%] top-[8%] z-10')
+        return hasScreen(screenName(im.src))
+          ? <Screen key={im.src} name={screenName(im.src)} still bare className={cn(at, '!m-0')} />
+          : <img key={im.src} src={im.src} width={im.width} height={im.height} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" className={cn(at, 'h-auto rounded-[9%/5%] shadow-float')} />
+      })}
     </div>
   )
 }
@@ -49,7 +53,12 @@ export default function WorkCover({ project, size = 'sm', zoom = 1, sizes, eager
     <div className={cn('relative overflow-hidden rounded-card', className)} style={{ backgroundColor: project.mat }} aria-hidden>
       {!first && <Words words={project.words} at={project.at} small={!lg} />}
       {first?.phone && <Phones images={project.images} eager={eager} />}
-      {first && !first.phone && (
+      {first && !first.phone && hasScreen(screenName(first.src)) && (
+        <div className={cn('absolute bottom-0 right-0 overflow-hidden rounded-tl-[10px] bg-white shadow-float transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:-translate-y-1.5', lg ? 'left-[6%] top-[9%]' : 'left-[9%] top-[11%]')}>
+          <Screen name={screenName(first.src)} still bare />
+        </div>
+      )}
+      {first && !first.phone && !hasScreen(screenName(first.src)) && (
         <Crop image={first} sizes={sizes} eager={eager} crop={lg ? { ...FULL, z: zoom } : project.crop}
           className={cn('absolute bottom-0 right-0 rounded-tl-[10px] bg-white shadow-float transition-transform duration-500 ease-out group-hover:-translate-x-1.5 group-hover:-translate-y-1.5', lg ? 'left-[6%] top-[9%]' : 'left-[9%] top-[11%]')} />
       )}

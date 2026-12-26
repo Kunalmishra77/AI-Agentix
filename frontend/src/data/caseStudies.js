@@ -34,7 +34,7 @@ export const meta = {
 
 export const hero = {
   heading: 'Case studies: software AGENTiX has built',
-  body: 'CRMs, AI agents, booking systems, hospital software and websites, shown on their own screens. Client names stay private, and we do not publish result figures.',
+  body: 'CRMs, AI agents, booking systems, hospital software and websites, with their screens redrawn from the product using demo data. Client names stay private, and we do not publish result figures.',
   status: 'Live means deployed. In development means we are still building it. Prototype means a working demonstration, not a system in daily use.',
 }
 
