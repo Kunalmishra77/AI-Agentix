@@ -7,7 +7,7 @@ import { analyticsEnabled, getConsent, setConsent, CONSENT_EVENT } from '../../l
  * Shown when localStorage.agx_consent is empty, or when reopened from the footer ("Cookie settings")
  * via the window event CONSENT_EVENT. "Reject" is as easy as "Accept all".
  *
- * Layout: never an overlay. On phones it takes the place of the bottom bar (it covers it, so the page
+ * Layout: never an overlay, and short: small type and tight spacing on phones. On phones it takes the place of the bottom bar (it covers it, so the page
  * loses no more height than needed); from 768px it is one slim strip along the bottom edge. While it
  * is open body.agx-consent-open hides the contact dock and holds back the lead form.
  */
@@ -56,11 +56,11 @@ export default function CookieConsent() {
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       className="fixed inset-x-0 bottom-0 z-[90] max-h-[60vh] overflow-y-auto border-t border-line bg-white"
     >
-      <div className="container-x flex flex-col gap-3 py-3 md:flex-row md:items-center md:gap-8">
+      <div className="container-x flex flex-col gap-2 py-2 md:flex-row md:items-center md:gap-8 md:py-3">
         <div className="min-w-0 flex-1">
-          <p className="text-[13px] leading-snug text-body">
+          <p className="text-[12px] leading-[1.4] text-body md:text-[13px]">
             <strong className="font-semibold text-heading">Your privacy choices.</strong>{' '}
-            We use necessary storage to run this website. With your permission, we also use analytics cookies to understand how the site is used, and advertising cookies to measure our ads (Google). You can change your choice any time from &ldquo;Cookie settings&rdquo;. See our{' '}
+            We use necessary storage to run this website. With your permission, we also use analytics cookies to understand site use and advertising cookies (Google) to measure our ads. Change this any time in &ldquo;Cookie settings&rdquo;. See our{' '}
             <Link to="/privacy" className="font-semibold text-accent-strong underline underline-offset-2">Privacy Policy</Link>.
           </p>
           {custom && (

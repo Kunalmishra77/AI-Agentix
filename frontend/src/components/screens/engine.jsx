@@ -8,37 +8,38 @@
  *   'app' = sidebar + header + body. 'page' = header-less full body (a website). 'phone' = phone frame, body only.
  *
  * SIZES: never use px, rem or em. 1 design unit is var(--u); write u(13) in style, or calc(var(--u)*13) in CSS.
- *   app/page: design width 760 (ratio 760x540) from 560px of real width; below that 390 (ratio 390x500), sidebar hidden.
- *   phone:    design width 360 (ratio 360x720).
+ *   app/page: design width 760 (ratio 760x540) from 560px of real width; below that 390 (ratio 390x500), sidebar hidden;
+ *             below 420px (phones) 340 (ratio 340x470), so type stays readable.
+ *   phone:    design width 360 (ratio 360x720); below 300px of real width 300 (ratio 300x620).
  *   Body text 12-13 units, labels never under 10.5. Nothing may spill out: the body clips.
- *   For narrow layout use classes ls-wide (hidden when narrow), ls-narrow (shown only when narrow), ls-cols (columns that stack).
+ *   For narrow layout use classes ls-wide (hidden when narrow), ls-narrow (shown only when narrow), ls-cols (columns that stack),
+ *   ls-roomy (also hidden at the phone sizes: fewer, bigger things).
  */
 import { useEffect, useRef, useState } from 'react'
 import { clsx } from 'clsx'
 
 export const u = (n) => `calc(var(--u) * ${n})`
 
-/** Step clock: starts from 0 when the screen scrolls into view, pauses off screen, loops, holds the last step longer. */
-export function useSteps(count, ms = 1100, hold = 3200, still = false) {
+/** Step clock. The finished picture is what a visitor meets while scrolling; after a short look it replays only the
+    last part, from a mostly filled step (`from`), so a screen is never blank. Pauses off screen, loops. */
+export function useSteps(count, ms = 1100, hold = 3200, still = false, from = Math.ceil((count - 1) * 0.6)) {
   const ref = useRef(null)
   const [step, setStep] = useState(count - 1)
   const [seen, setSeen] = useState(false)
-  const started = useRef(false)
   useEffect(() => {
     const el = ref.current
     if (!el || still || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const io = new IntersectionObserver(([e]) => {
       setSeen(e.isIntersecting)
-      if (e.isIntersecting && !started.current) { started.current = true; setStep(0) }
     }, { threshold: 0.25 })
     io.observe(el)
     return () => io.disconnect()
   }, [count, still])
   useEffect(() => {
     if (!seen) return undefined
-    const t = setTimeout(() => setStep((s) => (s + 1) % count), step === count - 1 ? hold : ms)
+    const t = setTimeout(() => setStep((s) => (s >= count - 1 ? from : s + 1)), step === count - 1 ? hold : ms)
     return () => clearTimeout(t)
-  }, [seen, step, count, ms, hold])
+  }, [seen, step, count, ms, hold, from])
   return [ref, step]
 }
 

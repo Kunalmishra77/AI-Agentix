@@ -154,10 +154,10 @@ function Work() {
     <Section id="results" tone="alt" className="overflow-hidden">
       <SectionHeading heading={work.heading} sub={work.sub} />
       {/* phone: swipe row, the next screen always peeks in; from lg: the phone stands between two desktops */}
-      <ul tabIndex={0} aria-label="Projects" className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 items-end gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,250px)_minmax(0,1fr)] lg:gap-12 lg:overflow-visible lg:px-0 lg:pb-0 3xl:grid-cols-[minmax(0,1fr)_minmax(0,320px)_minmax(0,1fr)]">
+      <ul tabIndex={0} aria-label="Projects" className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 items-start gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:mt-12 lg:grid lg:items-end lg:grid-cols-[minmax(0,1fr)_minmax(0,250px)_minmax(0,1fr)] lg:gap-12 lg:overflow-visible lg:px-0 lg:pb-0 3xl:grid-cols-[minmax(0,1fr)_minmax(0,320px)_minmax(0,1fr)]">
         {work.items.map((w) => (
-          <li key={w.shot} className={cn('shrink-0 snap-start lg:w-auto', w.shot === 'gym-crm-today' ? 'w-[42vw] max-w-[230px] lg:max-w-none' : 'w-[80vw] max-w-[460px] lg:max-w-none')}>
-            <ScreenFrame name={w.shot} alt={w.alt} />
+          <li key={w.shot} className={cn('shrink-0 snap-start lg:w-auto', w.shot === 'gym-crm-today' ? 'w-[calc(100vw-48px)] max-w-[340px] lg:max-w-none' : 'w-[calc(100vw-48px)] max-w-[460px] lg:max-w-none')}>
+            <ScreenFrame name={w.shot} alt={w.alt} className={w.shot === 'gym-crm-today' ? '!max-w-[272px] lg:!max-w-[320px]' : undefined} />
             <h3 className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 text-h4">{w.name} <span className="font-body text-caption font-semibold text-body">{w.status}</span></h3>
             <p className="mt-1 min-h-[3em] text-caption">{w.text}</p>
           </li>

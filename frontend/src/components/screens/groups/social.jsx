@@ -20,7 +20,7 @@ function CommentToDm({ step }) {
         <div className="ls-grow ls-wide" style={{ display: 'grid', placeItems: 'center', borderRadius: u(9), background: 'linear-gradient(150deg,#F58529,#DD2A7B 55%,#8134AF)', color: '#fff', textAlign: 'center', fontWeight: 700, fontSize: u(22), lineHeight: 1.3 }}>
           <span><HeartPulse style={{ width: u(30), height: u(30), margin: '0 auto', opacity: 0.85 }} />Glow Serum<br />comment PRICE</span>
         </div>
-        <p className="ls-small">Our bestselling Glow Serum is back. Comment PRICE and we will DM you the offer.</p>
+        <p className="ls-small ls-roomy">Our bestselling Glow Serum is back. Comment PRICE and we will DM you the offer.</p>
         <Appear step={step} at={2}>
           <p className="ls-small"><b>aisha.k</b> PRICE</p>
           <Appear step={step} at={3}><p className="ls-small ls-muted" style={{ paddingLeft: u(14) }}><b>glowlab.demo</b> Sent you a DM with the price.</p></Appear>
@@ -61,7 +61,7 @@ function UnifiedInbox({ step }) {
   const typing = step === 1 || step === 2
   return (
     <>
-      <p className="ls-small ls-muted">Instagram, Facebook and Telegram DMs in one place. AI replies cite the knowledge-base document they used.</p>
+      <p className="ls-small ls-muted ls-roomy">Instagram, Facebook and Telegram DMs in one place. AI replies cite the knowledge-base document they used.</p>
       <div className="ls-grow" style={{ display: 'flex', overflow: 'hidden', border: '1px solid #E9E7E2', borderRadius: u(10), background: '#fff' }}>
         <div className="ls-wide" style={{ width: u(206), flex: 'none', display: 'flex', flexDirection: 'column', borderRight: '1px solid #E9E7E2' }}>
           {chats.map(([name, last, channel], i) => (
@@ -80,7 +80,7 @@ function UnifiedInbox({ step }) {
             <Avatar name="A" color="rgb(255 255 255 / .28)" size={30} />
             <div><p style={{ fontWeight: 700 }}>Aarav Sharma</p><p className="ls-small">Instagram</p></div>
           </div>
-          <div className="ls-col ls-grow" style={{ justifyContent: 'flex-end', padding: u(12), background: '#FAFAFA' }}>
+          <div className="ls-col ls-grow" style={{ justifyContent: 'flex-end', padding: u(12), background: '#FAFAFA', minHeight: 0, overflow: 'hidden' }}>
             {step < 3 && <p className="ls-small ls-muted" style={{ margin: 'auto' }}>Today</p>}
             {step >= 3 && <Bubble side="out" time="11:02">What is the price of the combo?</Bubble>}
             {step === 4 && <Dots />}
@@ -97,12 +97,12 @@ function UnifiedInbox({ step }) {
       </div>
       <div className="ls-row">
         <Field className="ls-grow" focus={typing}>
-          {typing ? <Typed step={step} at={1} text="What is the price of the combo?" speed={32} /> : <span className="ls-muted">Reply as the AI agent, or type a customer question…</span>}
+          {typing ? <Typed step={step} at={1} text="What is the price of the combo?" speed={32} /> : <span className="ls-muted">Type a customer question…</span>}
         </Field>
         <Btn press={step === 2}>Send</Btn>
       </div>
       <div className="ls-row" style={{ flexWrap: 'wrap', gap: u(6) }}>
-        {['How much is the Glow Combo?', 'Do you ship to Pune?', 'What is your return policy?'].map((q) => <Btn key={q} kind="ghost">{q}</Btn>)}
+        {['How much is the Glow Combo?', 'Do you ship to Pune?', 'What is your return policy?'].map((q, i) => <Btn key={q} kind="ghost" className={i ? 'ls-roomy' : undefined}>{q}</Btn>)}
       </div>
     </>
   )
@@ -118,9 +118,9 @@ const socialPush = {
   ],
 }
 
-/* November 2026. key = cell index from Mon 26 Oct. value = [platforms, title, step it appears] */
+/* January 2027. key = cell index from Mon 28 Dec. value = [platforms, title, step it appears] */
 const posts = {
-  0: [['YT'], 'Diwali sale', 0],
+  0: [['YT'], 'New Year sale', 0],
   7: [['X', 'IG', 'TH'], 'Unboxing', 1],
   8: [['PI'], 'Care tips', 1],
   9: [['X', 'IG'], 'Poll', 2],
@@ -131,7 +131,7 @@ const posts = {
   28: [['PI', 'YT', 'FB'], 'Team', 5],
 }
 const dragged = [['X', 'IG'], 'Product']
-const days = [26, 27, 28, 29, 30, 31, ...Array.from({ length: 30 }, (_, i) => i + 1), 1, 2, 3, 4, 5, 6]
+const days = [28, 29, 30, 31, ...Array.from({ length: 31 }, (_, i) => i + 1), 1, 2, 3, 4, 5, 6, 7]
 
 function PostChip({ post: [platforms, title], color = '#14796E', className, style }) {
   return (
@@ -143,7 +143,7 @@ function PostChip({ post: [platforms, title], color = '#14796E', className, styl
   )
 }
 
-/* 0-5 posts fill the month, 6 a post is picked up on the 19th, 7 it is held over the 20th, 8 dropped there */
+/* 0-5 posts fill the month, 6 a post is picked up on the 21st, 7 it is held over the 22nd, 8 dropped there */
 function PublishCalendar({ step }) {
   const round = { display: 'grid', placeItems: 'center', width: u(26), height: u(26), borderRadius: u(99), border: '1px solid #DDDAD3', background: '#fff' }
   const at = step >= 8 ? 25 : 24
@@ -152,15 +152,15 @@ function PublishCalendar({ step }) {
       <div className="ls-row ls-between">
         <span style={round}>‹</span>
         <div className="ls-row">
-          <strong style={{ fontSize: u(16) }}>November 2026</strong>
-          {step === 8 && <Chip kind="ok" className="ls-pop">Moved to 20 Nov</Chip>}
+          <strong style={{ fontSize: u(16) }}>January 2027</strong>
+          {step === 8 && <Chip kind="ok" className="ls-pop">Moved to 22 Jan</Chip>}
         </div>
         <span style={round}>›</span>
       </div>
       <div className="ls-grow" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gridTemplateRows: `${u(24)} repeat(6, minmax(0, 1fr))`, gap: 1, background: '#E4E2DC', border: '1px solid #E4E2DC', borderRadius: u(9), overflow: 'hidden' }}>
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <b key={d} className="ls-muted" style={{ display: 'grid', placeItems: 'center', background: '#F1EFEA', fontSize: u(10.5), textTransform: 'uppercase' }}>{d}</b>)}
         {days.map((day, i) => {
-          const outside = i < 6 || i > 35
+          const outside = i < 4 || i > 34
           const target = i === 25 && (step === 6 || step === 7)
           return (
             <div key={i} style={{ position: 'relative', minWidth: 0, padding: u(3), background: target ? '#DDF1FB' : outside ? '#F7F5F1' : '#fff', boxShadow: target ? 'inset 0 0 0 2px var(--ls-accent)' : 'none' }}>
@@ -321,7 +321,7 @@ function CallsChart({ step }) {
             {perDay.map((v, i) => <i key={i} style={{ position: 'absolute', left: `${px(i)}%`, top: `${100 - v}%`, width: u(7), height: u(7), margin: `${u(-3.5)} 0 0 ${u(-3.5)}`, borderRadius: u(99), background: '#4F46E5', border: '1px solid #fff' }} />)}
           </div>
         </div>
-        {[14, 16, 18, 20, 22, 24, 26].map((d, i) => <span key={d} className="ls-muted" style={{ position: 'absolute', top: '100%', left: `${px(i * 2)}%`, marginTop: u(4), transform: 'translateX(-50%)', fontSize: u(10.5), whiteSpace: 'nowrap' }}>{d}<span className="ls-wide"> Oct</span></span>)}
+        {[27, 29, 31, 2, 4, 6, 8].map((d, i) => <span key={d} className="ls-muted" style={{ position: 'absolute', top: '100%', left: `${px(i * 2)}%`, marginTop: u(4), transform: 'translateX(-50%)', fontSize: u(10.5), whiteSpace: 'nowrap' }}>{d}<span className="ls-wide"> {i < 3 ? 'Dec' : 'Jan'}</span></span>)}
       </div>
     </div>
   )
@@ -352,7 +352,7 @@ function VoiceDashboard({ step }) {
         ))}
       </div>
       <CallsChart step={step} />
-      <div style={{ display: 'flex', gap: u(10), height: u(132), flex: 'none' }}>
+      <div className="ls-roomy" style={{ display: 'flex', gap: u(10), height: u(132), flex: 'none' }}>
         <div className="ls-card ls-grow ls-wide">
           <p className="ls-h">Call outcomes</p>
           <Appear step={step} at={3}>
@@ -406,12 +406,12 @@ const calls = [
   },
 ]
 
-function CallCard({ step, call: { name, phone, topic, end, lines, mood } }) {
+function CallCard({ step, className, call: { name, phone, topic, end, lines, mood } }) {
   const t = end - (6 - step) * 4
   const [[sentimentKind, sentiment], [scoreKind, score]] = mood(step)
   const speaking = lines.filter(([at]) => at <= step).at(-1)[1] === 'Aria'
   return (
-    <div className="ls-card" style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, padding: 0, overflow: 'hidden' }}>
+    <div className={className ? `ls-card ${className}` : 'ls-card'} style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minHeight: 0, padding: 0, overflow: 'hidden' }}>
       <div className="ls-row" style={{ padding: `${u(8)} ${u(10)}`, borderBottom: '1px solid #EBEAE6' }}>
         <i style={{ flex: 'none', width: u(9), height: u(9), borderRadius: u(99), background: '#DC3626', opacity: step % 2 ? 0.35 : 1, transition: 'opacity .5s' }} />
         <div className="ls-grow">
@@ -441,7 +441,7 @@ function CallCard({ step, call: { name, phone, topic, end, lines, mood } }) {
 function LiveCalls({ step }) {
   return (
     <div className="ls-cols ls-grow">
-      {calls.map((call) => <CallCard key={call.name} step={step} call={call} />)}
+      {calls.map((call, i) => <CallCard key={call.name} step={step} call={call} className={i ? 'ls-roomy' : undefined} />)}
     </div>
   )
 }

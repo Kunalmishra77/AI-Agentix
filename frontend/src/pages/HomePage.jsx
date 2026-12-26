@@ -6,6 +6,7 @@ import SiteFooter from '../components/layout/SiteFooter'
 import '../components/home/home.css'
 import Hero from '../components/home/Hero'
 import EnquiryStory from '../components/home/EnquiryStory'
+import TrustStrip from '../components/home/TrustStrip'
 import Products from '../components/home/Products'
 import Work from '../components/home/Work'
 import Industries from '../components/home/Industries'
@@ -21,6 +22,7 @@ export default function HomePage() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <EnquiryStory />
+        <TrustStrip />
         <Products />
         <Work />
         <Industries />

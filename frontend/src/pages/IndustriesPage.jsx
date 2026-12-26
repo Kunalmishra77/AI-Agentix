@@ -8,7 +8,8 @@ import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 import Section from '../components/common/Section'
 import IndustryCta from '../components/industry-detail/IndustryCta'
 import { INDUSTRY_SCENES } from '../components/industry-detail/industryScenes'
-import { meta, hero, items, cta } from '../data/industries'
+import { meta, hero, items, cta, projectsLabel, visit } from '../data/industries'
+import { caseItems } from '../components/seo-pages/caseItems'
 import { cn } from '../lib/cn'
 
 /** "I run a ..." : the visitor finishes the sentence and the picture becomes their working day. */
@@ -50,6 +51,19 @@ function Hero() {
   )
 }
 
+function Projects({ slug }) {
+  const list = caseItems('industries', slug)
+  if (!list.length) return null
+  return (
+    <details className="group pb-2">
+      <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center rounded text-base font-medium text-heading underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">{projectsLabel} ({list.length})</summary>
+      <ul className="pb-2">
+        {list.map((p) => <li key={p.to}><Link to={p.to} className="inline-flex min-h-[44px] items-center rounded text-base text-body underline-offset-4 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:min-h-[36px]">{p.label}</Link></li>)}
+      </ul>
+    </details>
+  )
+}
+
 export default function IndustriesPage() {
   return (
     <>
@@ -64,14 +78,16 @@ export default function IndustriesPage() {
             <div className="lg:col-span-5">
               <h2 className="text-h2">Industries we serve</h2>
               <p className="mt-4 text-copy text-body">{hero.sub}</p>
+              <p className="mt-4 text-copy text-body">{visit}</p>
             </div>
             <ul className="border-t border-line lg:col-span-7">
               {items.map((x) => (
-                <li key={x.slug}>
-                  <Link to={`/industries/${x.slug}`} className="group grid gap-x-8 gap-y-0.5 border-b border-line py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline">
+                <li key={x.slug} className="border-b border-line">
+                  <Link to={`/industries/${x.slug}`} className="group grid gap-x-8 gap-y-0.5 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:items-baseline">
                     <h3 className="text-h3 transition-colors group-hover:text-accent">{x.name}</h3>
                     <span className="text-copy text-body">{x.desc}</span>
                   </Link>
+                  <Projects slug={x.slug} />
                 </li>
               ))}
             </ul>

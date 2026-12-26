@@ -7,6 +7,8 @@
  * prerendered route copy it). It lives in its own file, not inline, so the
  * Content-Security-Policy can keep forbidding inline scripts.
  *
+ * The gtm.js download waits for page load / first interaction (see the end of this file).
+ *
  * Order matters (DPDP Act and Google Consent Mode v2):
  *   1. consent defaults: everything denied, unless this visitor has already accepted
  *      cookies (choice saved by the cookie banner in localStorage 'agx_consent')
@@ -42,10 +44,29 @@
   w.agxConsentDefaultSet = true;
 
   w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-  for (var i = 0; i < CONTAINERS.length; i++) {
-    var s = d.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + CONTAINERS[i];
-    d.head.appendChild(s);
+
+  // The container itself is fetched once the page has loaded (or at the first touch, key, scroll or
+  // click, or after 4 s), so it does not compete with the first paint. Events pushed before then wait in
+  // the dataLayer and are processed when it arrives. Visitors from an ad or campaign link get it at once,
+  // so the Ads click id is read from the landing URL before anything can change it.
+  var started = false;
+  var EVENTS = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+  function load() {
+    if (started) return;
+    started = true;
+    for (var e = 0; e < EVENTS.length; e++) w.removeEventListener(EVENTS[e], load, true);
+    for (var i = 0; i < CONTAINERS.length; i++) {
+      var s = d.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + CONTAINERS[i];
+      d.head.appendChild(s);
+    }
+  }
+  if (/[?&#](gclid|gbraid|wbraid|dclid|gad_|_gl|utm_|gtm_|fbclid|msclkid)/i.test(w.location.href) || d.readyState === 'complete') {
+    load();
+  } else {
+    for (var e = 0; e < EVENTS.length; e++) w.addEventListener(EVENTS[e], load, { capture: true, passive: true });
+    w.addEventListener('load', load);
+    w.setTimeout(load, 4000);
   }
 })(window, document);

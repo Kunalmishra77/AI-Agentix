@@ -6,7 +6,7 @@ import HeroBreadcrumb from '../components/common/HeroBreadcrumb'
 import Section from '../components/common/Section'
 import PostCard from '../components/blog/PostCard'
 import { softwareItems } from '../components/seo-pages/PageParts'
-import { blogIndex, BLOG_LIST } from '../data/blog'
+import { blogIndex, blogTerms, BLOG_LIST } from '../data/blog'
 import { SOFTWARE_LIST } from '../data/softwarePages'
 
 const [lead, ...rest] = BLOG_LIST
@@ -29,6 +29,19 @@ export default function BlogIndexPage() {
             {rest.map((p, i) => <li key={p.slug} className={i < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}><PostCard post={p} /></li>)}
           </ul>
         </div>
+        <Section className="pt-0 md:pt-0 2xl:pt-0">
+          <div className="grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:gap-10">
+            <h2 className="text-h2 text-heading lg:col-span-4">{blogTerms.heading}</h2>
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:col-span-8">
+              {blogTerms.items.map((t) => (
+                <div key={t.term}>
+                  <dt><Link to={t.to} className="inline-flex min-h-[44px] items-center rounded text-h4 text-heading underline decoration-accent/50 underline-offset-4 hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">{t.term}</Link></dt>
+                  <dd className="text-copy text-body">{t.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Section>
         <Section tone="alt">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
             <h2 className="text-h2 text-heading lg:col-span-4">Our software</h2>

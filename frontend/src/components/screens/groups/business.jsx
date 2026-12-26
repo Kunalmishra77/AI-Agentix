@@ -35,10 +35,10 @@ function Series({ data, color }) {
   )
 }
 
-/* 0 frame, 1 stats, 2 chart draws, 3 status + pipeline, 4 Oct inspected, 5 new lead arrives */
+/* 0 frame, 1 stats, 2 chart draws, 3 status + pipeline, 4 Dec inspected, 5 new lead arrives */
 function Dashboard({ step }) {
   const lead = step >= 5
-  const stats = [['Open leads', lead ? 15 : 14, lead && '+1 enquiry'], ['Orders', 18], ['Revenue (Oct)', '₹71.0 L', '▲ 8%'], ['Open tickets', 10]]
+  const stats = [['Open leads', lead ? 15 : 14, lead && '+1 enquiry'], ['Orders', 18], ['Revenue (Dec)', '₹71.0 L', '▲ 8%'], ['Open tickets', 10]]
   const orders = [['Confirmed', 5, '#8F6B3D'], ['In Production', 5, '#0C1E33'], ['Dispatched', 5, '#1F9E8F'], ['Delivered', 3, '#9AA8B5']]
   const pipe = [['New', lead ? 18 : 17], ['Contacted', 13], ['Quotation sent', 9], ['Negotiation', 6]]
   let acc = 0
@@ -47,7 +47,7 @@ function Dashboard({ step }) {
     <>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: u(8) }}>
         {stats.map(([l, v, note]) => (
-          <div key={l} className={lead && l === 'Open leads' ? 'ls-card ls-stat ls-glow' : 'ls-card ls-stat'} style={{ flex: `1 1 ${u(80)}`, padding: `${u(8)} ${u(8)}` }}>
+          <div key={l} className={`ls-card ls-stat${lead && l === 'Open leads' ? ' ls-glow' : ''}${l === 'Open tickets' ? ' ls-roomy' : ''}`} style={{ flex: `1 1 ${u(80)}`, padding: `${u(8)} ${u(8)}` }}>
             <span style={{ whiteSpace: 'nowrap' }}>{l}</span>
             <Appear step={step} at={1}><strong style={{ fontSize: u(19), whiteSpace: 'nowrap' }}>{v}</strong></Appear>
             <em style={{ minHeight: u(15) }}>{note || '\u00a0'}</em>
@@ -69,11 +69,11 @@ function Dashboard({ step }) {
             <Series data={ACTUAL} color="#8F6B3D" />
             <Series data={TARGET} color="#0C1E33" />
           </div>
-          {['Nov', 'Jan', 'Mar', 'May', 'Jul', 'Sep'].map((m, i) => (
+          {['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov'].map((m, i) => (
             <span key={m} className="ls-muted" style={{ position: 'absolute', left: `${px(i * 2)}%`, top: '100%', transform: 'translateX(-50%)', fontSize: u(10.5) }}>{m}</span>
           ))}
           <Appear step={step} at={4} style={{ position: 'absolute', right: u(4), top: u(-2) }}>
-            <div className="ls-card ls-small" style={{ padding: `${u(4)} ${u(8)}`, whiteSpace: 'nowrap', boxShadow: '0 6px 18px -8px rgb(0 0 0 / .3)' }}><b>Oct</b> · Actual ₹71.0 L · Target ₹68.0 L</div>
+            <div className="ls-card ls-small" style={{ padding: `${u(4)} ${u(8)}`, whiteSpace: 'nowrap', boxShadow: '0 6px 18px -8px rgb(0 0 0 / .3)' }}><b>Dec</b> · Actual ₹71.0 L · Target ₹68.0 L</div>
           </Appear>
         </div>
       </div>
@@ -89,7 +89,7 @@ function Dashboard({ step }) {
             </div>
           </Appear>
         </div>
-        <div className="ls-card ls-grow">
+        <div className="ls-card ls-grow ls-roomy">
           <p className="ls-h">Lead pipeline</p>
           <div className="ls-col" style={{ gap: u(4) }}>
             {pipe.map(([l, n], i) => (
@@ -116,7 +116,7 @@ function Quotation({ step }) {
   const cell = { display: 'grid', gridTemplateColumns: `1fr ${u(26)} ${u(46)} ${u(52)}`, gap: u(4), textAlign: 'right' }
   return (
     <div className="ls-cols ls-grow">
-      <div className="ls-card ls-col" style={{ alignSelf: 'flex-start', width: '100%' }}>
+      <div className="ls-card ls-col ls-roomy" style={{ alignSelf: 'flex-start', width: '100%' }}>
         <p className="ls-h ls-wide" style={{ marginBottom: 0 }}>Quotation builder</p>
         <Field className="ls-wide" label="Customer" focus={step === 1}>{step >= 1 ? 'Demo Dealer · Jaipur' : <span className="ls-muted">Select customer…</span>}</Field>
         <Field label="Product">PUR 1001 · Pure Basin Mixer</Field>
@@ -135,7 +135,7 @@ function Quotation({ step }) {
               <p className="ls-small ls-muted ls-wide">Premium bath fittings · Delhi</p>
             </div>
             <div className="ls-small" style={{ textAlign: 'right' }}>
-              <b>QUOTATION</b><p>QT-2026-130</p><p className="ls-wide">2026-10-28</p>
+              <b>QUOTATION</b><p>QT-2026-130</p><p className="ls-wide">2027-01-09</p>
               <Chip key={status[1]} kind={status[0]} className="ls-pop">{status[1]}</Chip>
             </div>
           </div>
@@ -232,11 +232,11 @@ function Assessment({ step }) {
 /* 0 open, 1 tick action, 2 upload tapped, 3 doc received, 4 typing question, 5 sent, 6 advisor typing, 7 reply */
 function Portal({ step }) {
   const docs = [
-    ['Passport and OCI copies', 'Received · 12 Sep'],
-    ['Property title deed', 'Under review · 18 Sep'],
+    ['Passport and OCI copies', 'Received · 12 Nov'],
+    ['Property title deed', 'Under review · 18 Dec'],
     ['Bank nomination forms', step >= 3 ? 'Received · today' : 'Requested', step >= 3],
-    ['Draft Power of Attorney', 'Ready to sign · 02 Oct'],
-    ['Health insurance policy', 'Received · 21 Sep'],
+    ['Draft Power of Attorney', 'Ready to sign · 02 Jan'],
+    ['Health insurance policy', 'Received · 21 Nov'],
   ]
   const head = { ...mono, fontWeight: 700 }
   const question = 'Can signing happen at the consulate?'
@@ -306,7 +306,7 @@ const resort = {
 /* 0 empty, 1 check-in, 2 check-out, 3 guests, 4 search tapped, 5 rooms, 6 room picked */
 function Book({ step }) {
   const stage = step >= 5 ? 1 : 0
-  const box = { flex: `0 1 ${u(160)}`, minWidth: 0 }
+  const box = { flex: `1 1 ${u(120)}`, maxWidth: u(160), minWidth: 0 }
   const blank = <span className="ls-muted">dd-mm-yyyy</span>
   return (
     <>
@@ -319,8 +319,8 @@ function Book({ step }) {
         <p className="ls-wide" style={{ fontWeight: 700, fontSize: u(17) }}>Check availability</p>
         <p className="ls-muted ls-wide">Blocked dates and existing bookings are excluded automatically.</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: u(8) }}>
-          <div style={box}><Field label="CHECK-IN" focus={step === 1}>{step >= 1 ? <Typed step={step} at={1} text="10-12-2026" speed={70} /> : blank}</Field></div>
-          <div style={box}><Field label="CHECK-OUT" focus={step === 2}>{step >= 2 ? <Typed step={step} at={2} text="13-12-2026" speed={70} /> : blank}</Field></div>
+          <div style={box}><Field label="CHECK-IN" focus={step === 1}>{step >= 1 ? <Typed step={step} at={1} text="15-01-2027" speed={70} /> : blank}</Field></div>
+          <div style={box}><Field label="CHECK-OUT" focus={step === 2}>{step >= 2 ? <Typed step={step} at={2} text="18-01-2027" speed={70} /> : blank}</Field></div>
           <div style={box}><Field label="ADULTS" focus={step === 3}>{step >= 3 ? '2' : '1'}</Field></div>
           <div style={box}><Field label="CHILDREN">0</Field></div>
         </div>
@@ -331,10 +331,10 @@ function Book({ step }) {
         {[['Deluxe room', 'Sleeps 2'], ['Family room', 'Sleeps 4']].map(([n, s], i) => {
           const on = i === 0 && step >= 6
           return (
-            <div key={n} className={`ls-card ls-row ls-between${on ? ' ls-glow' : ''}`}>
+            <div key={n} className={`ls-card ls-row ls-between${on ? ' ls-glow' : ''}${i ? ' ls-roomy' : ''}`}>
               <div className="ls-row">
                 <span style={{ width: u(38), height: u(38), flex: 'none', display: 'grid', placeItems: 'center', borderRadius: u(8), background: '#E3EDE4', color: '#2F5D3A' }}><BedDouble style={{ width: u(20), height: u(20) }} /></span>
-                <div><b>{n}</b><p className="ls-small ls-muted">{s} · 10 to 13 Dec</p></div>
+                <div><b>{n}</b><p className="ls-small ls-muted">{s} · 15 to 18 Jan</p></div>
               </div>
               <Btn kind={on ? 'solid' : 'ghost'} press={on && step === 6}>{on ? 'Selected ✓' : 'Select'}</Btn>
             </div>
@@ -372,7 +372,7 @@ function Survey({ step }) {
         const chosen = step >= i * 2 + 2
         const active = step === i * 2 + 1 || step === i * 2 + 2
         return (
-          <div key={name} className="ls-card ls-col" style={{ gap: u(9), padding: u(11), borderColor: chosen || active ? TEAL : undefined, borderLeftWidth: u(3) }}>
+          <div key={name} className={`ls-card ls-col${i > 1 ? ' ls-roomy' : ''}`} style={{ gap: u(9), padding: u(11), borderColor: chosen || active ? TEAL : undefined, borderLeftWidth: u(3) }}>
             <div className="ls-row">
               <span key={String(chosen)} className={chosen ? 'ls-pop' : undefined} style={{ width: u(16), height: u(16), flex: 'none', borderRadius: u(3), border: `1px solid ${chosen ? TEAL : '#9AA1AE'}`, background: chosen ? TEAL : '#fff', color: '#fff', textAlign: 'center', fontSize: u(12), lineHeight: u(15) }}>{chosen ? '✓' : ''}</span>
               <div><b style={{ fontSize: u(14) }}>{name}</b><p className="ls-small ls-muted">Chrome · condition {rated ? cond : '—'}</p></div>
@@ -426,7 +426,7 @@ const first = (n) => n.split(' ')[0]
 
 function Bar({ bar: [s, w, name, nights, colour], className, style }) {
   const wide = w >= 4 ? `${name} · ${nights} nights` : w >= 2.7 ? name : w >= 1.7 ? first(name) : initials(name)
-  const narrow = w >= 3.9 ? name : w >= 2.2 ? first(name) : initials(name)
+  const narrow = w >= 4.5 ? name : w >= 2.2 ? first(name) : initials(name)
   return (
     <div className={className} style={{ position: 'absolute', top: u(3), bottom: u(3), left: `${(s / COLS) * 100}%`, width: `${(Math.min(w, COLS - s) / COLS) * 100}%`, borderRadius: u(5), background: colour, color: '#fff', fontWeight: 700, fontSize: u(10.5), display: 'flex', alignItems: 'center', paddingLeft: u(5), whiteSpace: 'nowrap', overflow: 'hidden', transition: 'background .5s', borderRight: `${u(4)} solid rgb(255 255 255 / .28)`, ...style }}>
       <span className="ls-wide">{wide}</span>
@@ -449,8 +449,8 @@ function Bookings({ step }) {
         </span>
       </div>
       <div className="ls-card ls-grow" style={{ padding: 0, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-        {rows.map(([no, type, bars]) => (
-          <div key={no} style={{ flex: 1, minHeight: 0, display: 'flex', borderBottom: '1px solid #ECEEF2' }}>
+        {rows.map(([no, type, bars], i) => (
+          <div key={no} className={[2, 6, 8, 11].includes(i) ? 'ls-roomy' : undefined} style={{ flex: 1, minHeight: 0, display: 'flex', borderBottom: '1px solid #ECEEF2' }}>
             <div style={{ width: u(92), flex: 'none', display: 'flex', alignItems: 'center', gap: u(3), paddingLeft: u(8), fontWeight: 700, fontSize: u(11), borderRight: '1px solid #ECEEF2', whiteSpace: 'nowrap' }}>{no}<span className="ls-wide"> · {type}</span></div>
             <div style={{ position: 'relative', flex: 1, overflow: 'hidden', background: `repeating-linear-gradient(90deg, transparent 0 calc(100% / ${COLS} - 1px), #ECEEF2 0 calc(100% / ${COLS}))` }}>
               {step >= 1 && bars.map((b) => <Bar key={b[2]} bar={b} className="ls-appear" style={{ animationDelay: `${b[0] * 45}ms` }} />)}

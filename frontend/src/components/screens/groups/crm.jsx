@@ -66,9 +66,9 @@ const BOOKING = [
   ['in', 'Hi, saw your whitening ad.'],
   ['out', 'Hi Ritika! Happy to help. Are you looking for yourself?'],
   ['in', 'Yes, for me. Any slot this Saturday?'],
-  ['out', 'Saturday 2 Nov has 11:00 AM, 1:30 PM and 4:00 PM open. Which would you like?'],
+  ['out', 'Saturday 9 Jan has 11:00 AM, 1:30 PM and 4:00 PM open. Which would you like?'],
   ['in', '11:00 AM works'],
-  ['out', 'Booked. Sat 2 Nov, 11:00 AM, Smile consult at AGENTiX Demo Dental. A reminder will reach you on WhatsApp the day before.'],
+  ['out', 'Booked. Sat 9 Jan, 11:00 AM, Smile consult at AGENTiX Demo Dental. A reminder will reach you on WhatsApp the day before.'],
 ]
 
 /* The business's side of the inbox: customer messages sit left, the AI agent's replies right. */
@@ -95,7 +95,7 @@ function ContactPanel({ hot, booked }) {
       <p style={{ ...label, marginTop: u(5) }}>Booking</p>
       {booked ? (
         <div className="ls-pop ls-glow" style={{ borderRadius: u(8), padding: u(8), fontSize: u(11.5) }}>
-          <b>Booked</b><br />Sat 2 Nov, 11:00 AM<br /><span className="ls-muted">Smile consult</span>
+          <b>Booked</b><br />Sat 9 Jan, 11:00 AM<br /><span className="ls-muted">Smile consult</span>
         </div>
       ) : <div className="ls-muted ls-small" style={{ border: line, borderRadius: u(8), padding: u(8) }}>No booking yet</div>}
     </div>
@@ -105,7 +105,7 @@ function ContactPanel({ hot, booked }) {
 const NarrowBooking = ({ on }) => (
   <div className="ls-narrow" style={{ flex: 'none' }}>
     <div className="ls-row ls-between" style={{ ...panel, padding: u(9), visibility: on ? 'visible' : 'hidden' }}>
-      <b>Booked: Sat 2 Nov, 11:00 AM</b><Chip kind="hot">Hot lead</Chip>
+      <b>Booked: Sat 9 Jan, 11:00 AM</b><Chip kind="hot">Hot lead</Chip>
     </div>
   </div>
 )
@@ -158,13 +158,13 @@ const LEADS = {
   dev: ['Dev Saxena', 'Body contouring', 'Website', '₹1200'],
 }
 
-function Lead({ id, glow, lift }) {
+function Lead({ id, glow, lift, extra }) {
   const [name, what, source, value] = LEADS[id]
   return (
-    <div className={clsx('ls-card', glow && 'ls-glow', glow && !lift && 'ls-pop')} style={{ padding: u(8), transform: lift ? 'rotate(-3deg) scale(1.03)' : 'none', transition: 'transform .25s' }}>
+    <div className={clsx('ls-card', glow && 'ls-glow', glow && !lift && 'ls-pop', extra && 'ls-roomy')} style={{ padding: u(7), transform: lift ? 'rotate(-3deg) scale(1.03)' : 'none', transition: 'transform .25s' }}>
       <b style={{ fontSize: u(12) }}>{name}</b>
       <div className="ls-muted" style={{ fontSize: u(11), marginBottom: u(5) }}>{what}</div>
-      <Chip kind="accent">{source}</Chip>
+      <Chip kind="accent">{source === 'Meta Lead Ads' ? <>Meta <span className="ls-wide">Lead </span>Ads</> : source}</Chip>
       <div className="ls-muted" style={{ fontSize: u(11), marginTop: u(4) }}>{value}</div>
     </div>
   )
@@ -179,11 +179,11 @@ function CrmBoard({ step }) {
   ]
   return (
     <>
-      <div className="ls-row ls-grow" style={{ alignItems: 'stretch' }}>
+      <div className="ls-row ls-grow" style={{ alignItems: 'stretch', gap: u(6), overflow: 'hidden' }}>
         {cols.map(([title, ids]) => (
-          <div key={title} className="ls-col ls-grow" style={{ flex: '1 1 0', background: '#F0EFEA', borderRadius: u(10), padding: u(7) }}>
+          <div key={title} className="ls-col ls-grow" style={{ flex: '1 1 0', background: '#F0EFEA', borderRadius: u(10), padding: u(5) }}>
             <div className="ls-row ls-between"><b>{title}</b><span style={{ background: NAVY, color: '#fff', borderRadius: u(99), padding: `0 ${u(8)}`, fontWeight: 700, fontSize: u(11) }}>{ids.length}</span></div>
-            {ids.map((id) => <Lead key={id} id={id} glow={id === 'kavya' && step >= 2} lift={id === 'kavya' && step === 2} />)}
+            {ids.map((id, i) => <Lead key={id} id={id} extra={i > 1} glow={id === 'kavya' && step >= 2} lift={id === 'kavya' && step === 2} />)}
           </div>
         ))}
       </div>
@@ -250,11 +250,11 @@ function GymToday({ step }) {
       <PhoneHead title="आज" />
       <div className="ls-card" style={{ padding: u(13) }}>
         <b style={{ fontSize: u(19) }}>नमस्ते, मालिक</b>
-        <div className="ls-muted">आज, 16 Nov 2026</div>
+        <div className="ls-muted">आज, 9 Jan 2027</div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: u(10) }}>
         {stats.map(([n, a, b, tone], i) => (
-          <div key={a} className={clsx('ls-card', done && changed.includes(i) && 'ls-glow')} style={{ padding: `${u(8)} ${u(12)}`, borderLeft: `${u(5)} solid ${BAND[tone]?.[0] ?? NAVY}`, gridColumn: i === 6 ? '1 / -1' : undefined }}>
+          <div key={a} className={clsx('ls-card', done && changed.includes(i) && 'ls-glow', (i === 4 || i === 5) && 'ls-roomy')} style={{ padding: `${u(8)} ${u(12)}`, borderLeft: `${u(5)} solid ${BAND[tone]?.[0] ?? NAVY}`, gridColumn: i === 6 ? '1 / -1' : undefined }}>
             <b key={n} className={clsx(done && changed.includes(i) && 'ls-pop')} style={{ display: 'block', fontSize: u(23), lineHeight: 1.2 }}>{n}</b>
             <div className="ls-muted" style={{ fontSize: u(12) }}>{a}{b && <><br />{b}</>}</div>
           </div>
@@ -302,7 +302,9 @@ const MEMBERS = [
   ['Arjun Reddy', 'x0220', '4 दिन बाकी', 'warn', '3 Months', RED],
   ['Neel Bansal', 'x3106', '36 दिन बाकी', 'ok', '1 Month', '#12706A'],
 ]
-const COLS = { display: 'grid', gridTemplateColumns: `minmax(0, 1.6fr) minmax(0, 1.15fr) ${u(72)}`, alignItems: 'center', gap: u(6) }
+const COLS = { display: 'flex', alignItems: 'center', gap: u(6) }
+const FEE = { flex: 'none', width: u(98), whiteSpace: 'nowrap' }
+const PLAN_COL = { flex: 'none', width: u(68) }
 
 function GymMembers({ step }) {
   const searching = step >= 1 && step <= 5
@@ -315,15 +317,15 @@ function GymMembers({ step }) {
         <Field>All फीस ▾</Field>
       </div>
       <div style={{ ...panel, flex: 'none' }}>
-        <div className="ls-muted" style={{ ...COLS, padding: `${u(8)} ${u(10)}`, background: '#F7F6F2', fontWeight: 600 }}><span>मेंबर</span><span>फीस</span><span>प्लान</span></div>
-        {rows.map(([name, ph, fee, tone, plan, color]) => (
-          <div key={name} style={{ ...COLS, padding: `${u(9)} ${u(10)}`, borderTop: line, background: name === 'Kavya Das' && step >= 2 ? '#FDECEB' : '#fff' }}>
-            <div className="ls-row" style={{ gap: u(8) }}>
+        <div className="ls-muted" style={{ ...COLS, padding: `${u(8)} ${u(10)}`, background: '#F7F6F2', fontWeight: 600 }}><span style={{ flex: 1 }}>मेंबर</span><span style={FEE}>फीस</span><span className="ls-roomy" style={PLAN_COL}>प्लान</span></div>
+        {rows.map(([name, ph, fee, tone, plan, color], i) => (
+          <div key={name} className={i > 6 ? 'ls-roomy' : undefined} style={{ ...COLS, padding: `${u(9)} ${u(10)}`, borderTop: line, background: name === 'Kavya Das' && step >= 2 ? '#FDECEB' : '#fff' }}>
+            <div className="ls-row" style={{ gap: u(8), flex: 1, minWidth: 0 }}>
               <Avatar name={name} color={color} size={34} />
               <div style={{ lineHeight: 1.35 }}><b style={{ fontSize: u(12.5), whiteSpace: 'nowrap' }}>{name}</b><div className="ls-muted" style={{ fontSize: u(10.5), whiteSpace: 'nowrap' }}>+91 98xxx {ph}</div></div>
             </div>
-            <span style={{ borderLeft: `${u(5)} solid ${BAND[tone][0]}`, borderRadius: u(3), paddingLeft: u(7), color: BAND[tone][1], fontWeight: 600, fontSize: u(12), lineHeight: 1.7 }}>{fee}</span>
-            <span style={{ fontSize: u(12) }}>{plan}</span>
+            <span style={{ ...FEE, borderLeft: `${u(5)} solid ${BAND[tone][0]}`, borderRadius: u(3), paddingLeft: u(7), color: BAND[tone][1], fontWeight: 600, fontSize: u(12), lineHeight: 1.7 }}>{fee}</span>
+            <span className="ls-roomy" style={{ ...PLAN_COL, fontSize: u(12) }}>{plan}</span>
           </div>
         ))}
       </div>

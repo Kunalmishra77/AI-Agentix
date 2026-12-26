@@ -7,6 +7,9 @@ import App from './App.jsx'
 import { captureUtm } from './lib/leads'
 import { initAnalytics } from './lib/analytics'
 import './index.css'
+// Prerendered pages already contain the redrawn product screens, so their styles must be there at first
+// paint. Loaded only with the lazy screens chunk, the unstyled drawing collapsed later and moved the page.
+import './components/screens/screens.css'
 
 captureUtm()
 initAnalytics()

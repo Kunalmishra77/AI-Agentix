@@ -11,12 +11,27 @@ export const meta = {
 
 export const hero = {
   heading: ['Every enquiry gets a reply.', 'Even at 11 PM.'],
-  body: 'WhatsApp CRM, AI voice agents and custom software for businesses in India.',
+  body: 'AGENTiX is a software company in Dwarka, New Delhi that builds WhatsApp CRM, AI voice agents and custom software.',
   whatsapp: 'Hi AGENTiX, I would like a demo of your software.',
 }
 
 export const platforms = {
   label: 'AI platforms and business tools our software can work with',
+}
+
+// Short proof under the story. The counts must equal the client projects in data/caseStudies.js
+// (scripts/validate-jsonld.mjs fails the check if they drift).
+export const trust = {
+  heading: 'The people you will work with',
+  projects: { live: 11, building: 3 },
+  liveLabel: 'client projects live',
+  buildingLabel: 'more in development',
+  office: 'Founded in January 2025. Office in Sector 5, Dwarka, New Delhi.',
+  number: 'Often your current WhatsApp number can stay. We check it before setup.',
+  links: [
+    { label: 'About the team', to: '/about' },
+    { label: 'See the projects', to: '/case-studies' },
+  ],
 }
 
 // One enquiry, followed from the first message to the confirmed visit.
@@ -152,7 +167,7 @@ export const details = {
 
 export const about = {
   heading: 'Before you ask',
-  definition: 'AGENTiX is a software and AI company in Dwarka, New Delhi. We build WhatsApp CRM, AI agents and custom software for businesses across India.',
+  definition: 'AGENTiX is a software and AI company in Dwarka, New Delhi. We build WhatsApp CRM, AI agents and custom software for businesses across India. Coming from Janakpuri, Uttam Nagar or Palam? Our Sector 5 office is a short trip, by appointment.',
   links: [
     { label: 'Dwarka office', to: '/locations/dwarka' },
     { label: 'West Delhi', to: '/locations/west-delhi' },
@@ -174,6 +189,7 @@ export const faqs = [
   { q: 'How much does it cost?', a: 'The price depends on your package and requirement, such as the number of users, chats or calls and the features you need. After a free consultation we give you a clear quote. WhatsApp message charges from Meta are separate and depend on the type of message.' },
   { q: 'Is AGENTiX a software company near me in Delhi?', a: 'Yes. Our office is at T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075. You can visit by appointment or book a demo online. We also work with clients across India.' },
   { q: 'Can the AI agent talk in Hindi?', a: 'Yes. The WhatsApp and voice agents can be set up for Hindi and English. We show a live demo so you can check how it sounds for your business.' },
+  { q: 'Can I keep my existing WhatsApp number?', a: 'Often, yes. Meta lets a business connect a number that already runs on the WhatsApp Business app to its business platform. Some app features change, so we check your number before setup.' },
   { q: 'What is an AI receptionist?', a: 'An AI receptionist answers your business calls, asks the questions your team would ask, books appointments or collects lead details, and sends a summary to your team. It is best for repeated, simple calls. A person can take over any time.' },
   { q: 'Who owns my customer data?', a: "Your customer data stays yours. We design with India's Digital Personal Data Protection (DPDP) Act in mind." },
 ]

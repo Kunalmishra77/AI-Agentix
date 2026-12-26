@@ -140,6 +140,17 @@ for (const p of Object.values(BLOG_POSTS)) {
 export const BLOG_LIST = Object.values(BLOG_POSTS).sort((a, b) => b.datePublished.localeCompare(a.datePublished))
 export const getBlogPost = (slug) => (Object.prototype.hasOwnProperty.call(BLOG_POSTS, slug) ? BLOG_POSTS[slug] : undefined)
 
+// Plain meanings of the words used in the guides, shown under the post list.
+export const blogTerms = {
+  heading: 'Words used in these guides',
+  items: [
+    { term: 'WhatsApp CRM', to: '/software/crm', text: 'One list of every lead, with the chat, the owner and the next follow-up date.' },
+    { term: 'WhatsApp AI agent', to: '/software/whatsapp-ai-agent', text: 'Answers typed questions from your business information, in Hindi or English, and hands over to a person.' },
+    { term: 'AI voice agent', to: '/software/ai-voice-agent', text: 'Answers and makes phone calls, books appointments and sends your team a summary.' },
+    { term: 'WhatsApp Business Platform', to: '/blog/whatsapp-business-api-pricing-india', text: 'Meta\u2019s service for businesses that use WhatsApp through software, often called the WhatsApp API.' },
+  ],
+}
+
 export const blogIndex = {
   path: '/blog',
   meta: {

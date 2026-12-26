@@ -10,6 +10,9 @@ export const hero = {
   sub: 'AGENTiX builds WhatsApp CRM, AI agents and custom software for seven industries. A clinic books appointments, a hotel manages rooms and a manufacturer sends quotations, so each page shows the workflows that matter in that business.',
 }
 
+export const visit = 'Our office is in Sector 5, Dwarka, open for visits by appointment. Elsewhere in India we work by phone, WhatsApp and video call.'
+export const projectsLabel = 'Projects we have built'
+
 // `run` finishes the sentence "I run a ..." on the hero.
 export const items = [
   { slug: 'healthcare', name: 'Healthcare', run: 'clinic or hospital', desc: 'Patient calls, appointments, reminders and hospital software' },

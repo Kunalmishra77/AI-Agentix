@@ -260,23 +260,24 @@
 .sc-shell img { display: block; width: 100%; height: auto; }
 .sc-frame figcaption { margin-top: .75rem; font-size: .875rem; line-height: 1.45; color: var(--mut); }
 
-/* motion: one pass, only after JS arms it. No data-play attribute = the finished picture. */
-[data-play='armed'] .sc-a { opacity: 0; }
-[data-play='run'] .sc-a { animation: sc-in .42s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .26s); }
-[data-play='armed'] .sc-gx { transform: scaleX(0); }
-[data-play='run'] .sc-gx { animation: sc-gx .8s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .12s); }
-[data-play='armed'] .sc-gy { transform: scaleY(0); }
-[data-play='run'] .sc-gy { animation: sc-gy .7s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .06s); }
-[data-play='armed'] .sc-wipe { clip-path: inset(0 100% 0 0); }
-[data-play='run'] .sc-wipe { animation: sc-wipe 1.4s linear both; }
+/* motion: one gentle pass, only after JS arms it, and it starts from a mostly filled picture so nothing
+   looks blank while scrolling. No data-play attribute = the finished picture. */
+[data-play='armed'] .sc-a { opacity: .6; }
+[data-play='run'] .sc-a { animation: sc-in .4s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .14s); }
+[data-play='armed'] .sc-gx { transform: scaleX(.7); }
+[data-play='run'] .sc-gx { animation: sc-gx .8s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .08s); }
+[data-play='armed'] .sc-gy { transform: scaleY(.7); }
+[data-play='run'] .sc-gy { animation: sc-gy .7s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--i, 0) * .04s); }
+[data-play='armed'] .sc-wipe { clip-path: inset(0 30% 0 0); }
+[data-play='run'] .sc-wipe { animation: sc-wipe 1s ease-out both; }
 [data-play='armed'] .sc-move { transform: translateX(calc(-100% - .65em)); }
 [data-play='run'] .sc-move { animation: sc-move .9s .35s cubic-bezier(.5, 0, .2, 1) both; }
-.sc-link[data-play='armed'] .draw { clip-path: inset(-8px 100% 100% -8px); }
+.sc-link[data-play='armed'] .draw { clip-path: inset(-8px 30% 30% -8px); }
 .sc-link[data-play='run'] .draw { animation: sc-draw .75s calc(var(--i, 0) * .55s) cubic-bezier(.4, 0, .3, 1) both; }
-@keyframes sc-in { from { opacity: 0; transform: translateY(4px); } }
-@keyframes sc-gx { from { transform: scaleX(0); } }
-@keyframes sc-gy { from { transform: scaleY(0); } }
-@keyframes sc-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes sc-in { from { opacity: .6; transform: translateY(4px); } }
+@keyframes sc-gx { from { transform: scaleX(.7); } }
+@keyframes sc-gy { from { transform: scaleY(.7); } }
+@keyframes sc-wipe { from { clip-path: inset(0 30% 0 0); } to { clip-path: inset(0); } }
 @keyframes sc-move { from { transform: translateX(calc(-100% - .65em)); } }
-@keyframes sc-draw { from { clip-path: inset(-8px 100% 100% -8px); } to { clip-path: inset(-8px); } }
+@keyframes sc-draw { from { clip-path: inset(-8px 30% 30% -8px); } to { clip-path: inset(-8px); } }
 @media print { [data-play] * { opacity: 1 !important; transform: none; clip-path: none !important; } }

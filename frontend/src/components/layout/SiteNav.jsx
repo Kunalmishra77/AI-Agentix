@@ -165,6 +165,9 @@ export default function SiteNav({ tone = 'dark' }) {
 
 function MenuPanel({ group, open, onNavigate }) {
   const { key, title, line, all, items, more, shot, showDesc } = group
+  // The preview's drawings are a separate download: fetch them only once this menu has been opened.
+  const [opened, setOpened] = useState(false)
+  if (open && !opened) setOpened(true)
   return (
     <div
       id={`menu-${key}`}
@@ -200,7 +203,7 @@ function MenuPanel({ group, open, onNavigate }) {
         {shot && (
           <a href={productApp.href} rel="noopener" className={cn('group hidden self-start rounded-card xl:block', FOCUS)}>
             <div className="aspect-[16/10] w-full overflow-hidden rounded-card border border-line bg-white">
-              <Screen name={screenName(shot.src)} alt={shot.alt} still bare defer />
+              {(open || opened) && <Screen name={screenName(shot.src)} alt={shot.alt} still bare />}
             </div>
             <span className="mt-3 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-1.5 text-base font-semibold text-heading group-hover:text-accent-strong">{productApp.label} <ArrowUpRight className="h-4 w-4" aria-hidden /></span>

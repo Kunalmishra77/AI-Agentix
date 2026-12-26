@@ -6,10 +6,17 @@ import { hero } from '../../data/home'
 import { brand, whatsappLink } from '../../data/site'
 
 // The poster paints first (LCP). After the page has loaded we attach one encode: below 1024px a
-// square crop of the cards, above it the full frame. Visitors who prefer reduced motion or have
-// Data Saver on keep the poster.
+// square crop of the cards, above it the full frame. Visitors who prefer reduced motion, have Data
+// Saver on or are on a 3G-or-slower connection keep the poster.
+const AV1 = 'video/mp4; codecs="av01.0.04M.08"'
+const slowLink = () => !!navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || ''))
+
 function pickVideo() {
-  if (window.innerWidth < 1024) return '/home/hero-phone-v1.mp4#t=2.4'
+  if (window.innerWidth < 1024) {
+    // phones: AV1 is about 0.4 MB, the H.264 copy (for browsers without AV1) about 0.65 MB
+    const av1 = document.createElement('video').canPlayType(AV1) === 'probably'
+    return `/home/hero-phone-v2${av1 ? '-av1' : ''}.mp4#t=2.4`
+  }
   const w = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2)
   return w <= 1500 ? '/home/hero-flow-720.mp4#t=4.2' : '/home/hero-flow-1080.mp4#t=4.2'
 }
@@ -23,7 +30,7 @@ export default function Hero() {
   const video = useRef(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || slowLink()) return undefined
     let t
     const start = () => { t = setTimeout(() => setSrc(pickVideo()), 300) }
     if (document.readyState === 'complete') start()

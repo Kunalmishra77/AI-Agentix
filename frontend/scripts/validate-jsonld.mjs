@@ -9,7 +9,7 @@
 // Exit code 1 on any problem.  Usage: node scripts/validate-jsonld.mjs [distDir]
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.resolve(process.argv[2] || path.join(root, process.env.OUT_DIR || 'dist'))
@@ -30,6 +30,14 @@ const walkJson = (o, fn) => { if (Array.isArray(o)) o.forEach((x) => walkJson(x,
 
 const sitemap = fs.existsSync(path.join(dist, 'sitemap.xml')) ? fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8') : ''
 const inSitemap = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]))
+
+// The project counts on the home page must match the case study data.
+const data = (f) => import(pathToFileURL(path.join(root, 'src/data', f)).href)
+const [{ trust }, { CASE_STUDY_GROUPS }] = await Promise.all([data('home.js'), data('caseStudies.js')])
+const client = CASE_STUDY_GROUPS.find((g) => g.id === 'client-projects')
+const clientCount = (status) => [...client.items, ...client.more].filter((p) => p.status === status).length
+if (trust.projects.live !== clientCount('Live') || trust.projects.building !== clientCount('In development'))
+  err('data/home.js', `trust.projects must be live ${clientCount('Live')}, building ${clientCount('In development')}`)
 
 let pages = 0, blocks = 0
 for (const file of walk(dist)) {

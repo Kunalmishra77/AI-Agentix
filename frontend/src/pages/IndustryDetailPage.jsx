@@ -2,6 +2,8 @@ import { useParams } from 'react-router-dom'
 import NotFoundPage from './NotFoundPage'
 import Seo from '../components/common/Seo'
 import { getIndustryPage } from '../data/industryPages'
+import { RelatedLinks } from '../components/seo-pages/PageParts'
+import { caseItems } from '../components/seo-pages/caseItems'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import ScrollToHash from '../components/common/ScrollToHash'
@@ -37,6 +39,7 @@ export default function IndustryDetailPage() {
         <IndustryTrust compliance={data.compliance} scope={data.scope} />
         <IndustryQuestions data={data} />
         <IndustryCta cta={data.cta} />
+        <RelatedLinks groups={[{ title: 'Related projects', items: caseItems('industries', slug), wide: true }]} />
       </main>
       <SiteFooter />
     </>

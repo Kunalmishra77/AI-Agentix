@@ -46,6 +46,7 @@ export const LOCATION_PAGES = {
       ['[Custom software](/software/custom-software-development)', 'Including systems for [clinics and hospitals](/software/hospital-management), [hotels](/software/property-management) and [gyms](/software/gym-management)'],
     ] },
     faqs: [
+      { q: 'Kya AI agent Hindi mein reply karta hai?', a: 'Haan. The WhatsApp and voice agents can be set up for Hindi and English. We show a live demo so you can check how it sounds for your business.' },
       { q: 'What can I do at your office?', a: 'Explain how your business works today, see a live demo of the WhatsApp CRM, the WhatsApp AI agent and the AI voice agent, and plan what to set up first. Please call before you come so the right person is free to meet you.' },
       { q: 'Where is AGENTiX in Dwarka?', a: 'Our office is at T-1, Pankaj Arcade, 3rd Floor, Plot No. 16, Sector 5, Dwarka, New Delhi 110075, near Kendriya Vidyalaya, Sector 5.' },
       { q: 'Do you work with small businesses in Delhi?', a: 'Yes. We work with clinics, coaching centres, gyms, shops and service businesses. We start with a free consultation and set up only what your business needs.' },

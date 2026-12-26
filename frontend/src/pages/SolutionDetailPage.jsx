@@ -2,6 +2,8 @@ import { useParams } from 'react-router-dom'
 import NotFoundPage from './NotFoundPage'
 import Seo from '../components/common/Seo'
 import { getSolutionPage } from '../data/solutionPages'
+import { RelatedLinks } from '../components/seo-pages/PageParts'
+import { caseItems } from '../components/seo-pages/caseItems'
 import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import ScrollToHash from '../components/common/ScrollToHash'
@@ -41,6 +43,7 @@ export default function SolutionDetailPage() {
         <SolutionNotes scope={data.scope} integrations={data.integrations} tone={light ? 'alt' : 'white'} />
         <SolutionFaq faq={data.faq} tone={light ? 'white' : 'alt'} />
         <SolutionCta cta={data.cta} tone={light ? 'alt' : 'white'} />
+        <RelatedLinks tone={light ? 'alt' : 'white'} groups={[{ title: 'Related projects', items: caseItems('solutions', slug), wide: true }]} />
       </main>
       <SiteFooter />
     </>

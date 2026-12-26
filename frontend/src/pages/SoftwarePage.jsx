@@ -6,6 +6,7 @@ import SiteFooter from '../components/layout/SiteFooter'
 import Scene from '../components/seo-pages/Scene'
 import { Actions, Closing, ProductBody } from '../components/seo-pages/ProductParts'
 import { PageHero, FaqList, RelatedLinks, softwareItems, industryItems, locationItems } from '../components/seo-pages/PageParts'
+import { caseItems } from '../components/seo-pages/caseItems'
 import { getSoftwarePage } from '../data/softwarePages'
 import { SOFTWARE_VISUALS } from '../data/softwareVisuals'
 import { BLOG_LIST } from '../data/blog'
@@ -37,6 +38,7 @@ export default function SoftwarePage() {
         <Closing tone={endTone} heading={data.closing}><Actions wa={wa} slug={data.slug} /></Closing>
         <RelatedLinks tone={endTone} groups={[
           { title: 'Related software', items: softwareItems(data.related.software) },
+          { title: 'Related projects', items: caseItems('software', slug), wide: true },
           { title: 'Industries this software fits', items: industryItems(data.related.industries) },
           { title: 'From our blog', items: posts, wide: true },
           { title: 'Where we work', items: [...locationItems(data.related.locations), { label: 'Contact AGENTiX', to: '/contact' }] },

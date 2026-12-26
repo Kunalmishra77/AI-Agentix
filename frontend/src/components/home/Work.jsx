@@ -15,7 +15,7 @@ function Status({ children }) {
   )
 }
 
-/** (c) Actual screenshots, standing on one line. Phones: a swipe row with the next picture in view. */
+/** (c) Product screens, standing on one line from lg. Phones: a swipe row, one full card at a time with an even sliver of the next. */
 export default function Work() {
   const t = work.textOnly
   return (
@@ -25,11 +25,11 @@ export default function Work() {
         <p className="mt-4 max-w-[34ch] text-copy lg:mt-0 lg:text-right">{work.note}</p>
       </div>
 
-      <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory items-end gap-6 overflow-x-auto px-5 pb-4 [scroll-padding-inline:20px] sm:-mx-8 sm:px-8 sm:[scroll-padding-inline:32px] lg:mx-0 lg:mt-12 lg:grid lg:snap-none lg:grid-cols-[minmax(0,4.7fr)_minmax(0,10fr)_minmax(0,10fr)] lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0">
+      <ul className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory items-start gap-4 overflow-x-auto px-5 pb-4 [scroll-padding-inline:20px] sm:-mx-8 sm:px-8 sm:[scroll-padding-inline:32px] lg:mx-0 lg:mt-12 lg:grid lg:snap-none lg:items-end lg:grid-cols-[minmax(0,4.7fr)_minmax(0,10fr)_minmax(0,10fr)] lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0">
         {work.items.map((w) => (
-          <li key={w.slug} className={cn('shrink-0 snap-start lg:w-auto', w.slug === 'gym-crm' ? 'w-[56%] sm:w-[34%]' : 'w-[84%] sm:w-[62%]')}>
+          <li key={w.slug} className={cn('shrink-0 snap-start lg:w-auto', w.slug === 'gym-crm' ? 'w-[94%] sm:w-[40%]' : 'w-[94%] sm:w-[62%]')}>
             <Link to={`/case-studies/${w.slug}`} className={cn('group block rounded-card', FOCUS)}>
-              <ScreenFrame name={w.shot} alt={w.alt} defer className="!mx-0" />
+              <ScreenFrame name={w.shot} alt={w.alt} defer className={w.slug === 'gym-crm' ? '!mx-auto !max-w-[272px] sm:!mx-0 lg:!max-w-[320px]' : '!mx-0'} />
               <div className="mt-5 lg:min-h-[8.5rem]">
                 <Status>{w.status}</Status>
                 <h3 className="mt-1 text-h4 decoration-accent decoration-2 underline-offset-4 group-hover:underline md:text-h3">{w.name}</h3>

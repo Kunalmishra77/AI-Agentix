@@ -7,10 +7,10 @@ import './screens.css'
 /** A redrawn, animated product screen. `name` matches the old screenshot file name; `alt` is what a screen reader hears.
     `defer`: the drawing is decorative (aria-hidden, nosnippet), so the server HTML carries only the sized box and the
     label and the drawing fills in right after hydration. Use it only where that was measured not to shift the page
-    (header menu, home Work row) - it keeps the home HTML under 150 KB. */
+    (home Work row) - it keeps the home HTML under 150 KB. */
 export default function LiveScreen({ name, alt, caption, className, style, still, bare, defer }) {
   const def = screens[name]
-  const [ref, step] = useSteps(def?.steps ?? 1, def?.ms, def?.hold, still)
+  const [ref, step] = useSteps(def?.steps ?? 1, def?.ms, def?.hold, still, def?.from)
   const mounted = useMounted() || !defer
   if (!def) return null
   const { kind = 'app', brand, accent, title, nav, active, Body } = def

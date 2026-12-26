@@ -38,7 +38,7 @@ const Option = ({ text, hover, chosen, style }) => (
 
 /** Two fields that stack in the laptop column and sit side by side on the narrow screen, to save height. */
 const Pair = ({ children }) => <div style={{ display: 'flex', flexWrap: 'wrap', gap: u(8) }}>{children}</div>
-const half = () => ({ flex: `1 1 ${u(150)}`, minWidth: 0 })
+const half = () => ({ flex: `1 1 ${u(125)}`, minWidth: 0 })
 
 /* ---------- Agentix HIMS: doctor workspace ---------- */
 
@@ -70,7 +70,7 @@ function HimsDoctor({ step }) {
   return (
     <>
       <p className="ls-small ls-muted" style={{ padding: `${u(4)} ${u(9)}`, borderRadius: u(6), border: '1px dashed #9CCBD0', background: '#EAF4F5' }}>Fictional demo data, not medical advice</p>
-      <div className="ls-row" style={{ gap: u(6) }}>
+      <div className="ls-row ls-roomy" style={{ gap: u(6) }}>
         <Btn>Ramesh K. · NSTEMI</Btn>
         <Btn kind="ghost" className="ls-wide">Sunita V. · Type 2 DM, uncontrolled</Btn>
         <Btn kind="ghost">Kabir S. · Bronchiolitis</Btn>
@@ -98,7 +98,7 @@ function HimsDoctor({ step }) {
           </Appear>
           <p className="ls-wide" style={{ fontWeight: 700, fontSize: u(11.5) }}>Suggested differentials</p>
           {differentials.map(([name, pct], i) => (
-            <div key={name} className={i > 0 ? 'ls-wide' : undefined}>
+            <div key={name} className={i > 0 ? 'ls-wide' : 'ls-roomy'}>
               <div className="ls-row ls-between ls-small"><span>{name}</span><b style={{ visibility: step >= 2 ? 'visible' : 'hidden' }}>{pct}%</b></div>
               <div style={{ height: u(5), borderRadius: u(9), background: '#ECEEF0' }}><div style={{ height: '100%', borderRadius: u(9), background: 'var(--ls-accent)', width: step >= 2 ? `${pct}%` : 0, transition: 'width .8s ease' }} /></div>
             </div>
@@ -139,7 +139,7 @@ const bookings = {
 }
 /* new bookings that arrive while the doctor watches: day -> [step, time, name] */
 const arriving = { 25: [1, '11:00', 'Meera'], 27: [2, '17:00', 'Arjun'] }
-const days = [26, 27, 28, 29, 30, 31, ...Array.from({ length: 30 }, (_, i) => i + 1), 1, 2, 3, 4, 5, 6]
+const days = [28, 29, 30, 31, ...Array.from({ length: 31 }, (_, i) => i + 1), 1, 2, 3, 4, 5, 6, 7]
 
 /* 0 month, 1 new booking, 2 another, 3 doctor clicks it, 4 consult room offered */
 function HairCalendar({ step }) {
@@ -153,7 +153,7 @@ function HairCalendar({ step }) {
       <p className="ls-muted ls-small ls-wide">Dr. Neel Sharma: new bookings appear here automatically. Click one to open the consult room.</p>
       <div className="ls-row ls-between">
         <Btn kind="ghost"><ChevronLeft style={{ width: u(12), height: u(12) }} /></Btn>
-        <strong style={{ fontSize: u(16) }}>November 2026</strong>
+        <strong style={{ fontSize: u(16) }}>January 2027</strong>
         <Btn kind="ghost"><ChevronRight style={{ width: u(12), height: u(12) }} /></Btn>
       </div>
       <div className="ls-grow" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gridTemplateRows: 'auto repeat(6, minmax(0, 1fr))', gap: 1, background: '#E4E2DD', border: '1px solid #E4E2DD', borderRadius: u(9), overflow: 'hidden' }}>
@@ -161,7 +161,7 @@ function HairCalendar({ step }) {
           <span key={d} className="ls-muted" style={{ background: '#F1F0EC', textAlign: 'center', fontSize: u(10.5), fontWeight: 700, textTransform: 'uppercase', padding: `${u(4)} 0` }}>{d}</span>
         ))}
         {days.map((d, i) => {
-          const other = i < 6 || i > 35
+          const other = i < 4 || i > 34
           const fresh = !other && arriving[d]
           return (
             <div key={i} style={{ background: other ? '#F4F3EF' : '#fff', padding: u(2), display: 'flex', flexDirection: 'column', gap: u(1.5), minHeight: 0, overflow: 'hidden' }}>
@@ -174,8 +174,8 @@ function HairCalendar({ step }) {
       </div>
       <div className="ls-card ls-row ls-between" style={{ padding: `${u(7)} ${u(11)}`, minHeight: u(46), flex: 'none' }}>
         {step < 1 && <span className="ls-muted ls-small">Dr. Neel Sharma’s calendar. New bookings appear here.</span>}
-        {step >= 1 && step < 3 && <><span key={step} className="ls-appear ls-small"><b>New booking:</b> {step === 1 ? 'Meera, Wed 25 Nov, 11:00' : 'Arjun, Fri 27 Nov, 17:00'}</span><Chip kind="hot">Video consult</Chip></>}
-        {step >= 3 && <><span className="ls-appear ls-small"><b>Arjun</b> · Fri 27 Nov, 17:00 · video consult</span><Btn press={step === 3}><Phone style={{ width: u(12), height: u(12) }} />Open consult room</Btn></>}
+        {step >= 1 && step < 3 && <><span key={step} className="ls-appear ls-small"><b>New booking:</b> {step === 1 ? 'Meera, Mon 25 Jan, 11:00' : 'Arjun, Wed 27 Jan, 17:00'}</span><Chip kind="hot">Video consult</Chip></>}
+        {step >= 3 && <><span className="ls-appear ls-small"><b>Arjun</b> · Wed 27 Jan, 17:00 · video consult</span><Btn press={step === 3}><Phone style={{ width: u(12), height: u(12) }} />Open consult room</Btn></>}
       </div>
     </>
   )
@@ -237,7 +237,7 @@ function Appointment({ step }) {
         </Pair>
         <div className="ls-row" style={{ alignItems: 'stretch' }}>
           <div className="ls-grow"><Select label="Doctor" value="Dr. Dev Arora" /></div>
-          <div className="ls-grow"><Select label="Preferred date" focus={step === 3} value={step >= 3 ? '18-11-2026' : ''} placeholder="dd-mm-yyyy" /></div>
+          <div className="ls-grow"><Select label="Preferred date" focus={step === 3} value={step >= 3 ? '13-01-2027' : ''} placeholder="dd-mm-yyyy" /></div>
         </div>
         <Field label="What is the concern?" focus={step === 4}><Typed step={step} at={4} text="Follow-up for blood pressure" speed={35} /><span className="ls-wide" style={{ display: 'block', height: u(96) }} /></Field>
         <div><Btn press={step === 5}>Request appointment</Btn></div>
@@ -249,7 +249,7 @@ function Appointment({ step }) {
         <Appear step={step} at={6} collapse>
           <div className="ls-col ls-pop" style={{ padding: u(10), borderRadius: u(9), border: '1px solid #F1CFD1', background: '#FDF4F4' }}>
             <div className="ls-row ls-between"><b>Asha Verma<span className="ls-narrow"> · Admin leads</span></b><Chip kind="ok">New</Chip></div>
-            <p className="ls-small">Dr. Dev Arora · 18 Nov</p>
+            <p className="ls-small">Dr. Dev Arora · 13 Jan</p>
             <p className="ls-small ls-muted ls-wide">Follow-up for blood pressure</p>
             <div className="ls-row ls-between ls-small"><span className="ls-muted">Campaign source (UTM)</span><Chip kind="accent">google-ads</Chip></div>
           </div>
@@ -279,13 +279,13 @@ function Doctors({ step }) {
     <>
       <div className="ls-row" style={{ flexWrap: 'wrap', gap: u(5) }}>
         {specialities.map((s, i) => (
-          <Btn key={s} kind={s === on ? 'solid' : 'ghost'} press={(step === 1 && s === 'Cardiology') || (step === 4 && s === 'All')} className={i === 3 || i === 4 || i === 6 ? 'ls-wide' : undefined}>{s}</Btn>
+          <Btn key={s} kind={s === on ? 'solid' : 'ghost'} press={(step === 1 && s === 'Cardiology') || (step === 4 && s === 'All')} className={i === 3 || i === 4 || i === 6 ? 'ls-wide' : i === 5 ? 'ls-roomy' : undefined}>{s}</Btn>
         ))}
       </div>
       <p className="ls-muted ls-small">{list.length === 2 ? 2 : 12} of 12 doctors</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: u(9) }} className="ls-grow">
         {list.map(([name, spec, degree, opd, inPerson], i) => (
-          <div key={name} className={`ls-card ls-appear${i > 3 ? ' ls-wide' : ''}`} style={{ flex: `0 1 calc((100% - ${u(18)}) / 3)`, minWidth: u(170), display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: u(2), padding: u(9) }}>
+          <div key={name} className={`ls-card ls-appear${i > 3 ? ' ls-wide' : ''}`} style={{ flex: `1 0 calc((100% - ${u(18)}) / 3)`, maxWidth: '100%', minWidth: u(140), display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: u(2), padding: u(9) }}>
             <Avatar name={name} color="#B5121E" size={28} />
             <b style={{ fontSize: u(13) }}>Dr. {name}</b>
             <Chip kind="accent">{spec}</Chip>
@@ -338,7 +338,7 @@ function GymTour({ step }) {
         <p style={{ fontWeight: 700, fontSize: u(17) }}>Group programs</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: u(9), alignContent: 'stretch' }} className="ls-grow">
           {programs.map(([name, desc, meta], i) => (
-            <div key={name} style={{ flex: `1 1 calc((100% - ${u(18)}) / 3)`, minWidth: u(160), opacity: step >= 2 ? 1 : 0, transform: step >= 2 ? (hover === i ? `translateY(${u(-4)})` : 'none') : `translateY(${u(10)})`, transition: `opacity .4s ease ${step === 2 ? i * 0.09 : 0}s, transform .35s ease ${step === 2 ? i * 0.09 : 0}s, border-color .3s`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: u(5), padding: u(11), borderRadius: u(10), border: `1px solid ${hover === i ? '#D62828' : '#2D2D31'}`, background: '#1C1C1F' }}>
+            <div key={name} className={i > 3 ? 'ls-roomy' : undefined} style={{ flex: `1 1 calc((100% - ${u(18)}) / 3)`, minWidth: u(130), opacity: step >= 2 ? 1 : 0, transform: step >= 2 ? (hover === i ? `translateY(${u(-4)})` : 'none') : `translateY(${u(10)})`, transition: `opacity .4s ease ${step === 2 ? i * 0.09 : 0}s, transform .35s ease ${step === 2 ? i * 0.09 : 0}s, border-color .3s`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: u(5), padding: u(11), borderRadius: u(10), border: `1px solid ${hover === i ? '#D62828' : '#2D2D31'}`, background: '#1C1C1F' }}>
               <div>
                 <p style={{ fontWeight: 700, fontSize: u(13) }}>{name}</p>
                 <p className="ls-wide" style={{ marginTop: u(4), fontSize: u(11), color: '#BDBDC2' }}>{desc}</p>

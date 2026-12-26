@@ -65,6 +65,15 @@
   .ls-fig:not(.ls-phone) .ls-cols > * { flex: none; }
   .ls-fig:not(.ls-phone) .ls-top .ls-brandmini { display: grid; }
 }
+/* phones: a smaller design width, so every letter is bigger; .ls-roomy things give up their place */
+@container (max-width: 419px) {
+  .ls-fig:not(.ls-phone) .ls { --u: calc(100cqw / 340); aspect-ratio: 340 / 470; }
+  .ls-fig:not(.ls-phone) .ls-roomy { display: none !important; }
+}
+@container (max-width: 299px) {
+  .ls-phone .ls { --u: calc(100cqw / 314); aspect-ratio: 300 / 620; }
+  .ls-phone .ls-roomy { display: none !important; }
+}
 @media (prefers-reduced-motion: reduce) { .ls *, .ls *::after { animation: none !important; transition: none !important; } }
 .ls-bare:not(.ls-phone) .ls-shell { border: 0; border-radius: 0; box-shadow: none; }
 .ls-bare.ls-phone { max-width: none; }
