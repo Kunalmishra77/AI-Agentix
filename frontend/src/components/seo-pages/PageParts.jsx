@@ -199,7 +199,7 @@ export function FaqRows({ faqs, className }) {
 }
 
 /** FAQ accordion (all answers in the DOM; the same text feeds FAQPage JSON-LD). `children` sit under the heading. */
-export function FaqList({ faqs, heading = 'Frequently asked questions', tone = 'white', children }) {
+export function FaqList({ faqs, heading = 'Frequently asked questions', tone = 'white', children, after }) {
   if (!faqs?.length) return null
   return (
     <Section tone={tone} id="faq" className="py-12 md:py-20 2xl:py-28">
@@ -210,7 +210,7 @@ export function FaqList({ faqs, heading = 'Frequently asked questions', tone = '
             {children}
           </div>
         </div>
-        <FaqRows faqs={faqs} className="lg:col-span-8" />
+        {after ? <div className="lg:col-span-8"><FaqRows faqs={faqs} />{after}</div> : <FaqRows faqs={faqs} className="lg:col-span-8" />}
       </div>
     </Section>
   )
