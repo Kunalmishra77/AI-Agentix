@@ -2,18 +2,20 @@
 // Exposes per post: meta {title,description}, h1, breadcrumbName?, cardText?, author, datePublished, dateModified,
 // breadcrumb [{name,path}], faqs [{q,a}] (the "Questions" section), blocks (rendered body).
 // Longer posts live in ./blogPosts/*.js (one default export per file, same shape).
-// Block types: p, h2, ul, ol, table {head, rows}. Block text supports **bold** and [label](/path) inline links; external URLs open in a new tab.
+// Block types: p, h2, ul, ol, quote, table {head, rows}. Block text supports **bold** and [label](/path) inline links; external URLs open in a new tab.
 // faqs[].a must be plain text: it is also used as FAQPage JSON-LD.
 
 import aiVoiceAgentCostRulesIndia from './blogPosts/ai-voice-agent-cost-rules-india.js'
 import whatsappBusinessApiPricingIndia from './blogPosts/whatsapp-business-api-pricing-india.js'
 import bestWhatsappCrmIndia from './blogPosts/best-whatsapp-crm-india.js'
 import howToChooseAiAutomationCompanyDelhi from './blogPosts/how-to-choose-ai-automation-company-delhi.js'
+import gymCrmWhatsappFollowUp from './blogPosts/gym-crm-whatsapp-follow-up.js'
 
 const HOME = { name: 'Home', path: '/' }
 const BLOG = { name: 'Blog', path: '/blog' }
 
 export const BLOG_POSTS = {
+  'gym-crm-whatsapp-follow-up': gymCrmWhatsappFollowUp,
   'best-whatsapp-crm-india': bestWhatsappCrmIndia,
   'whatsapp-business-api-pricing-india': whatsappBusinessApiPricingIndia,
   'ai-voice-agent-cost-rules-india': aiVoiceAgentCostRulesIndia,

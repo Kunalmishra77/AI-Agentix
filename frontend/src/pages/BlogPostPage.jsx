@@ -32,6 +32,12 @@ export default function BlogPostPage() {
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.datePublished} />
         <meta property="article:author" content={post.author} />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="author" content={post.author} />
+        {post.keywords && <meta name="keywords" content={post.keywords} />}
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:image:alt" content={post.meta.title} />
+        <meta name="twitter:image:alt" content={post.meta.title} />
       </Helmet>
       <SiteNav tone="light" />
       <main id="main" tabIndex={-1} className="relative outline-none" data-tone="light">

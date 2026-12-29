@@ -5,7 +5,7 @@ import SiteNav from '../components/layout/SiteNav'
 import SiteFooter from '../components/layout/SiteFooter'
 import Scene from '../components/seo-pages/Scene'
 import { Actions, Closing, ProductBody } from '../components/seo-pages/ProductParts'
-import { PageHero, FaqList, RelatedLinks, softwareItems, industryItems, locationItems } from '../components/seo-pages/PageParts'
+import { PageHero, FaqList, RelatedLinks, RichText, softwareItems, industryItems, locationItems } from '../components/seo-pages/PageParts'
 import { caseItems } from '../components/seo-pages/caseItems'
 import { getSoftwarePage } from '../data/softwarePages'
 import { SOFTWARE_VISUALS } from '../data/softwareVisuals'
@@ -33,7 +33,7 @@ export default function SoftwarePage() {
 
         <ProductBody data={data} visual={visual} />
 
-        <FaqList faqs={data.faqs} tone={visual.faqTone || 'white'} />
+        <FaqList faqs={data.faqs} tone={visual.faqTone || 'white'} after={data.readNext && <p className="mt-8 border-t border-line pt-6 text-copy text-body"><RichText text={data.readNext} /></p>} />
 
         <Closing tone={endTone} heading={data.closing}><Actions wa={wa} slug={data.slug} /></Closing>
         <RelatedLinks tone={endTone} groups={[

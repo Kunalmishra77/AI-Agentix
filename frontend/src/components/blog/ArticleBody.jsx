@@ -40,6 +40,7 @@ function Block({ b, first }) {
     case 'ul': return <ul className={cn('mt-5 list-disc space-y-3 pl-5 text-copy text-body marker:text-body-soft', MEASURE)}>{b.items.map((t) => <li key={t} className="pl-1"><RichText text={t} /></li>)}</ul>
     case 'ol': return <ol className={cn('mt-5 list-decimal space-y-3 pl-6 text-copy text-body marker:font-medium marker:text-heading', MEASURE)}>{b.items.map((t) => <li key={t} className="pl-1.5"><RichText text={t} /></li>)}</ol>
     case 'table': return <Table {...b} />
+    case 'quote': return <blockquote className={cn('mt-5 border-l-4 border-accent pl-5 text-copy italic text-heading', MEASURE)}><p><RichText text={b.text} /></p></blockquote>
     default:
       if (b.text.startsWith(QUICK)) {
         return (

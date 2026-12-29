@@ -570,10 +570,11 @@ export const SOFTWARE_PAGES = {
       { q: 'Can I import my member list from Excel?', a: 'Yes, if it has names, phone numbers, plans and expiry dates. We check the list with you before the import.' },
       { q: 'Can the screens be in Hindi?', a: 'Yes. The gym CRM we built for a neighbourhood gym is Hindi-first. Hindi and English can both be planned.' },
     ],
+    readNext: 'Read next: [How to follow up New Year gym enquiries on WhatsApp](/blog/gym-crm-whatsapp-follow-up).',
     closing: 'See it with your member list',
     service: { name: 'Gym Management Software', description: 'Members, renewals, payments, check-ins, WhatsApp reminders and lead follow-up in one system.' },
     whatsappText: 'Hi AGENTiX, I want to know about gym management software.',
-    related: { software: ['crm', 'whatsapp-ai-agent'], industries: [], locations: ['west-delhi', 'dwarka'], blog: ['stop-losing-leads-crm-ai-software'] },
+    related: { software: ['crm', 'whatsapp-ai-agent'], industries: [], locations: ['west-delhi', 'dwarka'], blog: ['gym-crm-whatsapp-follow-up', 'stop-losing-leads-crm-ai-software'] },
   },
 }
 

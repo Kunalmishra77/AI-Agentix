@@ -83,6 +83,7 @@
 - [YT-Automation video production](https://ai-agentix.com/case-studies/youtube-video-automation): own product, live
 
 ## Blog
+- [Gym CRM: following up New Year enquiries](https://ai-agentix.com/blog/gym-crm-whatsapp-follow-up): First reply, follow-up schedule, renewals and WhatsApp rules for gym owners.
 - [Best WhatsApp CRM in India: 7 tools compared](https://ai-agentix.com/blog/best-whatsapp-crm-india): Listed prices, users and fit by business type; AGENTiX is one of the tools
 - [WhatsApp Business API pricing in India](https://ai-agentix.com/blog/whatsapp-business-api-pricing-india): Message charges by category, platform fees and a worked example
 - [AI voice agents in India: cost and calling rules](https://ai-agentix.com/blog/ai-voice-agent-cost-rules-india): What decides the cost, and which TRAI, DLT and number-series rules to check
