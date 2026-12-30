@@ -55,6 +55,7 @@ Facebook https://www.facebook.com/aiagentix | Instagram https://www.instagram.co
 - [YT-Automation video production](https://ai-agentix.com/case-studies/youtube-video-automation): own product, live
 
 ## Blog
+- [School and coaching admission enquiry follow-up](https://ai-agentix.com/blog/school-coaching-admission-enquiry-follow-up): First reply, follow-up stages, weekly counts and data rules for institutes.
 - [Gym CRM: following up New Year enquiries](https://ai-agentix.com/blog/gym-crm-whatsapp-follow-up): First reply, follow-up schedule, renewals and WhatsApp rules for gym owners.
 - [Best WhatsApp CRM in India: 7 tools compared](https://ai-agentix.com/blog/best-whatsapp-crm-india): Listed prices, users and fit by business type; AGENTiX is one of the tools
 - [WhatsApp Business API pricing in India](https://ai-agentix.com/blog/whatsapp-business-api-pricing-india): Message charges by category, platform fees and a worked example

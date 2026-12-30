@@ -65,6 +65,7 @@ export default {
   },
   faq: {
     heading: 'Education automation: common questions',
+    readNext: 'Read next: [How to follow up school and coaching admission enquiries](/blog/school-coaching-admission-enquiry-follow-up).',
     items: [
       { q: 'Can a WhatsApp AI agent answer admission questions?', a: 'Yes. The agent answers questions on courses, eligibility, batches, fees and timings from the details your institute approves. It passes counselling questions and special cases to your staff.' },
       { q: 'How does a CRM help during admission season?', a: 'A CRM keeps every enquiry in one list with a stage, a counsellor and a follow-up date. The head of admissions can see which parents were called, who attended a demo class and who is still waiting.' },
