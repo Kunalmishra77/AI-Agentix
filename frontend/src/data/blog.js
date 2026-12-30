@@ -10,11 +10,13 @@ import whatsappBusinessApiPricingIndia from './blogPosts/whatsapp-business-api-p
 import bestWhatsappCrmIndia from './blogPosts/best-whatsapp-crm-india.js'
 import howToChooseAiAutomationCompanyDelhi from './blogPosts/how-to-choose-ai-automation-company-delhi.js'
 import gymCrmWhatsappFollowUp from './blogPosts/gym-crm-whatsapp-follow-up.js'
+import schoolCoachingAdmissionEnquiryFollowUp from './blogPosts/school-coaching-admission-enquiry-follow-up.js'
 
 const HOME = { name: 'Home', path: '/' }
 const BLOG = { name: 'Blog', path: '/blog' }
 
 export const BLOG_POSTS = {
+  'school-coaching-admission-enquiry-follow-up': schoolCoachingAdmissionEnquiryFollowUp,
   'gym-crm-whatsapp-follow-up': gymCrmWhatsappFollowUp,
   'best-whatsapp-crm-india': bestWhatsappCrmIndia,
   'whatsapp-business-api-pricing-india': whatsappBusinessApiPricingIndia,

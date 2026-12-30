@@ -41,6 +41,7 @@ export default function IndustryQuestions({ data, tone = 'white' }) {
         <div id="faq" className={more ? 'scroll-mt-24' : 'scroll-mt-24 lg:col-span-2'}>
           <h2 className="mb-6 text-h2">{faq.heading}</h2>
           <FaqAccordion items={faq.items} />
+          {faq.readNext && <p className="mt-8 border-t border-line pt-6 text-copy text-body"><RichText text={faq.readNext} /></p>}
         </div>
       </div>
     </Section>
