@@ -11,11 +11,13 @@ import bestWhatsappCrmIndia from './blogPosts/best-whatsapp-crm-india.js'
 import howToChooseAiAutomationCompanyDelhi from './blogPosts/how-to-choose-ai-automation-company-delhi.js'
 import gymCrmWhatsappFollowUp from './blogPosts/gym-crm-whatsapp-follow-up.js'
 import schoolCoachingAdmissionEnquiryFollowUp from './blogPosts/school-coaching-admission-enquiry-follow-up.js'
+import whatsappCrmVsWhatsappBusinessApi from './blogPosts/whatsapp-crm-vs-whatsapp-business-api.js'
 
 const HOME = { name: 'Home', path: '/' }
 const BLOG = { name: 'Blog', path: '/blog' }
 
 export const BLOG_POSTS = {
+  'whatsapp-crm-vs-whatsapp-business-api': whatsappCrmVsWhatsappBusinessApi,
   'school-coaching-admission-enquiry-follow-up': schoolCoachingAdmissionEnquiryFollowUp,
   'gym-crm-whatsapp-follow-up': gymCrmWhatsappFollowUp,
   'best-whatsapp-crm-india': bestWhatsappCrmIndia,
@@ -78,7 +80,10 @@ export const BLOG_POSTS = {
     closing: {
       heading: 'Not sure which one fits?',
       text: 'AGENTiX is a software and AI company in [Sector 5, Dwarka, New Delhi](/locations/dwarka), working with businesses across India. [Book a free demo](/book-a-demo) or [contact us](/contact) and tell us how enquiries reach you today.',
-      readNext: 'Read next: [How to stop losing leads in your business](/blog/stop-losing-leads-crm-ai-software).',
+      readNext: [
+        'Read next: [How to stop losing leads in your business](/blog/stop-losing-leads-crm-ai-software).',
+        'Read next: [WhatsApp CRM vs WhatsApp Business API](/blog/whatsapp-crm-vs-whatsapp-business-api).',
+      ],
     },
   },
   'stop-losing-leads-crm-ai-software': {
