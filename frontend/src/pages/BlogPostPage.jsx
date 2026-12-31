@@ -59,7 +59,11 @@ export default function BlogPostPage() {
             <div className="mt-12 rounded-card bg-surface-alt p-6 md:mt-16 md:p-10">
               <h2 className="text-h3 text-heading">{post.closing.heading}</h2>
               <p className="mt-3 max-w-[66ch] text-copy text-body"><RichText text={post.closing.text} /></p>
-              {post.closing.readNext && <p className="mt-4 max-w-[66ch] border-t border-line pt-4 text-copy text-body"><RichText text={post.closing.readNext} /></p>}
+              {post.closing.readNext && (
+                <div className="mt-4 max-w-[66ch] space-y-2 border-t border-line pt-4 text-copy text-body">
+                  {[].concat(post.closing.readNext).map((t) => <p key={t}><RichText text={t} /></p>)}
+                </div>
+              )}
             </div>
           </ArticleBody>
         </div>
