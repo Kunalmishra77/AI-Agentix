@@ -64,6 +64,7 @@ export default {
   },
   faq: {
     heading: 'Healthcare automation: common questions',
+    readNext: 'Read next: [How clinics can set up appointment reminders on WhatsApp](/blog/clinic-appointment-reminder-whatsapp).',
     items: [
       { q: 'Can an AI agent book doctor appointments?', a: 'Yes. The agent can offer open slots from a connected calendar and confirm one, or it can send a request for your reception to confirm. Each doctor can have separate timings and rules.' },
       { q: 'Will the AI give medical advice to patients?', a: 'No. AGENTiX limits the agent to information the clinic approves, such as timings, fees, location and test preparation. Clinical questions and emergencies are passed to your staff.' },
