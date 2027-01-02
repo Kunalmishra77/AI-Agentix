@@ -12,11 +12,13 @@ import howToChooseAiAutomationCompanyDelhi from './blogPosts/how-to-choose-ai-au
 import gymCrmWhatsappFollowUp from './blogPosts/gym-crm-whatsapp-follow-up.js'
 import schoolCoachingAdmissionEnquiryFollowUp from './blogPosts/school-coaching-admission-enquiry-follow-up.js'
 import whatsappCrmVsWhatsappBusinessApi from './blogPosts/whatsapp-crm-vs-whatsapp-business-api.js'
+import clinicAppointmentReminderWhatsapp from './blogPosts/clinic-appointment-reminder-whatsapp.js'
 
 const HOME = { name: 'Home', path: '/' }
 const BLOG = { name: 'Blog', path: '/blog' }
 
 export const BLOG_POSTS = {
+  'clinic-appointment-reminder-whatsapp': clinicAppointmentReminderWhatsapp,
   'whatsapp-crm-vs-whatsapp-business-api': whatsappCrmVsWhatsappBusinessApi,
   'school-coaching-admission-enquiry-follow-up': schoolCoachingAdmissionEnquiryFollowUp,
   'gym-crm-whatsapp-follow-up': gymCrmWhatsappFollowUp,
